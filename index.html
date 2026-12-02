@@ -13,12 +13,17 @@
       --muted: #64748b;
       --line: #cbd5e1;
       --primary: #2563eb;
-      --t-blue: #dbeafe; --t-blue-b: #93c5fd;
-      --t-green: #dcfce7; --t-green-b: #86efac;
-      --t-purple: #ede9fe; --t-purple-b: #c4b5fd;
-      --t-amber: #fef3c7; --t-amber-b: #fcd34d;
-      --t-rose: #ffe4e6; --t-rose-b: #fda4af;
-      --t-cyan: #cffafe; --t-cyan-b: #67e8f9;
+      --t-blue: #dbeafe; --t-blue-b: #60a5fa;
+      --t-green: #dcfce7; --t-green-b: #4ade80;
+      --t-purple: #ede9fe; --t-purple-b: #a78bfa;
+      --t-amber: #fef3c7; --t-amber-b: #fbbf24;
+      --t-rose: #ffe4e6; --t-rose-b: #fb7185;
+      --t-cyan: #cffafe; --t-cyan-b: #22d3ee;
+      --t-indigo: #e0e7ff; --t-indigo-b: #818cf8;
+      --t-teal: #ccfbf1; --t-teal-b: #2dd4bf;
+      --t-orange: #ffedd5; --t-orange-b: #fb923c;
+      --t-pink: #fce7f3; --t-pink-b: #f472b6;
+      --t-lime: #ecfccb; --t-lime-b: #a3e635;
       --t-slate: #e2e8f0; --t-slate-b: #94a3b8;
     }
 
@@ -33,7 +38,7 @@
 
     body { padding: 10px 14px 66px 14px; min-height: 100vh; }
 
-    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; }
 
     .top-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -46,7 +51,7 @@
       border: 1px solid var(--line); background: #ffffff; color: var(--fg);
       border-radius: 10px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .pill-btn.active { background: #dbeafe; border-color: #3b82f6; color: #1e3a8a; }
+    .pill-btn.active { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
 
     .exit-btn {
       border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c;
@@ -120,17 +125,17 @@
     }
 
     .live-tile {
-      border-radius: 12px; padding: 10px 11px; border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 12px; padding: 10px 11px; border: 1.5px solid rgba(15, 23, 42, 0.14);
       display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 88px; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease;
+      min-height: 92px; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .live-tile:hover { box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08); }
+    .live-tile:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08); }
     .live-tile.selected-tile { outline: 2.5px solid #1d4ed8; }
     .t-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; }
     .t-title { font-size: 13px; font-weight: 800; color: #0f172a; line-height: 1.25; }
     .t-badge {
       font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
-      background: rgba(255, 255, 255, 0.82); color: #334155; white-space: nowrap;
+      background: rgba(255, 255, 255, 0.85); color: #334155; white-space: nowrap;
     }
     .t-metric { font-size: 14px; font-weight: 800; color: #0f172a; margin-top: 6px; }
     .t-sub { font-size: 11px; color: #334155; margin-top: 1px; }
@@ -141,6 +146,11 @@
     .c-amber { background: var(--t-amber); border-color: var(--t-amber-b); }
     .c-rose { background: var(--t-rose); border-color: var(--t-rose-b); }
     .c-cyan { background: var(--t-cyan); border-color: var(--t-cyan-b); }
+    .c-indigo { background: var(--t-indigo); border-color: var(--t-indigo-b); }
+    .c-teal { background: var(--t-teal); border-color: var(--t-teal-b); }
+    .c-orange { background: var(--t-orange); border-color: var(--t-orange-b); }
+    .c-pink { background: var(--t-pink); border-color: var(--t-pink-b); }
+    .c-lime { background: var(--t-lime); border-color: var(--t-lime-b); }
     .c-slate { background: var(--t-slate); border-color: var(--t-slate-b); }
 
     .form-grid {
@@ -167,21 +177,15 @@
       text-align: center; vertical-align: middle; color: #1e293b;
     }
 
-    .ped-tree-grid {
-      display: grid; grid-template-columns: repeat(1, 1fr); gap: 8px; margin-top: 8px;
+    .diagram-box {
+      margin-top: 8px; padding: 10px; border: 1px solid var(--line);
+      border-radius: 12px; background: #f8fafc; overflow-x: auto;
     }
-    @media (min-width: 640px) {
-      .ped-tree-grid { grid-template-columns: repeat(3, 1fr); }
+
+    .chart-box {
+      margin-top: 8px; padding: 10px; border: 1px solid var(--line);
+      border-radius: 12px; background: #f8fafc; overflow-x: auto;
     }
-    .ped-col { border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: #f8fafc; }
-    .ped-col-h { font-size: 12px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; text-align: center; }
-    .ped-node {
-      padding: 6px 8px; border-radius: 8px; margin-bottom: 5px; font-size: 12px; font-weight: 700;
-      text-align: center; border: 1px solid #cbd5e1; background: #ffffff;
-    }
-    .ped-node.sire { background: #dbeafe; border-color: #93c5fd; color: #1e3a8a; }
-    .ped-node.dam { background: #ffe4e6; border-color: #fda4af; color: #881337; }
-    .ped-node.self { background: #dcfce7; border-color: #86efac; color: #14532d; font-size: 13px; }
 
     .err-box {
       margin-top: 8px; padding: 8px 10px; border-radius: 10px;
@@ -209,15 +213,15 @@
   <div class="wrap">
     <div class="top-bar">
       <div class="pill-group">
-        <button type="button" class="pill-btn" onclick="scrollToTop()">首頁 · Home</button>
+        <button type="button" class="pill-btn" id="btnHome" onclick="scrollToTop()">首頁</button>
         <button type="button" class="pill-btn active" data-lang="zh-TW" onclick="setLang('zh-TW')">中文</button>
         <button type="button" class="pill-btn" data-lang="en" onclick="setLang('en')">EN</button>
         <button type="button" class="pill-btn" data-lang="ms" onclick="setLang('ms')">BM</button>
       </div>
       <div class="pill-group">
         <div id="farmSwitchGroup" class="pill-group"></div>
-        <button type="button" class="pill-btn" onclick="syncAllDatabases(false)">同步資料庫 · Sync</button>
-        <button type="button" class="exit-btn" onclick="doLogout()">離開 · Exit</button>
+        <button type="button" class="pill-btn" id="btnSync" onclick="syncAllDatabases(false)">同步資料庫</button>
+        <button type="button" class="exit-btn" id="btnExit" onclick="doLogout()">離開</button>
       </div>
     </div>
 
@@ -227,8 +231,8 @@
         <div class="st-sub" id="dateTxt">----/--/--</div>
       </div>
       <div class="st-box st-role">
-        <div class="st-main" id="roleTxt">未登入 · Guest</div>
-        <div class="st-sub" id="farmTxt">場域 · Farm</div>
+        <div class="st-main" id="roleTxt">未登入</div>
+        <div class="st-sub" id="farmTxt">場域</div>
       </div>
       <div class="st-box st-sync">
         <div class="st-main" id="syncCountTxt">育種資料庫：載入中</div>
@@ -247,16 +251,16 @@
 
     <!-- 登入卡片 -->
     <section id="loginCard" class="card login-card">
-      <div style="font-size:16px; font-weight:800; margin-bottom:10px; color:#0f172a;">🐷 GLA-全場動態採集與育種戰情系統</div>
+      <div style="font-size:16px; font-weight:800; margin-bottom:10px; color:#0f172a;" id="loginTitle">🐷 GLA-全場動態採集與育種戰情系統</div>
       <div style="margin-bottom:8px;">
-        <label class="lbl" for="inpUser">操作人員姓名 · Worker Name</label>
-        <input type="text" id="inpUser" class="inp" placeholder="請輸入姓名" />
+        <label class="lbl" for="inpUser" id="lblUser">操作人員姓名</label>
+        <input type="text" id="inpUser" class="inp" />
       </div>
       <div style="margin-bottom:8px;">
-        <label class="lbl" for="inpCode">權限密碼 · Access Code</label>
-        <input type="password" id="inpCode" class="inp" placeholder="輸入密碼" onkeydown="if(event.key==='Enter') doLogin();" />
+        <label class="lbl" for="inpCode" id="lblCode">權限密碼</label>
+        <input type="password" id="inpCode" class="inp" onkeydown="if(event.key==='Enter') doLogin();" />
       </div>
-      <button type="button" class="btn-primary" onclick="doLogin()">確認進入 · Enter</button>
+      <button type="button" class="btn-primary" id="btnLogin" onclick="doLogin()">確認進入</button>
       <div id="loginErr" class="err-box hidden"></div>
     </section>
 
@@ -265,37 +269,37 @@
 
       <!-- 區塊一：現場資料採集 -->
       <div class="sec-header">
-        <span>📝 現場動態資料採集 · Field Data Intake</span>
-        <span style="font-size:12px; color:#64748b;">直接寫入《🐷GLA-全場動態採集資料庫》</span>
+        <span id="secIntakeTitle">📝 現場動態資料採集</span>
+        <span style="font-size:12px; color:#64748b;" id="secIntakeSub">直接寫入《全場動態採集資料庫》</span>
       </div>
 
       <div class="card">
         <div class="form-grid">
           <div>
-            <label class="lbl">場域模式 · Farm Mode</label>
+            <label class="lbl" id="lblFarmMode">場域模式</label>
             <select id="fFarmMode" class="sel">
-              <option value="PS">PS 商業場</option>
-              <option value="GP">GP 核心場</option>
+              <option value="PS">PS</option>
+              <option value="GP">GP</option>
             </select>
           </div>
           <div>
-            <label class="lbl">區域 · Wing</label>
+            <label class="lbl" id="lblWing">區域</label>
             <select id="fWing" class="sel">
-              <option value="GA">GA 區</option>
-              <option value="GB">GB 區</option>
-              <option value="GP">GP 區</option>
+              <option value="GA">GA</option>
+              <option value="GB">GB</option>
+              <option value="GP">GP</option>
             </select>
           </div>
           <div>
-            <label class="lbl">棟舍房號 · Room</label>
-            <input type="text" id="fRoom" class="inp" placeholder="例如 F1 / GA2 / PA1" />
+            <label class="lbl" id="lblRoom">棟舍房號</label>
+            <input type="text" id="fRoom" class="inp" />
           </div>
           <div>
-            <label class="lbl">三週次批次 · Batch (W1/W2/W3)</label>
+            <label class="lbl" id="lblBatch">三週次批次 (W1/W2/W3)</label>
             <div style="display:flex; gap:4px;">
-              <input type="number" id="fW1" class="inp" placeholder="配" />
-              <input type="number" id="fW2" class="inp" placeholder="娩" />
-              <input type="number" id="fW3" class="inp" placeholder="離" />
+              <input type="number" id="fW1" class="inp" placeholder="W1" />
+              <input type="number" id="fW2" class="inp" placeholder="W2" />
+              <input type="number" id="fW3" class="inp" placeholder="W3" />
             </div>
           </div>
         </div>
@@ -305,19 +309,19 @@
         <div id="intakeFormBox" class="hidden" style="margin-top:10px; border-top:1px solid var(--line); padding-top:10px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong id="intakeFormTitle" style="font-size:14px; color:#1e3a8a;"></strong>
-            <button type="button" class="btn-sec" onclick="closeIntakeForm()">收合表單 · Close</button>
+            <button type="button" class="btn-sec" id="btnCloseIntake" onclick="closeIntakeForm()">收合表單</button>
           </div>
           <div id="intakeFieldsArea" class="form-grid"></div>
-          <button type="button" class="btn-primary" onclick="submitFieldIntake()">送出採集紀錄 · Submit to Sheet</button>
+          <button type="button" class="btn-primary" id="btnSubmitIntake" onclick="submitFieldIntake()">送出採集紀錄</button>
           <div id="intakeMsg" class="hidden"></div>
         </div>
       </div>
 
-      <!-- 區塊二：Lookup and Analysis -->
+      <!-- 區塊二：個體動態查詢（動態磚模式）與全場戰情分析報表（圖＋表） -->
       <div id="lookupAndAnalysisSection" class="hidden">
         <div class="sec-header red">
-          <span>🔍 個體動態查詢 · Individual Dynamic Query（先點選要查的類別動態磚）</span>
-          <span style="font-size:12px; color:#64748b;">查母豬 · 查公豬 · 查精蟲 · 查系譜 · 查屠宰</span>
+          <span id="secQueryTitle">🔍 個體動態查詢（動態磚）</span>
+          <span style="font-size:12px; color:#64748b;" id="secQuerySub">點選動態磚進入查詢</span>
         </div>
         <div class="tile-grid-4" id="queryTilesGrid"></div>
 
@@ -327,12 +331,12 @@
               <div id="qPanelTitle" style="font-size:15px; font-weight:800; color:#1e3a8a;"></div>
               <div id="qPanelSub" style="font-size:12px; color:#475569;"></div>
             </div>
-            <button type="button" class="btn-sec" onclick="closeQueryPanel()">收合 · Close</button>
+            <button type="button" class="btn-sec" id="btnCloseQuery" onclick="closeQueryPanel()">收合</button>
           </div>
 
           <div style="display:flex; gap:6px; margin-top:8px;">
-            <input type="text" id="inpPedSearch" class="inp" placeholder="輸入耳號、刺青碼、家族名或關鍵字（留空按查詢可列出清單）" onkeydown="if(event.key==='Enter') executePedigreeTileSearch();" />
-            <button type="button" class="btn-primary" style="width:auto; margin-top:0; padding:0 18px;" onclick="executePedigreeTileSearch()">查詢</button>
+            <input type="text" id="inpPedSearch" class="inp" onkeydown="if(event.key==='Enter') executePedigreeTileSearch();" />
+            <button type="button" class="btn-primary" id="btnRunQuery" style="width:auto; margin-top:0; padding:0 18px;" onclick="executePedigreeTileSearch()">查詢</button>
           </div>
 
           <div id="qPanelMeta" style="font-size:12px; color:#475569; margin-top:6px;"></div>
@@ -341,8 +345,8 @@
         </div>
 
         <div class="sec-header indigo" id="warRoomHeader">
-          <span>📊 全場戰情分析報表 · Farm War-Room Analytics</span>
-          <span style="font-size:12px; color:#64748b;">點選戰情方塊檢視完整報表</span>
+          <span id="secWarTitle">📊 全場戰情分析報表（圖表＋數據表）</span>
+          <span style="font-size:12px; color:#64748b;" id="secWarSub">點選戰情方塊檢視圖表與報表</span>
         </div>
         <div class="tile-grid-4" id="analysisTilesGrid"></div>
 
@@ -352,10 +356,11 @@
               <div id="aPanelTitle" style="font-size:15px; font-weight:800; color:#312e81;"></div>
               <div id="aPanelSub" style="font-size:12px; color:#475569;"></div>
             </div>
-            <button type="button" class="btn-sec" onclick="closeAnalysisPanel()">收合 · Close</button>
+            <button type="button" class="btn-sec" id="btnCloseAnalysis" onclick="closeAnalysisPanel()">收合</button>
           </div>
           <div id="aPanelSubTabs" class="pill-group" style="margin-top:8px;"></div>
           <div id="aPanelMeta" style="font-size:12px; color:#475569; margin-top:6px;"></div>
+          <div id="aPanelChartArea"></div>
           <div id="aPanelTableArea"></div>
         </div>
       </div>
@@ -364,8 +369,8 @@
   </div>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn" onclick="closeAllPanels()">◀ 收合展開面板 · Back</button>
-    <button type="button" class="nav-btn" onclick="scrollToTop()">🏠 回到頂部 · Top</button>
+    <button type="button" class="nav-btn" id="btnNavBack" onclick="closeAllPanels()">◀ 收合面板</button>
+    <button type="button" class="nav-btn" id="btnNavTop" onclick="scrollToTop()">🏠 回到頂部</button>
   </nav>
 
   <script>
@@ -380,14 +385,140 @@
       ]
     };
 
+    const I18N = {
+      "zh-TW": {
+        home: "首頁", sync: "同步資料庫", exit: "離開", guest: "未登入", farm: "場域",
+        syncLoading: "育種資料庫：載入中", syncReady: "育種資料庫", syncWait: "更新時間：待同步",
+        syncUpdated: "更新時間", modeTxt: "全場採集 × 戰情查詢", apiTxt: "GAS 與 JSON 雙軌連線",
+        loginTitle: "🐷 GLA-全場動態採集與育種戰情系統", lblUser: "操作人員姓名",
+        phUser: "請輸入姓名", lblCode: "權限密碼", phCode: "輸入密碼", btnLogin: "確認進入",
+        errName: "請輸入操作人員姓名", errCode: "密碼無效",
+        secIntakeTitle: "📝 現場動態資料採集", secIntakeSub: "直接寫入《全場動態採集資料庫》",
+        lblFarmMode: "場域模式", lblWing: "區域", lblRoom: "棟舍房號", phRoom: "例如 F1 / GA2 / PA1",
+        lblBatch: "三週次批次 (W1/W2/W3)", tapFill: "點選填報", closeForm: "收合表單",
+        submitIntake: "送出採集紀錄", closePanel: "收合", searchBtn: "查詢",
+        phSearch: "輸入耳號、刺青碼、家族名或關鍵字（留空可列清單）",
+        secQueryTitle: "🔍 個體動態查詢（動態磚）", secQuerySub: "點選動態磚進入查詢",
+        secWarTitle: "📊 全場戰情分析報表（圖表＋數據表）", secWarSub: "點選戰情方塊檢視圖表與報表",
+        navBack: "◀ 收合面板", navTop: "🏠 回到頂部", noData: "查無符合條件的資料",
+        allFarms: "全部場域", psFarm: "PS 商業場", gpFarm: "GP 核心場",
+        rAdmin: "最高權限 (跨平臺全開)", rReport: "第3級 報表戰情 (跨平臺)",
+        rQuery: "第2級 查詢權限 (PS)", rBasic: "第1級 現場採集 (PS)",
+        rGpQuery: "第2級 查詢權限 (GP)", rGpBasic: "第1級 現場採集 (GP)"
+      },
+      "en": {
+        home: "Home", sync: "Sync DB", exit: "Exit", guest: "Guest", farm: "Farm",
+        syncLoading: "Breeding DB: Loading", syncReady: "Breeding DB", syncWait: "Updated: Pending",
+        syncUpdated: "Updated", modeTxt: "Field Intake × War-Room", apiTxt: "GAS + JSON Dual Link",
+        loginTitle: "🐷 GLA Field Data Intake & War-Room", lblUser: "Worker Name",
+        phUser: "Enter name", lblCode: "Access Code", phCode: "Enter passcode", btnLogin: "Enter",
+        errName: "Worker name is required", errCode: "Invalid access code",
+        secIntakeTitle: "📝 Field Data Intake", secIntakeSub: "Write directly to Field Intake Sheet",
+        lblFarmMode: "Farm Mode", lblWing: "Wing", lblRoom: "Room / Pen", phRoom: "e.g. F1 / GA2 / PA1",
+        lblBatch: "Batch (W1/W2/W3)", tapFill: "Tap to Enter", closeForm: "Close Form",
+        submitIntake: "Submit Record", closePanel: "Close", searchBtn: "Search",
+        phSearch: "Ear tag, tattoo, line, or keyword (blank for list)",
+        secQueryTitle: "🔍 Individual Dynamic Query (Live Tiles)", secQuerySub: "Tap a tile to query",
+        secWarTitle: "📊 Farm War-Room Analytics (Charts + Tables)", secWarSub: "Tap a tile for charts & tables",
+        navBack: "◀ Back", navTop: "🏠 Top", noData: "No matching records found",
+        allFarms: "All Farms", psFarm: "PS Farm", gpFarm: "GP Farm",
+        rAdmin: "Tier 4 Admin (Cross-Farm)", rReport: "Tier 3 Report (Cross-Farm)",
+        rQuery: "Tier 2 Query (PS)", rBasic: "Tier 1 Intake (PS)",
+        rGpQuery: "Tier 2 Query (GP)", rGpBasic: "Tier 1 Intake (GP)"
+      },
+      "ms": {
+        home: "Utama", sync: "Segerak DB", exit: "Keluar", guest: "Tetamu", farm: "Ladang",
+        syncLoading: "DB Pembiakan: Memuatkan", syncReady: "DB Pembiakan", syncWait: "Dikemas kini: Menunggu",
+        syncUpdated: "Dikemas kini", modeTxt: "Kemasukan × Analisis", apiTxt: "Pautan GAS + JSON",
+        loginTitle: "🐷 Sistem Kemasukan Data & Analisis GLA", lblUser: "Nama Pekerja",
+        phUser: "Masukkan nama", lblCode: "Kod Akses", phCode: "Masukkan kod", btnLogin: "Masuk",
+        errName: "Nama pekerja diperlukan", errCode: "Kod akses tidak sah",
+        secIntakeTitle: "📝 Kemasukan Data Lapangan", secIntakeSub: "Simpan terus ke Pangkalan Data Lapangan",
+        lblFarmMode: "Mod Ladang", lblWing: "Sayap", lblRoom: "Bilik / Reban", phRoom: "cth. F1 / GA2 / PA1",
+        lblBatch: "Kumpulan (W1/W2/W3)", tapFill: "Tekan Isi", closeForm: "Tutup Borang",
+        submitIntake: "Hantar Rekod", closePanel: "Tutup", searchBtn: "Cari",
+        phSearch: "No. telinga, tatu, titisan atau kata kunci",
+        secQueryTitle: "🔍 Carian Dinamik Individu (Jubin)", secQuerySub: "Tekan jubin untuk mencari",
+        secWarTitle: "📊 Analisis War-Room Ladang (Graf + Jadual)", secWarSub: "Tekan jubin untuk graf & jadual",
+        navBack: "◀ Kembali", navTop: "🏠 Atas", noData: "Tiada rekod sepadan",
+        allFarms: "Semua Ladang", psFarm: "Ladang PS", gpFarm: "Ladang GP",
+        rAdmin: "Tahap 4 Admin (Lintas)", rReport: "Tahap 3 Laporan (Lintas)",
+        rQuery: "Tahap 2 Carian (PS)", rBasic: "Tahap 1 Kemasukan (PS)",
+        rGpQuery: "Tahap 2 Carian (GP)", rGpBasic: "Tahap 1 Kemasukan (GP)"
+      }
+    };
+
+    function tr(k) {
+      const pack = I18N[state.lang] || I18N["zh-TW"];
+      return pack[k] !== undefined ? pack[k] : (I18N["zh-TW"][k] || k);
+    }
+
+    function applyLanguageToUI() {
+      document.getElementById("btnHome").textContent = tr("home");
+      document.getElementById("btnSync").textContent = tr("sync");
+      document.getElementById("btnExit").textContent = tr("exit");
+      document.getElementById("farmTxt").textContent = tr("farm");
+      document.getElementById("modeTxt").textContent = tr("modeTxt");
+      document.getElementById("apiStateTxt").textContent = tr("apiTxt");
+
+      document.getElementById("loginTitle").textContent = tr("loginTitle");
+      document.getElementById("lblUser").textContent = tr("lblUser");
+      document.getElementById("inpUser").placeholder = tr("phUser");
+      document.getElementById("lblCode").textContent = tr("lblCode");
+      document.getElementById("inpCode").placeholder = tr("phCode");
+      document.getElementById("btnLogin").textContent = tr("btnLogin");
+
+      document.getElementById("secIntakeTitle").textContent = tr("secIntakeTitle");
+      document.getElementById("secIntakeSub").textContent = tr("secIntakeSub");
+      document.getElementById("lblFarmMode").textContent = tr("lblFarmMode");
+      document.getElementById("lblWing").textContent = tr("lblWing");
+      document.getElementById("lblRoom").textContent = tr("lblRoom");
+      document.getElementById("fRoom").placeholder = tr("phRoom");
+      document.getElementById("lblBatch").textContent = tr("lblBatch");
+      document.getElementById("btnCloseIntake").textContent = tr("closeForm");
+      document.getElementById("btnSubmitIntake").textContent = tr("submitIntake");
+
+      document.getElementById("secQueryTitle").textContent = tr("secQueryTitle");
+      document.getElementById("secQuerySub").textContent = tr("secQuerySub");
+      document.getElementById("btnCloseQuery").textContent = tr("closePanel");
+      document.getElementById("inpPedSearch").placeholder = tr("phSearch");
+      document.getElementById("btnRunQuery").textContent = tr("searchBtn");
+
+      document.getElementById("secWarTitle").textContent = tr("secWarTitle");
+      document.getElementById("secWarSub").textContent = tr("secWarSub");
+      document.getElementById("btnCloseAnalysis").textContent = tr("closePanel");
+
+      document.getElementById("btnNavBack").textContent = tr("navBack");
+      document.getElementById("btnNavTop").textContent = tr("navTop");
+
+      if (!state.profile) {
+        document.getElementById("roleTxt").textContent = tr("guest");
+      } else {
+        renderWorkspace();
+      }
+      updateSyncStatusLabels();
+    }
+
+    function updateSyncStatusLabels() {
+      const ds = state.pedData;
+      if (!ds) {
+        document.getElementById("syncCountTxt").textContent = tr("syncLoading");
+        document.getElementById("syncTimeTxt").textContent = tr("syncWait");
+      } else {
+        const cnt = (ds.pedigree || []).length;
+        document.getElementById("syncCountTxt").textContent = `${tr("syncReady")}：${cnt}`;
+        document.getElementById("syncTimeTxt").textContent = `${tr("syncUpdated")}：${ds.updated_at || "-"}`;
+      }
+    }
+
     function resolveAccessProfile(rawPass) {
       const p = String(rawPass || "").trim().toLowerCase();
-      if (p === "qwert") return { tier: 4, role: "admin", label: "最高權限 · Admin (全開跨平臺)", farms: ["ALL", "PS", "GP"], code: p };
-      if (p === "510067") return { tier: 3, role: "report", label: "第3級 · 報表戰情 (跨平臺)", farms: ["ALL", "PS", "GP"], code: p };
-      if (p === "gla9999") return { tier: 2, role: "query", label: "第2級 · 獸醫與查詢 (PS)", farms: ["PS"], code: p };
-      if (p === "gla8888") return { tier: 1, role: "basic", label: "第1級 · 現場採集 (PS)", farms: ["PS"], code: p };
-      if (p === "gp3333") return { tier: 2, role: "gp_query", label: "第2級 · GP查詢權限", farms: ["GP"], code: p };
-      if (p === "gp2222") return { tier: 1, role: "gp_basic", label: "第1級 · GP現場採集", farms: ["GP"], code: p };
+      if (p === "qwert") return { tier: 4, role: "admin", rKey: "rAdmin", farms: ["ALL", "PS", "GP"], code: p };
+      if (p === "510067") return { tier: 3, role: "report", rKey: "rReport", farms: ["ALL", "PS", "GP"], code: p };
+      if (p === "gla9999") return { tier: 2, role: "query", rKey: "rQuery", farms: ["PS"], code: p };
+      if (p === "gla8888") return { tier: 1, role: "basic", rKey: "rBasic", farms: ["PS"], code: p };
+      if (p === "gp3333") return { tier: 2, role: "gp_query", rKey: "rGpQuery", farms: ["GP"], code: p };
+      if (p === "gp2222") return { tier: 1, role: "gp_basic", rKey: "rGpBasic", farms: ["GP"], code: p };
       return null;
     }
 
@@ -405,101 +536,101 @@
     };
 
     const INTAKE_MODULES = [
-      { code: "gestation", title: "配種與發情紀錄", sub: "Gestation & Heat", badge: "MAT", cls: "c-blue",
+      { code: "gestation", zh: "配種與發情紀錄", en: "Gestation & Heat", ms: "Bunting & Berahi", badge: "MAT", cls: "c-blue",
         fields: [
-          { k: "ear_tag", l: "母豬耳號 · Sow Ear", t: "text" },
-          { k: "breed", l: "品種 · Breed", t: "text" },
-          { k: "heat_date", l: "發情日期 · Heat Date", t: "date" },
-          { k: "breeding_date", l: "配種日期 · Breeding Date", t: "date" },
-          { k: "service_boar_tag", l: "配種公豬耳號 · Boar Ear", t: "text" }
+          { k: "ear_tag", l: "母豬耳號 / Sow Ear", t: "text" },
+          { k: "breed", l: "品種 / Breed", t: "text" },
+          { k: "heat_date", l: "發情日期 / Heat Date", t: "date" },
+          { k: "breeding_date", l: "配種日期 / Breeding Date", t: "date" },
+          { k: "service_boar_tag", l: "配種公豬 / Boar Ear", t: "text" }
         ]
       },
-      { code: "farrowing", title: "分娩與離乳紀錄", sub: "Farrowing & Wean", badge: "FAR", cls: "c-green",
+      { code: "farrowing", zh: "分娩與離乳紀錄", en: "Farrowing & Wean", ms: "Beranak & Cerai Susu", badge: "FAR", cls: "c-green",
         fields: [
-          { k: "sub_action", l: "作業項目 · Action", t: "select", opts: ["farr_birth:分娩登記", "wean_record:離乳登記"] },
-          { k: "record_date", l: "紀錄日期 · Date", t: "date" },
-          { k: "sow_ear_tag", l: "母豬耳號 · Sow Ear", t: "text" },
-          { k: "total_born", l: "總產頭數 · Total Born", t: "number" },
-          { k: "born_alive", l: "活仔數 · Born Alive", t: "number" },
-          { k: "stillborn", l: "死胎數 · Stillborn", t: "number" },
-          { k: "mummified", l: "木乃伊數 · Mummified", t: "number" },
-          { k: "birth_litter_wt_kg", l: "初生窩重(kg) · Birth Wt", t: "number" },
-          { k: "weaned_count", l: "離乳仔豬數 · Weaned", t: "number" },
-          { k: "wean_litter_wt_kg", l: "離乳窩重(kg) · Wean Wt", t: "number" },
-          { k: "brief_note", l: "備註 · Note", t: "text" }
+          { k: "sub_action", l: "作業 / Action", t: "select", opts: ["farr_birth:分娩", "wean_record:離乳"] },
+          { k: "record_date", l: "日期 / Date", t: "date" },
+          { k: "sow_ear_tag", l: "母豬耳號 / Sow Ear", t: "text" },
+          { k: "total_born", l: "總產 / Total Born", t: "number" },
+          { k: "born_alive", l: "活仔 / Born Alive", t: "number" },
+          { k: "stillborn", l: "死胎 / Stillborn", t: "number" },
+          { k: "mummified", l: "黑胎 / Mummified", t: "number" },
+          { k: "birth_litter_wt_kg", l: "初生窩重(kg)", t: "number" },
+          { k: "weaned_count", l: "離乳數 / Weaned", t: "number" },
+          { k: "wean_litter_wt_kg", l: "離乳窩重(kg)", t: "number" }
         ]
       },
-      { code: "boar_semen", title: "公豬採精紀錄", sub: "Boar Semen Log", badge: "SEM", cls: "c-purple",
+      { code: "boar_semen", zh: "公豬採精紀錄", en: "Boar Semen Log", ms: "Kutipan Mani Pejantan", badge: "SEM", cls: "c-purple",
         fields: [
-          { k: "boar_ear_tag", l: "公豬耳號 · Boar Ear", t: "text" },
-          { k: "collection_date", l: "採精日期 · Date", t: "date" },
-          { k: "libido_score", l: "性慾評分(0-5) · Libido", t: "number" },
-          { k: "volume_ml", l: "精液量(mL) · Volume", t: "number" },
-          { k: "concentration_100m_ml", l: "精蟲濃度 · Conc", t: "number" },
-          { k: "motility_pct", l: "活力(%) · Motility", t: "number" },
-          { k: "abnormality_pct", l: "畸形率(%) · Abnormality", t: "number" }
+          { k: "boar_ear_tag", l: "公豬耳號 / Boar Ear", t: "text" },
+          { k: "collection_date", l: "採精日 / Date", t: "date" },
+          { k: "libido_score", l: "性慾(0-5)", t: "number" },
+          { k: "volume_ml", l: "精液量(mL)", t: "number" },
+          { k: "concentration_100m_ml", l: "濃度", t: "number" },
+          { k: "motility_pct", l: "活力(%)", t: "number" },
+          { k: "abnormality_pct", l: "畸形率(%)", t: "number" }
         ]
       },
-      { code: "daily_fw", title: "每日水錶與飼料", sub: "Daily Feed & Water", badge: "F/W", cls: "c-amber",
+      { code: "daily_fw", zh: "每日水錶與飼料", en: "Daily Feed & Water", ms: "Meter Air & Makanan", badge: "F/W", cls: "c-amber",
         fields: [
-          { k: "record_date", l: "紀錄日期 · Date", t: "date" },
-          { k: "head_count", l: "存欄頭數 · Heads", t: "number" },
-          { k: "temp_am_c", l: "上午溫度(°C) · AM Temp", t: "number" },
-          { k: "temp_pm_c", l: "下午溫度(°C) · PM Temp", t: "number" },
-          { k: "water_meter_am", l: "上午07:00水錶 · AM Meter", t: "number" },
-          { k: "water_meter_pm", l: "下午17:00水錶 · PM Meter", t: "number" },
-          { k: "feed_code", l: "飼料料號 · Feed Code", t: "text" },
-          { k: "feed_bags", l: "飼料包數(50kg) · Bags", t: "number" }
+          { k: "record_date", l: "日期 / Date", t: "date" },
+          { k: "head_count", l: "存欄頭數 / Heads", t: "number" },
+          { k: "temp_am_c", l: "上午溫(°C)", t: "number" },
+          { k: "temp_pm_c", l: "下午溫(°C)", t: "number" },
+          { k: "water_meter_am", l: "07:00 水錶", t: "number" },
+          { k: "water_meter_pm", l: "17:00 水錶", t: "number" },
+          { k: "feed_code", l: "飼料料號", t: "text" },
+          { k: "feed_bags", l: "飼料包數(50kg)", t: "number" }
         ]
       },
-      { code: "conformation", title: "選種體型測定", sub: "Conformation & Teats", badge: "SEL", cls: "c-cyan",
+      { code: "conformation", zh: "選種體型測定", en: "Conformation & Teats", ms: "Penilaian Fizikal", badge: "SEL", cls: "c-teal",
         fields: [
-          { k: "ear_tag", l: "個體耳號 · Ear Tag", t: "text" },
-          { k: "sex", l: "性別 · Sex", t: "select", opts: ["female:母豬", "male:公豬"] },
-          { k: "breed", l: "品種 · Breed", t: "text" },
-          { k: "test_date", l: "測定日期 · Test Date", t: "date" },
-          { k: "test_weight_kg", l: "測定體重(kg) · Weight", t: "number" },
-          { k: "left_teats", l: "左有效乳頭 · Left Teats", t: "number" },
-          { k: "right_teats", l: "右有效乳頭 · Right Teats", t: "number" },
-          { k: "front_leg_score", l: "前肢評分 · Front Leg", t: "number" },
-          { k: "rear_leg_score", l: "後肢評分 · Rear Leg", t: "number" }
+          { k: "ear_tag", l: "耳號 / Ear Tag", t: "text" },
+          { k: "sex", l: "性別 / Sex", t: "select", opts: ["female:母/Female", "male:公/Male"] },
+          { k: "breed", l: "品種 / Breed", t: "text" },
+          { k: "test_date", l: "測定日 / Date", t: "date" },
+          { k: "test_weight_kg", l: "體重(kg)", t: "number" },
+          { k: "left_teats", l: "左乳頭", t: "number" },
+          { k: "right_teats", l: "右乳頭", t: "number" }
         ]
       },
-      { code: "treatment_mortality", title: "治療與死亡紀錄", sub: "Treatment & Mortality", badge: "VET", cls: "c-rose",
+      { code: "treatment_mortality", zh: "治療與死亡紀錄", en: "Treatment & Mortality", ms: "Rawatan & Kematian", badge: "VET", cls: "c-rose",
         fields: [
-          { k: "event_type", l: "事件類別 · Event", t: "select", opts: ["treatment:臨床治療", "mortality:死亡登記", "culling:淘汰登記"] },
-          { k: "record_date", l: "紀錄日期 · Date", t: "date" },
-          { k: "ear_tags_list", l: "個體耳號 · Ear Tags", t: "text" },
-          { k: "affected_count", l: "頭數 · Count", t: "number" },
-          { k: "medication_option", l: "用藥選項 · Medication", t: "text" },
-          { k: "exit_reason", l: "診斷/死因 · Reason", t: "text" },
-          { k: "brief_note", l: "備註 · Note", t: "text" }
+          { k: "event_type", l: "類別 / Type", t: "select", opts: ["treatment:治療", "mortality:死亡", "culling:淘汰"] },
+          { k: "record_date", l: "日期 / Date", t: "date" },
+          { k: "ear_tags_list", l: "耳號 / Ear Tags", t: "text" },
+          { k: "affected_count", l: "頭數 / Count", t: "number" },
+          { k: "medication_option", l: "用藥 / Drug", t: "text" },
+          { k: "exit_reason", l: "診斷/原因", t: "text" }
         ]
       },
-      { code: "malformation_disease", title: "活體畸形與異常", sub: "Malformation & Defect", badge: "DEF", cls: "c-amber",
+      { code: "malformation_disease", zh: "活體畸形與異常", en: "Malformation & Defect", ms: "Kecacatan & Penyakit", badge: "DEF", cls: "c-orange",
         fields: [
-          { k: "ear_tags_list", l: "仔豬耳號 · Piglet Ear", t: "text" },
-          { k: "sow_ear_tag", l: "母豬耳號 · Sow Ear", t: "text" },
-          { k: "farrow_date", l: "分娩日期 · Farrow Date", t: "date" },
-          { k: "affected_count", l: "異常頭數 · Count", t: "number" },
-          { k: "selected_items", l: "畸形徵狀 · Defect Type", t: "text" },
-          { k: "brief_note", l: "備註 · Note", t: "text" }
+          { k: "ear_tags_list", l: "仔豬耳號", t: "text" },
+          { k: "sow_ear_tag", l: "母豬耳號", t: "text" },
+          { k: "farrow_date", l: "分娩日", t: "date" },
+          { k: "affected_count", l: "異常頭數", t: "number" },
+          { k: "selected_items", l: "畸形項目", t: "text" }
         ]
       },
-      { code: "exit_sales", title: "離場與銷售紀錄", sub: "Exit & Sales", badge: "OUT", cls: "c-slate",
+      { code: "exit_sales", zh: "離場與銷售紀錄", en: "Exit & Sales", ms: "Keluar & Jualan", badge: "OUT", cls: "c-indigo",
         fields: [
-          { k: "record_date", l: "離場日期 · Date", t: "date" },
-          { k: "exit_reason", l: "離場原因 · Reason", t: "select", opts: ["market_sale:肉豬出售", "breeder_cull:種豬淘汰", "transfer:轉場調撥"] },
-          { k: "pig_category", l: "豬隻類別 · Category", t: "text" },
-          { k: "head_count", l: "頭數 · Heads", t: "number" },
-          { k: "ear_tags_list", l: "耳號清單 · Ear Tags", t: "text" },
-          { k: "total_weight_kg", l: "總重量(kg) · Total Wt", t: "number" }
+          { k: "record_date", l: "日期 / Date", t: "date" },
+          { k: "exit_reason", l: "原因 / Reason", t: "select", opts: ["market_sale:出售", "breeder_cull:淘汰", "transfer:調撥"] },
+          { k: "head_count", l: "頭數 / Heads", t: "number" },
+          { k: "ear_tags_list", l: "耳號 / Tags", t: "text" },
+          { k: "total_weight_kg", l: "總重(kg)", t: "number" }
         ]
       }
     ];
 
+    function modTitle(m) {
+      if (state.lang === "en") return m.en;
+      if (state.lang === "ms") return m.ms;
+      return m.zh;
+    }
+
     function showLoader(msg) {
-      document.getElementById("loaderMsg").textContent = msg || "正在讀取資料庫...";
+      document.getElementById("loaderMsg").textContent = msg || tr("syncLoading");
       document.getElementById("loaderBar").classList.remove("hidden");
     }
     function hideLoader() {
@@ -509,6 +640,9 @@
     function setLang(l) {
       state.lang = l;
       document.querySelectorAll(".pill-btn[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+      applyLanguageToUI();
+      if (state.activeQueryKey) executePedigreeTileSearch();
+      if (state.activeAnalysisKey) renderAnalysisPanelContent();
     }
 
     function scrollToTop() {
@@ -520,13 +654,13 @@
       const code = document.getElementById("inpCode").value.trim();
       const err = document.getElementById("loginErr");
       if (!name) {
-        err.textContent = "請輸入操作人員姓名 · Name required";
+        err.textContent = tr("errName");
         err.classList.remove("hidden");
         return;
       }
       const prof = resolveAccessProfile(code);
       if (!prof) {
-        err.textContent = "密碼無效 · Invalid Access Code";
+        err.textContent = tr("errCode");
         err.classList.remove("hidden");
         return;
       }
@@ -548,7 +682,7 @@
       document.getElementById("appMain").classList.add("hidden");
       document.getElementById("loginCard").classList.remove("hidden");
       document.getElementById("inpCode").value = "";
-      document.getElementById("roleTxt").textContent = "未登入 · Guest";
+      document.getElementById("roleTxt").textContent = tr("guest");
     }
 
     function switchFarmScope(f) {
@@ -566,19 +700,15 @@
         const res = await fetch(`${APP_CFG.GAS_WEBAPP_URL}?action=ping&t=${Date.now()}`);
         const j = await res.json();
         state.gasConnected = Boolean(j && j.ok);
-        document.getElementById("apiStateTxt").textContent = state.gasConnected
-          ? "GAS 採集庫已連線"
-          : "GAS 連線未確認，使用 JSON 備援";
         return state.gasConnected;
       } catch (e) {
         state.gasConnected = false;
-        document.getElementById("apiStateTxt").textContent = "GAS 連線逾時，使用 JSON 備援";
         return false;
       }
     }
 
     async function syncAllDatabases(silent = false) {
-      if (!silent) showLoader("正在同步資料庫（GAS 與 Pedigree JSON）...");
+      if (!silent) showLoader(tr("syncLoading"));
       await pingGasBackend();
 
       for (const u of APP_CFG.PEDIGREE_JSON_URLS) {
@@ -588,9 +718,7 @@
           const j = await res.json();
           if (j && (j.pedigree || j.boar_info || j.carcass_sales)) {
             state.pedData = j;
-            const totalHeads = (j.pedigree || []).length;
-            document.getElementById("syncCountTxt").textContent = `育種資料庫：${totalHeads} 頭`;
-            document.getElementById("syncTimeTxt").textContent = `更新時間：${j.updated_at || "已同步"}`;
+            updateSyncStatusLabels();
             if (!silent) hideLoader();
             if (state.profile) renderWorkspace();
             return;
@@ -598,7 +726,7 @@
         } catch (e) {}
       }
       if (!silent) hideLoader();
-      document.getElementById("syncCountTxt").textContent = "育種資料庫：待同步";
+      updateSyncStatusLabels();
     }
 
     function filterByActiveFarm(list) {
@@ -615,11 +743,11 @@
     function renderWorkspace() {
       if (!state.profile) return;
       const tier = state.profile.tier;
-      document.getElementById("roleTxt").textContent = `${state.userName} · ${state.profile.label}`;
-      document.getElementById("farmTxt").textContent = `目前視角：${state.activeFarm}`;
+      document.getElementById("roleTxt").textContent = `${state.userName} · ${tr(state.profile.rKey)}`;
+      document.getElementById("farmTxt").textContent = `${tr("farm")}: ${state.activeFarm}`;
 
       const fGroup = document.getElementById("farmSwitchGroup");
-      const fNames = { "ALL": "全部場域 · ALL", "PS": "PS 商業場", "GP": "GP 核心場" };
+      const fNames = { "ALL": tr("allFarms"), "PS": tr("psFarm"), "GP": tr("gpFarm") };
       fGroup.innerHTML = state.profile.farms.map(f =>
         `<button type="button" class="pill-btn ${state.activeFarm === f ? "active" : ""}" onclick="switchFarmScope('${f}')">${fNames[f] || f}</button>`
       ).join("");
@@ -628,12 +756,12 @@
       modGrid.innerHTML = INTAKE_MODULES.map(m => `
         <div class="live-tile ${m.cls}" onclick="openIntakeForm('${m.code}')">
           <div class="t-top">
-            <div class="t-title">${m.title}</div>
+            <div class="t-title">${modTitle(m)}</div>
             <span class="t-badge">${m.badge}</span>
           </div>
           <div>
-            <div class="t-metric">點選填報</div>
-            <div class="t-sub">${m.sub}</div>
+            <div class="t-metric">${tr("tapFill")}</div>
+            <div class="t-sub">${m.zh} / ${m.en}</div>
           </div>
         </div>
       `).join("");
@@ -655,35 +783,38 @@
       const carcassList = ds.carcass_sales || [];
 
       const queryTiles = [
-        { key: "q_sow", title: "查母豬 · Sow Query", sub: "母豬繁育、胎次與生產紀錄", metric: `${sowList.length} Sows`, badge: "查母豬", cls: "c-rose", minTier: 2 },
-        { key: "q_boar", title: "查公豬 · Boar Query", sub: "公豬評級、配種率與在役狀態", metric: `${boarList.length} Boars`, badge: "查公豬", cls: "c-purple", minTier: 2 },
-        { key: "q_semen", title: "查精蟲 · Semen Query", sub: "採精日期、活力、濃度與瓶數", metric: `${semenTotalCount} Logs`, badge: "查精蟲", cls: "c-blue", minTier: 2 },
-        { key: "q_registry", title: "配種完整與紀錄", sub: "Herd Registry · 全群系譜主檔", metric: `${pedList.length} Heads`, badge: "主檔", cls: "c-cyan", minTier: 2 },
-        { key: "q_farrow", title: "產房分娩與育成", sub: "Farrowing & Wean · 活仔與離乳", metric: "產科明細", badge: "產房", cls: "c-green", minTier: 2 },
-        { key: "q_mating_audit", title: "配種防呆與缺陷", sub: "Mating & Defects · 近交與缺陷", metric: "防呆檢核", badge: "防呆", cls: "c-amber", minTier: 2 },
-        { key: "q_carcass", title: "肉豬屠宰回溯", sub: "Carcass & ADG · 出欄與親本", metric: `${carcassList.length} Heads`, badge: "屠宰", cls: "c-rose", minTier: 2 },
-        { key: "q_tree_right", title: "向右展開血統書", sub: "Pedigree Tree · G4→G1 祖代", metric: "血統展開", badge: "血統書", cls: "c-green", minTier: 2 },
-        { key: "q_butterfly", title: "雙翼蝴蝶拓撲樹", sub: "Butterfly Tree · 父左×母右", metric: "雙翼拓撲", badge: "蝴蝶樹", cls: "c-rose", minTier: 2 },
-        { key: "q_relation", title: "動態關係網交錯", sub: "Relation & Cross · 血脈關聯", metric: "關係交錯", badge: "關係網", cls: "c-blue", minTier: 2 },
-        { key: "q_bloodline", title: "始祖血脈純度", sub: "Founder Bloodline · 始祖佔比", metric: "血脈純度", badge: "血脈", cls: "c-cyan", minTier: 2 },
-        { key: "q_offspring", title: "跨代留種追蹤", sub: "Offspring F1-F3 · 子代追蹤", metric: "留種追蹤", badge: "後代", cls: "c-green", minTier: 2 },
-        { key: "q_blup", title: "BLUP育種與近交", sub: "BLUP EBV & F · 育種值與F%", metric: "EBV / F%", badge: "育種值", cls: "c-amber", minTier: 2 }
+        { key: "q_sow", zh: "查母豬", en: "Sow Query", ms: "Carian Induk", metric: `${sowList.length} Sows`, badge: "SOW", cls: "c-rose", minTier: 2 },
+        { key: "q_boar", zh: "查公豬", en: "Boar Query", ms: "Carian Pejantan", metric: `${boarList.length} Boars`, badge: "BOAR", cls: "c-purple", minTier: 2 },
+        { key: "q_semen", zh: "查精蟲", en: "Semen Query", ms: "Carian Mani", metric: `${semenTotalCount} Logs`, badge: "SEMEN", cls: "c-blue", minTier: 2 },
+        { key: "q_registry", zh: "配種完整與紀錄", en: "Herd Registry", ms: "Rekod Induk", metric: `${pedList.length} Heads`, badge: "REG", cls: "c-cyan", minTier: 2 },
+        { key: "q_farrow", zh: "產房分娩與育成", en: "Farrowing & Wean", ms: "Beranak & Cerai", metric: "Farrow/Wean", badge: "FAR", cls: "c-green", minTier: 2 },
+        { key: "q_mating_audit", zh: "配種防呆與缺陷", en: "Mating & Defects", ms: "Semak Kahwin", metric: "Audit / F%", badge: "AUDIT", cls: "c-amber", minTier: 2 },
+        { key: "q_carcass", zh: "肉豬屠宰回溯", en: "Carcass & ADG", ms: "Jejak Karks", metric: `${carcassList.length} Heads`, badge: "CARCASS", cls: "c-pink", minTier: 2 },
+        { key: "q_tree_right", zh: "向右展開血統書", en: "Pedigree Tree", ms: "Salasilah Kanan", metric: "G4 → G1", badge: "TREE", cls: "c-teal", minTier: 2 },
+        { key: "q_butterfly", zh: "雙翼蝴蝶拓撲樹", en: "Butterfly Tree", ms: "Salasilah 2-Sisi", metric: "Sire ⇄ Dam", badge: "BUTTERFLY", cls: "c-orange", minTier: 2 },
+        { key: "q_relation", zh: "動態關係網交錯", en: "Relation Network", ms: "Peta Hubungan", metric: "Lineage Links", badge: "NETWORK", cls: "c-indigo", minTier: 2 },
+        { key: "q_bloodline", zh: "始祖血脈純度", en: "Founder Bloodline", ms: "Ketulenan Asal", metric: "Founder %", badge: "LINE", cls: "c-lime", minTier: 2 },
+        { key: "q_offspring", zh: "跨代留種追蹤", en: "Offspring F1-F3", ms: "Jejak Keturunan", metric: "Progeny", badge: "F1-F3", cls: "c-slate", minTier: 2 },
+        { key: "q_blup", zh: "BLUP育種與近交", en: "BLUP EBV & F", ms: "Nilai BLUP & F", metric: "EBV / MLI / TSI", badge: "BLUP", cls: "c-amber", minTier: 2 }
       ];
 
       document.getElementById("queryTilesGrid").innerHTML = queryTiles
         .filter(t => tier >= t.minTier)
-        .map(t => `
-          <div class="live-tile ${t.cls} ${state.activeQueryKey === t.key ? "selected-tile" : ""}" onclick="openQueryTile('${t.key}', '${t.title}', '${t.sub}')">
-            <div class="t-top">
-              <div class="t-title">${t.title}</div>
-              <span class="t-badge">${t.badge}</span>
+        .map(t => {
+          const title = state.lang === "en" ? t.en : (state.lang === "ms" ? t.ms : t.zh);
+          return `
+            <div class="live-tile ${t.cls} ${state.activeQueryKey === t.key ? "selected-tile" : ""}" onclick="openQueryTile('${t.key}', '${title}', '${t.zh} · ${t.en}')">
+              <div class="t-top">
+                <div class="t-title">${title}</div>
+                <span class="t-badge">${t.badge}</span>
+              </div>
+              <div>
+                <div class="t-metric">${t.metric}</div>
+                <div class="t-sub">${t.en}</div>
+              </div>
             </div>
-            <div>
-              <div class="t-metric">${t.metric}</div>
-              <div class="t-sub">${t.sub}</div>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
 
       const warHeader = document.getElementById("warRoomHeader");
       const anaGrid = document.getElementById("analysisTilesGrid");
@@ -696,32 +827,35 @@
 
       const weanSelCount = (ds.weaning_selection || []).length;
       const analysisTiles = [
-        { key: "a_wean_sel", title: "本週離乳挑豬指令", sub: "Weekly Selection", metric: `${weanSelCount} Sows`, badge: "挑豬", cls: "c-green", minTier: 3 },
-        { key: "a_dynamics", title: "8週與12月動態", sub: "8W & 12M Dynamics", metric: "雙區與全場趨勢", badge: "動態", cls: "c-blue", minTier: 3 },
-        { key: "a_repro", title: "母豬繁殖與難產", sub: "Sow Repro & Exit", metric: "初配/胎次/助產", badge: "繁殖", cls: "c-rose", minTier: 3 },
-        { key: "a_breed", title: "純種遺傳與排行", sub: "Genetic & Line Rank", metric: "L/Y/D 家族排行", badge: "遺傳", cls: "c-blue", minTier: 3 },
-        { key: "a_growth", title: "生長曲線與發情", sub: "Growth & WSI", metric: "ADG斜率與WSI", badge: "生長", cls: "c-amber", minTier: 3 },
-        { key: "a_semen", title: "精液生理與時段", sub: "Semen & AM/PM", metric: "採精與配種時段", badge: "精液", cls: "c-purple", minTier: 3 },
-        { key: "a_cross_def", title: "跨代進展與缺陷", sub: "Gen & Defects Audit", metric: "六大缺陷溯源", badge: "缺陷", cls: "c-amber", minTier: 3 },
-        { key: "a_quota", title: "存欄定額與配額", sub: "Herd Quota", metric: "GP 105 / PS 2000", badge: "定額", cls: "c-cyan", minTier: 3 },
-        { key: "a_conserve", title: "始祖血脈防斷絕", sub: "Conservation", metric: "<3 頭稀缺家族", badge: "保育", cls: "c-blue", minTier: 3 },
-        { key: "a_audit", title: "全域安全監控日誌", sub: "Security Audit Log", metric: "操作軌跡與查詢", badge: "稽核", cls: "c-slate", minTier: 4 }
+        { key: "a_wean_sel", zh: "本週離乳挑豬指令", en: "Weekly Selection", ms: "Pemilihan Mingguan", metric: `${weanSelCount} Sows`, badge: "WEAN", cls: "c-green", minTier: 3 },
+        { key: "a_dynamics", zh: "8週與12月動態", en: "8W & 12M Dynamics", ms: "Dinamik 8W/12M", metric: "8W / 12M", badge: "TREND", cls: "c-blue", minTier: 3 },
+        { key: "a_repro", zh: "母豬繁殖與難產", en: "Sow Repro & Exit", ms: "Pembiakan Induk", metric: "Parity / Exit", badge: "REPRO", cls: "c-rose", minTier: 3 },
+        { key: "a_breed", zh: "純種遺傳與排行", en: "Genetic & Line Rank", ms: "Kemajuan Genetik", metric: "L / Y / D", badge: "RANK", cls: "c-indigo", minTier: 3 },
+        { key: "a_growth", zh: "生長曲線與發情", en: "Growth & WSI", ms: "Keluk & WSI", metric: "ADG / WSI", badge: "GROWTH", cls: "c-amber", minTier: 3 },
+        { key: "a_semen", zh: "精液生理與時段", en: "Semen & AM/PM", ms: "Fisiologi Mani", metric: "Semen / AM-PM", badge: "SEMEN", cls: "c-purple", minTier: 3 },
+        { key: "a_cross_def", zh: "跨代進展與缺陷", en: "Gen & Defects Audit", ms: "Gen & Kecacatan", metric: "6 Defects", badge: "DEFECT", cls: "c-orange", minTier: 3 },
+        { key: "a_quota", zh: "存欄定額與配額", en: "Herd Quota", ms: "Kuota Ternakan", metric: "GP 105 / PS 2000", badge: "QUOTA", cls: "c-teal", minTier: 3 },
+        { key: "a_conserve", zh: "始祖血脈防斷絕", en: "Conservation", ms: "Pemuliharaan", metric: "<3 Heads", badge: "LINE", cls: "c-cyan", minTier: 3 },
+        { key: "a_audit", zh: "全域安全監控日誌", en: "Security Audit Log", ms: "Log Keselamatan", metric: "Audit Log", badge: "LOG", cls: "c-slate", minTier: 4 }
       ];
 
       anaGrid.innerHTML = analysisTiles
         .filter(t => tier >= t.minTier)
-        .map(t => `
-          <div class="live-tile ${t.cls} ${state.activeAnalysisKey === t.key ? "selected-tile" : ""}" onclick="openAnalysisTile('${t.key}', '${t.title}', '${t.sub}')">
-            <div class="t-top">
-              <div class="t-title">${t.title}</div>
-              <span class="t-badge">${t.badge}</span>
+        .map(t => {
+          const title = state.lang === "en" ? t.en : (state.lang === "ms" ? t.ms : t.zh);
+          return `
+            <div class="live-tile ${t.cls} ${state.activeAnalysisKey === t.key ? "selected-tile" : ""}" onclick="openAnalysisTile('${t.key}', '${title}', '${t.zh} · ${t.en}')">
+              <div class="t-top">
+                <div class="t-title">${title}</div>
+                <span class="t-badge">${t.badge}</span>
+              </div>
+              <div>
+                <div class="t-metric">${t.metric}</div>
+                <div class="t-sub">${t.en}</div>
+              </div>
             </div>
-            <div>
-              <div class="t-metric">${t.metric}</div>
-              <div class="t-sub">${t.sub}</div>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
     }
 
     function openIntakeForm(modCode) {
@@ -729,7 +863,7 @@
       if (!mod) return;
       state.activeIntakeMod = modCode;
       document.getElementById("intakeFormBox").classList.remove("hidden");
-      document.getElementById("intakeFormTitle").textContent = `填報模組：${mod.title} (${mod.sub})`;
+      document.getElementById("intakeFormTitle").textContent = `${modTitle(mod)} (${mod.badge})`;
       document.getElementById("intakeMsg").classList.add("hidden");
 
       const today = new Date().toISOString().slice(0, 10);
@@ -785,7 +919,7 @@
         }
       };
 
-      showLoader("正在寫入《🐷GLA-全場動態採集資料庫》...");
+      showLoader(tr("syncLoading"));
       try {
         const res = await fetch(APP_CFG.GAS_WEBAPP_URL, {
           method: "POST",
@@ -795,17 +929,17 @@
         hideLoader();
         if (j && j.ok) {
           msgBox.className = "ok-box";
-          msgBox.textContent = `✅ 已寫入《🐷GLA-全場動態採集資料庫》｜單號：${j.rowId}｜時間：${j.receivedAt}`;
+          msgBox.textContent = `OK · ${j.rowId} · ${j.receivedAt}`;
           msgBox.classList.remove("hidden");
         } else {
           msgBox.className = "err-box";
-          msgBox.textContent = `❌ 寫入失敗：${(j && j.error) || "未知錯誤"}`;
+          msgBox.textContent = `ERR · ${(j && j.error) || "Error"}`;
           msgBox.classList.remove("hidden");
         }
       } catch (e) {
         hideLoader();
         msgBox.className = "err-box";
-        msgBox.textContent = `❌ 連線異常：${e.message}`;
+        msgBox.textContent = `ERR · ${e.message}`;
         msgBox.classList.remove("hidden");
       }
     }
@@ -842,6 +976,164 @@
       return null;
     }
 
+    function renderSvgTreeDiagram(mode, target, relatives) {
+      const g1 = target.g1_nodes || {};
+      const sireRoot = target.g5_sire || target.g3_sire_line || "-";
+      const damRoot = target.g5_dam || target.g3_dam_line || "-";
+      const ss = target.ss_line || "-";
+      const sd = target.sd_line || "-";
+      const ds = target.ds_line || "-";
+      const dd = target.dd_line || "-";
+      const g1Left = [g1.sss, g1.ssd, g1.sds, g1.sdd].filter(x => x && x !== "-").join(" / ") || "-";
+      const g1Right = [g1.dss, g1.dsd, g1.dds, g1.ddd].filter(x => x && x !== "-").join(" / ") || "-";
+
+      if (mode === "q_butterfly") {
+        return `
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 270" width="100%" style="max-width:820px; height:auto; display:block; margin:0 auto;">
+              <!-- 雙翼蝴蝶連線 -->
+              <line x1="210" y1="65" x2="365" y2="135" stroke="#2563eb" stroke-width="2.5" />
+              <line x1="210" y1="135" x2="365" y2="135" stroke="#3b82f6" stroke-width="2" />
+              <line x1="210" y1="205" x2="365" y2="135" stroke="#60a5fa" stroke-width="2" />
+              <line x1="455" y1="135" x2="610" y2="65" stroke="#e11d48" stroke-width="2.5" />
+              <line x1="455" y1="135" x2="610" y2="135" stroke="#f43f5e" stroke-width="2" />
+              <line x1="455" y1="135" x2="610" y2="205" stroke="#fb7185" stroke-width="2" />
+
+              <!-- 中心個體 -->
+              <rect x="355" y="102" width="110" height="66" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" />
+              <text x="410" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">${target.ear}</text>
+              <text x="410" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">${target.breed} · ${target.grade}</text>
+              <text x="410" y="160" text-anchor="middle" font-size="10" fill="#15803d">F: ${target.inbreeding_f || "0"}</text>
+
+              <!-- 左翼父系 -->
+              <rect x="20" y="42" width="190" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+              <text x="115" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">♂ Sire: ${sireRoot}</text>
+              <text x="115" y="76" text-anchor="middle" font-size="10" fill="#1d4ed8">SS: ${ss}</text>
+
+              <rect x="20" y="113" width="190" height="44" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8" />
+              <text x="115" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">SD: ${sd}</text>
+              <text x="115" y="147" text-anchor="middle" font-size="10" fill="#4338ca">Line: ${target.g3_sire_line || "-"}</text>
+
+              <rect x="20" y="184" width="190" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+              <text x="115" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">G1 Sire Wing</text>
+              <text x="115" y="218" text-anchor="middle" font-size="10" fill="#475569">${g1Left}</text>
+
+              <!-- 右翼母系 -->
+              <rect x="610" y="42" width="190" height="44" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" />
+              <text x="705" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">♀ Dam: ${damRoot}</text>
+              <text x="705" y="76" text-anchor="middle" font-size="10" fill="#be123c">DS: ${ds}</text>
+
+              <rect x="610" y="113" width="190" height="44" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.8" />
+              <text x="705" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#831843">DD: ${dd}</text>
+              <text x="705" y="147" text-anchor="middle" font-size="10" fill="#9d174d">Line: ${target.g3_dam_line || "-"}</text>
+
+              <rect x="610" y="184" width="190" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+              <text x="705" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">G1 Dam Wing</text>
+              <text x="705" y="218" text-anchor="middle" font-size="10" fill="#475569">${g1Right}</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      if (mode === "q_relation") {
+        const relNodes = (relatives || []).slice(0, 6);
+        const linesSvg = relNodes.map((_, idx) => {
+          const y2 = 38 + idx * 36;
+          return `<line x1="210" y1="125" x2="470" y2="${y2}" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4,3" />`;
+        }).join("");
+        const nodesSvg = relNodes.map((r, idx) => {
+          const y2 = 22 + idx * 36;
+          return `
+            <rect x="470" y="${y2}" width="260" height="28" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="600" y="${y2 + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">${r.ear} (${r.breed}) · ${r.g3_sire_line || "-"} × ${r.g3_dam_line || "-"}</text>
+          `;
+        }).join("");
+        return `
+          <div class="diagram-box">
+            <svg viewBox="0 0 760 ${Math.max(240, relNodes.length * 38 + 20)}" width="100%" style="max-width:760px; height:auto; display:block; margin:0 auto;">
+              ${linesSvg}
+              <rect x="30" y="92" width="180" height="66" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
+              <text x="120" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">${target.ear}</text>
+              <text x="120" y="138" text-anchor="middle" font-size="11" fill="#1d4ed8">Links: ${relatives.length}</text>
+              ${nodesSvg}
+            </svg>
+          </div>
+        `;
+      }
+
+      // 向右展開血統書 (q_tree_right)
+      return `
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 220" width="100%" style="max-width:820px; height:auto; display:block; margin:0 auto;">
+            <line x1="170" y1="110" x2="290" y2="65" stroke="#2563eb" stroke-width="2.2" />
+            <line x1="170" y1="110" x2="290" y2="155" stroke="#e11d48" stroke-width="2.2" />
+            <line x1="470" y1="65" x2="550" y2="45" stroke="#2563eb" stroke-width="1.8" />
+            <line x1="470" y1="65" x2="550" y2="88" stroke="#3b82f6" stroke-width="1.8" />
+            <line x1="470" y1="155" x2="550" y2="132" stroke="#e11d48" stroke-width="1.8" />
+            <line x1="470" y1="155" x2="550" y2="175" stroke="#f43f5e" stroke-width="1.8" />
+
+            <rect x="20" y="82" width="150" height="56" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2" />
+            <text x="95" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">${target.ear}</text>
+            <text x="95" y="124" text-anchor="middle" font-size="11" fill="#166534">${target.breed} · G${target.gen_num || 4}</text>
+
+            <rect x="290" y="42" width="180" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+            <text x="380" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">♂ ${sireRoot}</text>
+
+            <rect x="290" y="134" width="180" height="44" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" />
+            <text x="380" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">♀ ${damRoot}</text>
+
+            <rect x="550" y="26" width="245" height="32" rx="6" fill="#eff6ff" stroke="#60a5fa" />
+            <text x="672" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">SS: ${ss} | G1: ${g1Left}</text>
+
+            <rect x="550" y="72" width="245" height="32" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+            <text x="672" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">SD: ${sd}</text>
+
+            <rect x="550" y="116" width="245" height="32" rx="6" fill="#fff1f2" stroke="#fda4af" />
+            <text x="672" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">DS: ${ds} | G1: ${g1Right}</text>
+
+            <rect x="550" y="160" width="245" height="32" rx="6" fill="#fff1f2" stroke="#fecdd3" />
+            <text x="672" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">DD: ${dd}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderSvgBarChart(rows) {
+      if (!rows || rows.length < 2) return "";
+      const items = rows.slice(1, 10).map((r, idx) => {
+        const label = String(r[0] || `#${idx + 1}`).slice(0, 12);
+        let numVal = 0;
+        for (let c = 1; c < r.length; c++) {
+          const n = parseFloat(String(r[c] || "").replace(/[^\d.-]/g, ""));
+          if (!isNaN(n) && n > 0) { numVal = n; break; }
+        }
+        return { label, numVal };
+      });
+      const maxVal = Math.max(1, ...items.map(x => x.numVal));
+      const palette = ["#2563eb", "#10b981", "#8b5cf6", "#f59e0b", "#ef4444", "#06b6d4", "#ec4899", "#6366f1", "#14b8a6"];
+
+      const bars = items.map((it, i) => {
+        const h = Math.max(8, Math.round((it.numVal / maxVal) * 120));
+        const x = 48 + i * 74;
+        const y = 155 - h;
+        const col = palette[i % palette.length];
+        return `
+          <rect x="${x}" y="${y}" width="42" height="${h}" rx="5" fill="${col}" />
+          <text x="${x + 21}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${it.numVal}</text>
+          <text x="${x + 21}" y="172" text-anchor="middle" font-size="10" fill="#334155">${it.label}</text>
+        `;
+      }).join("");
+
+      return `
+        <div class="chart-box">
+          <svg viewBox="0 0 ${Math.max(460, items.length * 78 + 60)} 190" width="100%" style="max-width:780px; height:auto; display:block; margin:0 auto;">
+            <line x1="36" y1="155" x2="${Math.max(440, items.length * 78 + 45)}" y2="155" stroke="#94a3b8" stroke-width="1.5" />
+            ${bars}
+          </svg>
+        </div>
+      `;
+    }
+
     async function executePedigreeTileSearch() {
       const kw = document.getElementById("inpPedSearch").value.trim().toUpperCase();
       const ds = state.pedData || {};
@@ -860,162 +1152,110 @@
       if (key === "q_sow") {
         const sows = pedList.filter(p => p.sex === "FEMALE" || String(p.ear || "").toUpperCase().startsWith("L") || String(p.ear || "").toUpperCase().startsWith("Y"));
         const hits = sows.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
-        metaEl.textContent = `查母豬：命中 ${hits.length} 筆（場域：${state.activeFarm}）`;
+        metaEl.textContent = `${hits.length} (${state.activeFarm})`;
         drawCenteredTable(tblArea,
-          ["Sow Ear\n母豬耳號", "Breed\n品系", "Parity\n胎次", "Mate Boar\n配種公豬", "Born Alive\n活仔數", "Weaned\n離乳數", "Grade\n等級", "DOD\n離場狀態"],
+          ["Ear\n耳號", "Breed\n品系", "Parity\n胎次", "Mate\n配種公豬", "NBA\n活仔", "Weaned\n離乳", "Grade\n等級", "DOD\n離場"],
           hits.slice(0, 100).map(p => [p.ear, p.breed, p.parity, p.mate, p.born_alive, p.weaning, p.grade, p.dod])
         );
       } else if (key === "q_boar") {
         const hits = boarList.filter(b => !kw || JSON.stringify(b).toUpperCase().includes(kw));
-        metaEl.textContent = `查公豬：命中 ${hits.length} 頭公豬`;
+        metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Boar Ear\n公豬耳號", "Breed\n品系", "Grade\n評級", "Collections\n採精次", "Sows Mated\n配種母豬", "Farrow Rate\n分娩率%", "Vitality\n原液活力%", "Avg Vol\n均採精量", "Score\n綜合評分", "Status\n狀態"],
+          ["Ear\n耳號", "Breed\n品系", "Grade\n評級", "Cols\n採精次", "Mated\n配種數", "Far%\n分娩率", "Vit%\n活力", "Vol\n採精量", "Score\n評分", "Status\n狀態"],
           hits.slice(0, 100).map(b => [b.ear, b.breed, b.boar_grade || "-", b.collections, b.sows_mated, b.farrow_rate, b.avg_vitality, b.avg_vol, b.comp_score, b.status])
         );
       } else if (key === "q_semen") {
         const flatSemen = [];
         Object.keys(semenMap).forEach(boarEar => {
-          (semenMap[boarEar] || []).forEach(log => {
-            flatSemen.push({ boarEar, ...log });
-          });
+          (semenMap[boarEar] || []).forEach(log => flatSemen.push({ boarEar, ...log }));
         });
         const hits = flatSemen.filter(s => !kw || JSON.stringify(s).toUpperCase().includes(kw));
-        metaEl.textContent = `查精蟲：命中 ${hits.length} 筆採精紀錄`;
+        metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Boar Ear\n公豬耳號", "Date\n採精日期", "Rest Days\n間隔天", "Volume\n採精量(ml)", "Conc\n濃度", "Vitality\n活力", "TMS\n有效精子", "Doses\n瓶數", "Farrow Rate\n分娩率%"],
+          ["Ear\n耳號", "Date\n日期", "Rest\n間隔", "Vol\n量(mL)", "Conc\n濃度", "Vit\n活力", "TMS\n精子", "Doses\n瓶數", "Far%\n分娩率"],
           hits.slice(0, 120).map(s => [s.boarEar, s.date, s.rest_days, s.vol, s.conc, s.vitality, s.tms, s.doses, s.farrow_rate])
         );
       } else if (key === "q_registry") {
         const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
-        metaEl.textContent = `配種完整與紀錄：命中 ${hits.length} 筆（場域：${state.activeFarm}）`;
+        metaEl.textContent = `${hits.length} (${state.activeFarm})`;
         drawCenteredTable(tblArea,
-          ["Ear No.\n耳號", "Breed\n品系", "Sex\n性別", "Parity\n胎次", "Mate Boar\n最近配種公豬", "Mating Date\n配種日期", "Grade\n等級", "DOD\n離場狀態"],
+          ["Ear\n耳號", "Breed\n品系", "Sex\n性別", "Parity\n胎次", "Mate\n配種公豬", "Date\n配種日", "Grade\n等級", "DOD\n離場"],
           hits.slice(0, 100).map(p => [p.ear, p.breed, p.sex, p.parity, p.mate, p.mating_date, p.grade, p.dod])
         );
       } else if (key === "q_farrow") {
         const hits = pedList.filter(p => p.sex === "FEMALE" && (!kw || JSON.stringify(p).toUpperCase().includes(kw)));
-        metaEl.textContent = `產房分娩與育成：命中 ${hits.length} 筆`;
+        metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Sow Ear\n母豬耳號", "Breed\n品系", "Parity\n胎次", "Batch\n三週次", "Total Born\n總產", "Born Alive\n活仔數", "Stillborn\n白胎", "Weaned\n離乳數", "Birth Wt\n初生重", "Wean Wt\n離乳重"],
+          ["Ear\n耳號", "Breed\n品系", "Parity\n胎次", "Batch\n三週次", "TB\n總產", "NBA\n活仔", "SB\n白胎", "Wean\n離乳", "BWT\n初生重", "WWT\n離乳重"],
           hits.slice(0, 100).map(p => [p.ear, p.breed, p.parity, p.batch, p.total_born, p.born_alive, p.stillborn, p.weaning, p.birth_wt, p.wean_wt])
         );
       } else if (key === "q_mating_audit") {
         const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
-        metaEl.textContent = `配種防呆與缺陷檢核：命中 ${hits.length} 筆`;
+        metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear No.\n耳號", "Breed\n品系", "Sire Line\n父系家族", "Dam Line\n母系家族", "Inbreeding F\n近交係數F", "Grade\n等級", "Offspring Defects\n子代缺陷檢核"],
+          ["Ear\n耳號", "Breed\n品系", "Sire Line\n父系", "Dam Line\n母系", "F%\n近交", "Grade\n等級", "Defects\n缺陷"],
           hits.slice(0, 100).map(p => {
-            const defs = (p.offspring_porkers || []).filter(x => x.defect && x.defect !== "正常").map(x => `${x.ear}:${x.defect}`).join("、") || "無異常";
+            const defs = (p.offspring_porkers || []).filter(x => x.defect && x.defect !== "正常").map(x => `${x.ear}:${x.defect}`).join("、") || "-";
             return [p.ear, p.breed, p.g3_sire_line || "-", p.g3_dam_line || "-", p.inbreeding_f || "0", p.grade, defs];
           })
         );
       } else if (key === "q_carcass") {
         const hits = carcassList.filter(c => !kw || JSON.stringify(c).toUpperCase().includes(kw));
-        metaEl.textContent = `肉豬屠宰回溯：命中 ${hits.length} 筆出欄與親本溯源紀錄`;
+        metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Porker Ear\n肉豬耳號", "Tattoo\n刺青碼", "Sire\n生父公豬", "Dam\n生母母豬", "Sale Date\n銷售日", "Market Wt\n出欄重(kg)", "ADG2\n日增重", "Yield%\n得肉率", "Defects\n遺傳缺陷"],
-          hits.slice(0, 100).map(c => [c.ear, c.tattoo, c.sire, c.dam, c.sale_date, c.wt, c.adg2, c.dr, (c.defects && c.defects.length) ? c.defects.join("、") : "正常"])
+          ["Ear\n耳號", "Tattoo\n刺青", "Sire\n父本", "Dam\n母本", "Date\n日期", "Wt\n體重", "ADG2\n增重", "Yield%\n得肉", "Defects\n缺陷"],
+          hits.slice(0, 100).map(c => [c.ear, c.tattoo, c.sire, c.dam, c.sale_date, c.wt, c.adg2, c.dr, (c.defects && c.defects.length) ? c.defects.join("、") : "-"])
         );
       } else if (key === "q_tree_right" || key === "q_butterfly" || key === "q_relation") {
         const target = pedList.find(p => kw && p.ear.toUpperCase() === kw) || pedList.find(p => !kw || p.ear.toUpperCase().includes(kw));
         if (!target) {
-          metaEl.textContent = "請輸入有效耳號以展開系譜圖（例如 L1123、Y1314、D1400）";
+          metaEl.textContent = tr("noData");
           return;
         }
-        metaEl.textContent = `${key === "q_butterfly" ? "雙翼蝴蝶拓撲樹" : (key === "q_relation" ? "動態關係網交錯" : "向右展開血統書")}：${target.ear}（品系：${target.breed}｜等級：${target.grade}）`;
-        const g1 = target.g1_nodes || {};
-        if (key === "q_butterfly") {
-          visArea.innerHTML = `
-            <div class="ped-tree-grid">
-              <div class="ped-col">
-                <div class="ped-col-h">♂ 父系左翼 (Sire Wing)</div>
-                <div class="ped-node sire">生父/父系：${target.g5_sire || target.g3_sire_full || target.g3_sire_line || "-"}</div>
-                <div class="ped-node sire">祖父 SS：${target.ss_line || target.ss_full || "-"}</div>
-                <div class="ped-node sire">祖母 SD：${target.sd_line || target.sd_full || "-"}</div>
-                <div class="ped-node">曾祖：${[g1.sss, g1.ssd, g1.sds, g1.sdd].filter(x => x && x !== "-").join(" / ") || "-"}</div>
-              </div>
-              <div class="ped-col" style="display:flex; flex-direction:column; justify-content:center;">
-                <div class="ped-col-h">🎯 查詢個體中心</div>
-                <div class="ped-node self">${target.ear}<br/>品系：${target.breed}｜等級：${target.grade}<br/>近交 F：${target.inbreeding_f || "0"}</div>
-              </div>
-              <div class="ped-col">
-                <div class="ped-col-h">♀ 母系右翼 (Dam Wing)</div>
-                <div class="ped-node dam">生母/母系：${target.g5_dam || target.g3_dam_full || target.g3_dam_line || "-"}</div>
-                <div class="ped-node dam">外祖父 DS：${target.ds_line || target.ds_full || "-"}</div>
-                <div class="ped-node dam">外祖母 DD：${target.dd_line || target.dd_full || "-"}</div>
-                <div class="ped-node">曾外祖：${[g1.dss, g1.dsd, g1.dds, g1.ddd].filter(x => x && x !== "-").join(" / ") || "-"}</div>
-              </div>
-            </div>
-          `;
-        } else {
-          visArea.innerHTML = `
-            <div class="ped-tree-grid">
-              <div class="ped-col">
-                <div class="ped-col-h">查詢個體 (Self)</div>
-                <div class="ped-node self">${target.ear} (${target.breed})</div>
-                <div class="ped-node">世代：G${target.gen_num || 4} (${target.gen_cross || "-"})</div>
-              </div>
-              <div class="ped-col">
-                <div class="ped-col-h">父母代 (Parents / G3)</div>
-                <div class="ped-node sire">父本：${target.g5_sire || target.g3_sire_full || target.g3_sire_line || "-"}</div>
-                <div class="ped-node dam">母本：${target.g5_dam || target.g3_dam_full || target.g3_dam_line || "-"}</div>
-              </div>
-              <div class="ped-col">
-                <div class="ped-col-h">祖代與曾祖代 (G2 & G1)</div>
-                <div class="ped-node sire">SS：${target.ss_line || "-"} ｜ SD：${target.sd_line || "-"}</div>
-                <div class="ped-node dam">DS：${target.ds_line || "-"} ｜ DD：${target.dd_line || "-"}</div>
-                <div class="ped-node">G1：${[g1.sss, g1.ssd, g1.sds, g1.sdd, g1.dss, g1.dsd, g1.dds, g1.ddd].filter(x => x && x !== "-").join(" / ") || "-"}</div>
-              </div>
-            </div>
-          `;
-        }
+        const relatives = pedList.filter(p => p.ear !== target.ear && (
+          (target.g3_sire_line && target.g3_sire_line !== "-" && p.g3_sire_line === target.g3_sire_line) ||
+          (target.g3_dam_line && target.g3_dam_line !== "-" && p.g3_dam_line === target.g3_dam_line)
+        ));
+        metaEl.textContent = `${target.ear} (${target.breed} · ${target.grade})`;
+        visArea.innerHTML = renderSvgTreeDiagram(key, target, relatives);
         if (key === "q_relation") {
-          const relatives = pedList.filter(p => p.ear !== target.ear && (
-            (target.g3_sire_line && target.g3_sire_line !== "-" && p.g3_sire_line === target.g3_sire_line) ||
-            (target.g3_dam_line && target.g3_dam_line !== "-" && p.g3_dam_line === target.g3_dam_line)
-          ));
           drawCenteredTable(tblArea,
-            ["Related Ear\n關聯同血脈耳號", "Breed\n品系", "Sex\n性別", "Sire Line\n父系家族", "Dam Line\n母系家族", "Grade\n等級"],
+            ["Ear\n耳號", "Breed\n品系", "Sex\n性別", "Sire Line\n父系", "Dam Line\n母系", "Grade\n等級"],
             relatives.slice(0, 60).map(r => [r.ear, r.breed, r.sex, r.g3_sire_line, r.g3_dam_line, r.grade])
           );
         }
       } else if (key === "q_bloodline") {
         const bMap = ds.bloodline_map || {};
         const ears = Object.keys(bMap).filter(e => !kw || e.toUpperCase().includes(kw));
-        metaEl.textContent = `始祖血脈純度：命中 ${ears.length} 頭個體`;
+        metaEl.textContent = `${ears.length}`;
         drawCenteredTable(tblArea,
-          ["Ear No.\n耳號", "Founder Bloodline Composition\n美系始祖血脈組成比例"],
-          ears.slice(0, 100).map(e => {
-            const comp = Object.keys(bMap[e]).map(k => `${k}: ${(bMap[e][k] * 100).toFixed(1)}%`).join(" ｜ ");
-            return [e, comp];
-          })
+          ["Ear\n耳號", "Bloodlines\n始祖血脈比例"],
+          ears.slice(0, 100).map(e => [e, Object.keys(bMap[e]).map(k => `${k}: ${(bMap[e][k] * 100).toFixed(1)}%`).join(" ｜ ")])
         );
       } else if (key === "q_offspring") {
         const hits = pedList.filter(p => (!kw || JSON.stringify(p).toUpperCase().includes(kw)));
-        metaEl.textContent = `跨代留種追蹤：顯示前 ${Math.min(100, hits.length)} 筆父母與子代關聯`;
+        metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear No.\n耳號", "Breed\n品系", "Sire\n直屬父本", "Dam\n直屬母本", "Gen\n世代", "Grade\n等級", "Status\n在役/離場"],
-          hits.slice(0, 100).map(p => [p.ear, p.breed, p.g5_sire || p.g3_sire_line || "-", p.g5_dam || p.g3_dam_line || "-", `G${p.gen_num || 4}`, p.grade, (p.dod && p.dod !== "-") ? `離場(${p.dod})` : "在役"])
+          ["Ear\n耳號", "Breed\n品系", "Sire\n父本", "Dam\n母本", "Gen\n世代", "Grade\n等級", "DOD\n離場"],
+          hits.slice(0, 100).map(p => [p.ear, p.breed, p.g5_sire || p.g3_sire_line || "-", p.g5_dam || p.g3_dam_line || "-", `G${p.gen_num || 4}`, p.grade, p.dod || "-"])
         );
       } else if (key === "q_blup") {
         const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
-        metaEl.textContent = `BLUP 育種值與近交：命中 ${hits.length} 筆`;
+        metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear No.\n耳號", "Breed\n品系", "EBV_NBA\n活仔育種值", "EBV_ADG2\n日增重育種值", "SPI\n母豬生產力", "MLI\n母系指數", "TSI\n終端父系指數", "Inbreeding F\n近交係數F", "Grade\n等級"],
+          ["Ear\n耳號", "Breed\n品系", "EBV_NBA", "EBV_ADG2", "SPI", "MLI", "TSI", "F%", "Grade\n等級"],
           hits.slice(0, 100).map(p => [p.ear, p.breed, p.ebv_nba, p.ebv_adg2, p.spi, p.mli, p.tsi, p.inbreeding_f || "0", p.grade])
         );
       }
 
-      if ((!tblArea.innerHTML || tblArea.innerHTML.includes("查無符合條件的資料")) && kw) {
+      if ((!tblArea.innerHTML || tblArea.innerHTML.includes(tr("noData"))) && kw) {
         const gasRes = await queryGasBackend_(key.replace(/^q_/, ""), kw);
         if (gasRes && Array.isArray(gasRes.cards) && gasRes.cards.length > 0) {
-          metaEl.textContent = `GAS 資料庫命中 ${gasRes.cards.length} 筆（來源：${gasRes.source}）`;
-          const gasRows = gasRes.cards.map(c => [
-            c.earTag,
-            c.sourceSheet || gasRes.source,
-            (c.fields || []).map(f => `${f.header}: ${f.value}`).join(" ｜ ")
-          ]);
-          drawCenteredTable(tblArea, ["Ear Tag\n耳號", "Source\n資料來源", "Details\n欄位明細"], gasRows);
+          metaEl.textContent = `${gasRes.source} (${gasRes.cards.length})`;
+          drawCenteredTable(tblArea,
+            ["Ear\n耳號", "Source\n來源", "Details\n明細"],
+            gasRes.cards.map(c => [c.earTag, c.sourceSheet || gasRes.source, (c.fields || []).map(f => `${f.header}: ${f.value}`).join(" ｜ ")])
+          );
         }
       }
     }
@@ -1029,6 +1269,7 @@
       document.getElementById("aPanelTitle").textContent = title;
       document.getElementById("aPanelSub").textContent = sub;
       document.getElementById("aPanelSubTabs").innerHTML = "";
+      document.getElementById("aPanelChartArea").innerHTML = "";
       document.getElementById("aPanelTableArea").innerHTML = "";
 
       if (!state.pedData) await syncAllDatabases(false);
@@ -1052,67 +1293,75 @@
       const key = state.activeAnalysisKey;
       const subBox = document.getElementById("aPanelSubTabs");
       const metaEl = document.getElementById("aPanelMeta");
+      const chartArea = document.getElementById("aPanelChartArea");
       const tblArea = document.getElementById("aPanelTableArea");
       subBox.innerHTML = "";
+      chartArea.innerHTML = "";
       tblArea.innerHTML = "";
 
       if (key === "a_wean_sel") {
         const list = ds.weaning_selection || [];
-        metaEl.textContent = `本週與下週離乳挑豬指令：共 ${list.length} 窩`;
-        drawCenteredTable(tblArea,
-          ["Week\n週次", "Batch\n三週次", "Sow Ear\n母豬耳號", "Sow Family\n母系家族", "Breed\n品系", "Boar Ear\n配種公豬", "Plan\n配種分類", "NBA\n活仔", "Weaned\n離乳", "Action\n選留指令"],
-          list.map(w => [w.week, w.batch, w.sow_ear, w.sow_family, w.breed, w.boar_ear, w.plan, w.nba, w.weaned, w.action])
-        );
+        const headers = ["Week\n週次", "Batch\n三週次", "Sow\n母豬", "Family\n家族", "Breed\n品系", "Boar\n公豬", "Plan\n分類", "NBA\n活仔", "Wean\n離乳", "Action\n指令"];
+        const rows = list.map(w => [w.week, w.batch, w.sow_ear, w.sow_family, w.breed, w.boar_ear, w.plan, w.nba, w.weaned, w.action]);
+        metaEl.textContent = `${list.length}`;
+        chartArea.innerHTML = renderSvgBarChart([headers].concat(rows));
+        drawCenteredTable(tblArea, headers, rows);
       } else if (key === "a_dynamics") {
-        renderBlockGroup(ds.dynamics_tables || [], "8週與12月生產銷售動態");
+        renderBlockGroup(ds.dynamics_tables || []);
       } else if (key === "a_repro") {
-        renderBlockGroup((ds.analytics && ds.analytics.repro) || [], "母豬繁殖、產科與難產分析");
+        renderBlockGroup((ds.analytics && ds.analytics.repro) || []);
       } else if (key === "a_breed") {
-        renderBlockGroup((ds.analytics && ds.analytics.breed) || [], "純種遺傳進展與始祖家族排行");
+        renderBlockGroup((ds.analytics && ds.analytics.breed) || []);
       } else if (key === "a_growth") {
-        renderBlockGroup((ds.analytics && ds.analytics.growth) || [], "生長曲線斜率與離乳發情間隔 WSI");
+        renderBlockGroup((ds.analytics && ds.analytics.growth) || []);
       } else if (key === "a_semen") {
-        renderBlockGroup((ds.analytics && ds.analytics.semen) || [], "公豬精液生理與上下午配種時段");
+        renderBlockGroup((ds.analytics && ds.analytics.semen) || []);
       } else if (key === "a_cross_def") {
-        renderBlockGroup((ds.analytics && ds.analytics.cross) || [], "跨代進展、出欄分佈與六大遺傳缺陷溯源");
+        renderBlockGroup((ds.analytics && ds.analytics.cross) || []);
       } else if (key === "a_quota") {
         const q = ds.quota_table || [];
-        metaEl.textContent = "GLA-GP (105) 與 GLA-PS (2000) 存欄定額與留種配額精算";
-        if (q.length >= 2) drawCenteredTable(tblArea, q[0], q.slice(1));
-        else tblArea.innerHTML = '<div class="err-box">尚未載入存欄定額資料</div>';
+        metaEl.textContent = `${Math.max(0, q.length - 1)}`;
+        if (q.length >= 2) {
+          chartArea.innerHTML = renderSvgBarChart(q);
+          drawCenteredTable(tblArea, q[0], q.slice(1));
+        } else tblArea.innerHTML = `<div class="err-box">${tr("noData")}</div>`;
       } else if (key === "a_conserve") {
         const c = ds.conservation_table || [];
-        metaEl.textContent = "純種始祖血脈防斷絕監控（在役 < 3 頭稀缺家族）";
-        if (c.length >= 2) drawCenteredTable(tblArea, c[0], c.slice(1));
-        else tblArea.innerHTML = '<div class="ok-box">全部純種始祖家族在役均達安全門檻</div>';
+        metaEl.textContent = `${Math.max(0, c.length - 1)}`;
+        if (c.length >= 2) {
+          chartArea.innerHTML = renderSvgBarChart(c);
+          drawCenteredTable(tblArea, c[0], c.slice(1));
+        } else tblArea.innerHTML = `<div class="ok-box">OK</div>`;
       } else if (key === "a_audit") {
-        metaEl.textContent = "全域安全監控日誌（僅最高權限 qwert 可檢視）";
+        metaEl.textContent = "qwert";
         loadSecurityAuditLogs();
       }
     }
 
-    function renderBlockGroup(blocks, groupLabel) {
+    function renderBlockGroup(blocks) {
       const subBox = document.getElementById("aPanelSubTabs");
       const metaEl = document.getElementById("aPanelMeta");
+      const chartArea = document.getElementById("aPanelChartArea");
       const tblArea = document.getElementById("aPanelTableArea");
       if (!blocks || !blocks.length) {
-        metaEl.textContent = `${groupLabel}：目前無資料，請先於育種端執行同步更新`;
+        metaEl.textContent = tr("noData");
         return;
       }
       const idx = Math.min(state.activeSubTabIdx, blocks.length - 1);
       subBox.innerHTML = blocks.map((b, i) =>
-        `<button type="button" class="pill-btn ${i === idx ? "active" : ""}" onclick="switchAnalysisSubTab(${i})">${b.cleanTitle || b.rawTitle || ("報表 " + (i + 1))}</button>`
+        `<button type="button" class="pill-btn ${i === idx ? "active" : ""}" onclick="switchAnalysisSubTab(${i})">${b.cleanTitle || b.rawTitle || ("#" + (i + 1))}</button>`
       ).join("");
       const cur = blocks[idx];
-      metaEl.textContent = `${groupLabel} ＞ ${cur.cleanTitle || cur.rawTitle}`;
+      metaEl.textContent = cur.cleanTitle || cur.rawTitle || "";
       if (cur.rows && cur.rows.length >= 2) {
+        chartArea.innerHTML = renderSvgBarChart(cur.rows);
         drawCenteredTable(tblArea, cur.rows[0], cur.rows.slice(1));
       }
     }
 
     async function loadSecurityAuditLogs() {
       const tblArea = document.getElementById("aPanelTableArea");
-      showLoader("正在讀取全域安全監控日誌...");
+      showLoader(tr("syncLoading"));
       try {
         const u = `${APP_CFG.GAS_WEBAPP_URL}?action=telemetry_read&token=${encodeURIComponent(APP_CFG.API_TOKEN)}&pass=${encodeURIComponent(state.profile.code)}`;
         const r = await fetch(u);
@@ -1121,17 +1370,17 @@
         if (j && j.ok && j.data) {
           drawCenteredTable(tblArea, j.data.headers || [], j.data.rows || []);
         } else {
-          tblArea.innerHTML = `<div class="err-box">讀取日誌失敗：${(j && j.error) || "請確認 GAS 權限設定"}</div>`;
+          tblArea.innerHTML = `<div class="err-box">${(j && j.error) || tr("noData")}</div>`;
         }
       } catch (e) {
         hideLoader();
-        tblArea.innerHTML = `<div class="err-box">連線異常：${e.message}</div>`;
+        tblArea.innerHTML = `<div class="err-box">${e.message}</div>`;
       }
     }
 
     function drawCenteredTable(container, headers, rows) {
       if (!rows || !rows.length) {
-        container.innerHTML = '<div class="err-box">查無符合條件的資料</div>';
+        container.innerHTML = `<div class="err-box">${tr("noData")}</div>`;
         return;
       }
       const ths = headers.map(h => `<th>${h}</th>`).join("");
@@ -1159,6 +1408,7 @@
       document.getElementById("dateTxt").textContent = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
     }, 1000);
 
+    applyLanguageToUI();
     syncAllDatabases(true);
   </script>
 </body>
