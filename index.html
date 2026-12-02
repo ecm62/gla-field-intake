@@ -654,7 +654,6 @@
       Object.keys(semenMap).forEach(k => { semenTotalCount += (semenMap[k] || []).length; });
       const carcassList = ds.carcass_sales || [];
 
-      // 個體動態查詢動態磚（先選要查母豬、公豬、精蟲、系譜、屠宰、防呆、血脈、留種、BLUP）
       const queryTiles = [
         { key: "q_sow", title: "查母豬 · Sow Query", sub: "母豬繁育、胎次與生產紀錄", metric: `${sowList.length} Sows`, badge: "查母豬", cls: "c-rose", minTier: 2 },
         { key: "q_boar", title: "查公豬 · Boar Query", sub: "公豬評級、配種率與在役狀態", metric: `${boarList.length} Boars`, badge: "查公豬", cls: "c-purple", minTier: 2 },
@@ -1007,7 +1006,6 @@
         );
       }
 
-      // 若 JSON 沒命中且有輸入關鍵字，嘗試再向 GAS 後端查詢一次
       if ((!tblArea.innerHTML || tblArea.innerHTML.includes("查無符合條件的資料")) && kw) {
         const gasRes = await queryGasBackend_(key.replace(/^q_/, ""), kw);
         if (gasRes && Array.isArray(gasRes.cards) && gasRes.cards.length > 0) {
