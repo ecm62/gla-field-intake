@@ -1,927 +1,1060 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>GLA Metro Field Hub</title>
+  <meta name="theme-color" content="#000000" />
+  <title>Hab Ladang GLA</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --panel: #1e293b;
-      --fg: #f8fafc;
-      --muted: #cbd5e1;
-      --line: rgba(255, 255, 255, 0.14);
-      --accent: #0078d7;
-      --t1: #0078d7;
-      --t2: #00a4ef;
-      --t3: #008272;
-      --t4: #107c10;
-      --t5: #5c2d91;
-      --t6: #d83b01;
-      --t7: #005a9e;
-      --t8: #2b88d8;
+      --wp-bg: #000000;
+      --wp-blue: #0078D7;
+      --wp-cyan: #00BCF2;
+      --wp-green: #107C10;
+      --wp-lime: #60A917;
+      --wp-red: #D83B01;
+      --wp-orange: #FA6800;
+      --wp-purple: #881798;
+      --wp-cobalt: #0050EF;
+      --wp-teal: #008272;
+      --wp-dark: #1A1A1A;
+      --gap: 8px;
     }
 
     body.theme-blue {
-      --bg: #07192d;
-      --surface: #0c2644;
-      --panel: #12365e;
-      --t1: #005a9e;
-      --t2: #0078d7;
-      --t3: #0099bc;
-      --t4: #106ebe;
-      --t5: #004578;
-      --t6: #2b88d8;
-      --t7: #003366;
-      --t8: #3a96dd;
+      --wp-blue: #005A9E; --wp-cyan: #0078D7; --wp-green: #0063B1;
+      --wp-lime: #0099BC; --wp-red: #004E8C; --wp-orange: #2B88D8;
+      --wp-purple: #003966; --wp-cobalt: #002050; --wp-teal: #106EBE;
     }
 
     body.theme-teal {
-      --bg: #061c1f;
-      --surface: #0b2d32;
-      --panel: #114148;
-      --t1: #008272;
-      --t2: #00a4ef;
-      --t3: #0b6a0b;
-      --t4: #0099bc;
-      --t5: #0369a1;
-      --t6: #0f766e;
-      --t7: #0284c7;
-      --t8: #0d9488;
+      --wp-blue: #008272; --wp-cyan: #00B294; --wp-green: #0B6A0B;
+      --wp-lime: #10893E; --wp-red: #038387; --wp-orange: #0099BC;
+      --wp-purple: #014B50; --wp-cobalt: #0284C7; --wp-teal: #0F766E;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    html, body {
-      margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden;
-      background: var(--bg); color: var(--fg);
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans TC", sans-serif;
-      font-size: 14px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body { padding: 10px 12px 66px 12px; min-height: 100vh; }
-
-    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; }
-
-    .top-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 6px; margin-bottom: 8px;
+    body {
+      font-family: 'Segoe UI', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--wp-bg);
+      color: #FFFFFF;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    .pill-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .wp-blue   { background-color: var(--wp-blue);   color: #FFFFFF; }
+    .wp-cyan   { background-color: var(--wp-cyan);   color: #FFFFFF; }
+    .wp-green  { background-color: var(--wp-green);  color: #FFFFFF; }
+    .wp-lime   { background-color: var(--wp-lime);   color: #FFFFFF; }
+    .wp-red    { background-color: var(--wp-red);    color: #FFFFFF; }
+    .wp-orange { background-color: var(--wp-orange); color: #FFFFFF; }
+    .wp-purple { background-color: var(--wp-purple); color: #FFFFFF; }
+    .wp-cobalt { background-color: var(--wp-cobalt); color: #FFFFFF; }
+    .wp-teal   { background-color: var(--wp-teal);   color: #FFFFFF; }
+    .wp-dark   { background-color: var(--wp-dark);   color: #FFFFFF; border: 1px solid #333333; }
 
-    .pill-btn {
-      border: 1px solid var(--line); background: var(--surface); color: var(--fg);
-      border-radius: 4px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    /* ================= Login Screen ================= */
+    #login-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #000000;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
     }
-    .pill-btn.active { background: var(--accent); border-color: #60a5fa; color: #ffffff; }
-
-    .exit-btn {
-      border: 1px solid #f87171; background: #7f1d1d; color: #fecaca;
-      border-radius: 4px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .login-box {
+      width: 100%; max-width: 380px;
+      background: #111111;
+      border-left: 6px solid var(--wp-blue);
+      padding: 32px 24px;
     }
-
-    .status-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px;
+    .login-wp-squares {
+      display: grid; grid-template-columns: repeat(2, 16px); gap: 3px; margin-bottom: 16px;
     }
-    @media (min-width: 768px) { .status-grid { grid-template-columns: repeat(4, 1fr); } }
-
-    .st-box {
-      padding: 9px 11px; border: 1px solid var(--line); background: var(--surface);
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 62px;
+    .login-wp-squares span { width: 16px; height: 16px; display: block; }
+    .login-title { font-size: 23px; font-weight: 400; letter-spacing: 0.4px; color: #FFFFFF; }
+    .login-sub { font-size: 12.5px; color: #A0A0A0; margin-top: 4px; margin-bottom: 20px; }
+    .login-lbl { display: block; font-size: 12px; color: #CCCCCC; margin-bottom: 5px; font-weight: 600; }
+    .pwd-input {
+      width: 100%; padding: 11px 13px; margin-bottom: 12px;
+      border: 2px solid #555555; background: #000000; color: #FFFFFF;
+      font-size: 16px; font-weight: 600; text-align: center; outline: none;
     }
-    .st-main { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; }
-    .st-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    .card {
-      background: var(--surface); border: 1px solid var(--line);
-      padding: 14px; margin-bottom: 12px;
+    .pwd-input:focus { border-color: var(--wp-cyan); }
+    .login-btn {
+      width: 100%; margin-top: 10px; padding: 13px; border: none;
+      background: var(--wp-blue); color: #FFFFFF;
+      font-size: 16px; font-weight: 700; cursor: pointer;
     }
+    .login-btn:active { transform: scale(0.98); background: var(--wp-cobalt); }
+    .login-err { color: #FF6B6B; font-size: 13px; margin-top: 10px; min-height: 18px; text-align: center; }
 
-    .login-card { max-width: 400px; margin: 28px auto; }
-
-    .lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--fg); }
-    .hint { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
-    .inp, .sel, .txt {
-      width: 100%; padding: 8px 10px; border: 1px solid var(--line);
-      font-size: 13px; background: var(--bg); color: var(--fg); border-radius: 2px;
-    }
-
-    .btn-primary {
-      width: 100%; margin-top: 10px; padding: 10px; border: none;
-      background: var(--accent); color: #ffffff; font-size: 14px; font-weight: 800; cursor: pointer;
-    }
-    .btn-sec {
-      padding: 5px 9px; border: 1px solid var(--line); background: var(--panel);
-      color: var(--fg); font-size: 11px; font-weight: 700; cursor: pointer; border-radius: 2px;
-    }
-
-    .sec-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 8px; margin: 14px 0 8px 0; font-size: 14px; font-weight: 800; letter-spacing: 0.4px;
-      text-transform: uppercase;
+    /* ================= Main Container ================= */
+    #app-container {
+      display: none;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 10px 64px;
     }
 
-    /* Windows Phone Metro Grid */
+    .wp-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px; padding: 4px 2px 10px;
+    }
+    .wp-main-title { font-size: 21px; font-weight: 400; letter-spacing: 0.3px; }
+    .wp-controls { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .lang-btn, .icon-btn, .theme-sel {
+      background: #1A1A1A; border: 1px solid #333333; color: #CCCCCC;
+      padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--wp-blue); border-color: var(--wp-blue); color: #FFFFFF; }
+    .exit-btn { background: #7F1D1D; border: 1px solid #DC2626; color: #FFFFFF; padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    /* ================= Top 3 Info Tiles (Time 2x2 + Loc + Forecast) ================= */
+    .top-three-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 76px;
+      gap: var(--gap);
+      margin-bottom: var(--gap);
+      perspective: 1200px;
+    }
+    .top-time-tile { grid-column: span 2; grid-row: span 2; }
+    .top-side-tile { grid-column: span 2; grid-row: span 1; }
+    .time-center-box {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .info-top-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 700; opacity: 0.92;
+    }
+    .info-sub-val {
+      font-size: 11.5px; opacity: 0.92;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* ================= Nav Strip ================= */
+    .wp-nav-strip {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 8px; margin: 12px 0 8px; padding: 6px 2px;
+      border-bottom: 1px solid #262626; font-size: 14px; font-weight: 700;
+    }
+    .edit-toggle-btn {
+      background: #1A1A1A; border: 1px solid #444444; color: #FFFFFF;
+      padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .edit-toggle-btn.active { background: #FFB900; border-color: #FFB900; color: #000000; }
+
+    /* ================= 4-Col Metro Live Tile Grid ================= */
     .metro-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: 106px;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 108px;
       grid-auto-flow: dense;
-      gap: 7px;
+      gap: var(--gap);
+      perspective: 1200px;
     }
-    @media (min-width: 680px) {
-      .metro-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-auto-rows: 112px;
-      }
-    }
+    .span-4x1 { grid-column: span 4; grid-row: span 1; }
+    .span-2x2 { grid-column: span 2; grid-row: span 2; }
+    .span-2x1 { grid-column: span 2; grid-row: span 1; }
+    .span-1x1 { grid-column: span 1; grid-row: span 1; }
 
     .wp-tile {
       position: relative;
-      padding: 10px 11px;
-      color: #ffffff;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 2px solid transparent;
       user-select: none;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-      overflow: hidden;
     }
     .wp-tile:active { transform: scale(0.97); }
-    .wp-tile.sz-1x1 { grid-column: span 1; grid-row: span 1; }
-    .wp-tile.sz-2x1 { grid-column: span 2; grid-row: span 1; }
-    .wp-tile.sz-2x2 { grid-column: span 2; grid-row: span 2; }
-    .wp-tile.selected { border-color: #ffffff; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.45); }
-    .wp-tile.dragging { opacity: 0.45; }
-    .wp-tile.drag-over { border-color: #fde047; }
+    .wp-tile.flipped-x { transform: rotateX(180deg); }
+    .wp-tile.flipped-y { transform: rotateY(180deg); }
+    .wp-tile.dragging { opacity: 0.4; }
+    .wp-tile.drag-over { outline: 2.5px solid #FFFFFF; outline-offset: -2px; }
 
-    .wp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-    .wp-icon { width: 32px; height: 32px; flex-shrink: 0; }
-    .wp-metric { font-size: 13px; font-weight: 800; opacity: 0.95; }
-    .wp-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; }
-    .wp-title { font-size: 13px; font-weight: 800; line-height: 1.15; }
-
-    .wp-controls {
-      display: none; gap: 3px; z-index: 3;
+    .edit-mode .wp-tile {
+      outline: 1.5px dashed rgba(255, 255, 255, 0.7);
+      outline-offset: -3px;
+      cursor: grab;
     }
-    body.edit-layout .wp-controls { display: flex; }
-    .wp-ctrl-btn {
-      background: rgba(15, 23, 42, 0.72); color: #ffffff; border: 1px solid rgba(255,255,255,0.35);
-      font-size: 10px; font-weight: 800; padding: 2px 5px; cursor: pointer;
+    .tile-resize-bar {
+      display: none; position: absolute; top: 4px; left: 5px; z-index: 20; gap: 3px;
+    }
+    .edit-mode .tile-resize-bar { display: flex; }
+    .sz-chip {
+      background: rgba(0, 0, 0, 0.8); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      font-size: 10px; font-weight: 700; padding: 2px 5px; cursor: pointer;
+    }
+    .sz-chip.active { background: #FFB900; color: #000000; border-color: #FFB900; }
+
+    .tile-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      padding: 10px 11px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden;
+    }
+    .tile-back-x { transform: rotateX(180deg); }
+    .tile-back-y { transform: rotateY(180deg); }
+
+    .tile-logo-wrap {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .tile-logo {
+      width: 44px; height: 44px; flex-shrink: 0;
+    }
+    .span-2x2 .tile-logo { width: 68px; height: 68px; }
+    .span-1x1 .tile-logo { width: 34px; height: 34px; }
+
+    .tile-badge {
+      font-size: 11px; font-weight: 700; opacity: 0.9;
+    }
+    .tile-big-text {
+      margin-top: auto;
+      font-size: 15.5px; font-weight: 700; line-height: 1.2;
+      word-break: break-word;
+    }
+    .span-2x2 .tile-big-text { font-size: 20px; }
+    .span-1x1 .tile-big-text { font-size: 12px; }
+    .tile-sub-note {
+      font-size: 11px; opacity: 0.88; margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-    @media (min-width: 680px) { .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-    .batch-item { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    /* ================= Forms & Panels ================= */
+    .panel-box {
+      background: #111111; border: 1px solid #333333;
+      padding: 14px; margin-top: 10px;
+    }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #2A2A2A;
+    }
+    .panel-title { font-size: 16px; font-weight: 700; color: var(--wp-cyan); }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
+    }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .lbl { display: block; font-size: 12px; font-weight: 700; color: #E2E8F0; margin-bottom: 4px; }
+    .hint { font-size: 11px; color: #94A3B8; margin-top: 3px; line-height: 1.35; }
+    .inp, .sel, .txt {
+      width: 100%; padding: 8px 10px; border: 1.5px solid #444444;
+      background: #000000; color: #FFFFFF; font-size: 13px; outline: none;
+    }
+    .inp:focus, .sel:focus, .txt:focus { border-color: var(--wp-cyan); }
+    .btn-primary {
+      width: 100%; margin-top: 12px; padding: 11px; border: none;
+      background: var(--wp-blue); color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .btn-sec {
+      padding: 6px 10px; border: 1px solid #555555; background: #1E1E1E;
+      color: #FFFFFF; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-sec.active { background: var(--wp-blue); border-color: var(--wp-blue); }
+    .batch-item { padding: 10px 0; border-bottom: 1px dashed #3A3A3A; }
     .batch-item:last-child { border-bottom: none; }
-    .batch-head { font-size: 12px; font-weight: 800; color: #7dd3fc; margin-bottom: 6px; }
+    .batch-head { font-size: 12.5px; font-weight: 700; color: var(--wp-cyan); margin-bottom: 4px; }
     .chk-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-    .chk-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; }
+    .chk-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; }
 
+    .msg-ok { margin-top: 10px; padding: 9px 11px; background: #14532D; color: #BBF7D0; font-size: 13px; font-weight: 700; }
+    .msg-err { margin-top: 10px; padding: 9px 11px; background: #7F1D1D; color: #FECACA; font-size: 13px; font-weight: 700; }
+
+    /* ================= Tables & Charts ================= */
     .tbl-wrap {
-      overflow-x: auto; border: 1px solid var(--line); background: var(--bg);
-      margin-top: 8px; max-height: 440px;
+      overflow-x: auto; border: 1px solid #333333; background: #0A0A0A;
+      margin-top: 10px; max-height: 440px;
     }
     table.q-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
     table.q-tbl thead th {
       position: sticky; top: 0; z-index: 2;
-      background: var(--panel); color: #ffffff; font-weight: 700; padding: 7px 8px;
-      border-bottom: 1px solid var(--line); text-align: center; vertical-align: bottom; white-space: pre-line;
+      background: var(--wp-blue); color: #FFFFFF; font-weight: 700;
+      padding: 7px 8px; border: 1px solid #2A2A2A;
+      text-align: center; vertical-align: bottom; white-space: pre-line;
     }
     table.q-tbl tbody td {
-      padding: 6px 8px; border-bottom: 1px solid var(--line);
-      text-align: center; vertical-align: middle; color: var(--fg);
+      padding: 6px 8px; border: 1px solid #222222;
+      text-align: center; vertical-align: middle; color: #F1F5F9;
     }
-
-    .diagram-box, .chart-box {
-      margin-top: 8px; padding: 10px; border: 1px solid var(--line);
-      background: var(--bg); overflow-x: auto;
+    .chart-box, .diagram-box {
+      margin-top: 10px; padding: 10px; border: 1px solid #333333;
+      background: #0A0A0A; overflow-x: auto;
     }
-
-    .err-box { margin-top: 8px; padding: 8px 10px; background: #7f1d1d; color: #fecaca; font-size: 12px; font-weight: 700; }
-    .ok-box { margin-top: 8px; padding: 8px 10px; background: #14532d; color: #bbf7d0; font-size: 12px; font-weight: 700; }
 
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; height: 50px;
-      background: var(--surface); border-top: 1px solid var(--line);
-      display: flex; gap: 10px; padding: 7px 12px; z-index: 40;
+      background: #111111; border-top: 1px solid #2A2A2A;
+      display: flex; gap: 8px; padding: 7px 10px; z-index: 40;
     }
     .nav-btn {
-      flex: 1; border: 1px solid var(--line); background: var(--panel);
-      color: var(--fg); font-size: 13px; font-weight: 700; cursor: pointer;
+      flex: 1; border: 1px solid #333333; background: #1A1A1A;
+      color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top-bar">
-      <div class="pill-group">
-        <button type="button" class="pill-btn active" data-lang="en" onclick="setLang('en')">EN</button>
-        <button type="button" class="pill-btn" data-lang="ms" onclick="setLang('ms')">BM</button>
-        <button type="button" class="pill-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">中文</button>
+
+  <!-- Login -->
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-wp-squares">
+        <span style="background:#D83B01;"></span>
+        <span style="background:#107C10;"></span>
+        <span style="background:#0078D7;"></span>
+        <span style="background:#FFB900;"></span>
       </div>
-      <div class="pill-group">
-        <select id="themeSel" class="pill-btn" onchange="setTheme(this.value)">
+      <div class="login-title" id="login-title">Hab Ladang GLA</div>
+      <div class="login-sub">Field Data Hub · Kemasukan Data Lapangan</div>
+      <label class="login-lbl" id="lbl-user">Nama Pekerja</label>
+      <input type="text" id="inp-user" class="pwd-input" style="letter-spacing:1px;" />
+      <label class="login-lbl" id="lbl-pwd">Kata Laluan</label>
+      <input type="password" id="pwd-field" class="pwd-input" placeholder="•••••" maxlength="12" onkeydown="if(event.key==='Enter') handleLogin();" />
+      <button type="button" id="login-submit-btn" class="login-btn" onclick="handleLogin()">Masuk</button>
+      <div id="login-err" class="login-err"></div>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div id="app-container">
+    <div class="wp-header">
+      <div id="app-main-title" class="wp-main-title">Hab Ladang GLA</div>
+      <div class="wp-controls">
+        <button id="lang-ms" class="lang-btn active" onclick="setLang('ms')">BM</button>
+        <button id="lang-en" class="lang-btn" onclick="setLang('en')">EN</button>
+        <button id="lang-zh" class="lang-btn" onclick="setLang('zh')">中文</button>
+        <select id="theme-sel" class="theme-sel" onchange="setTheme(this.value)">
           <option value="metro">Metro</option>
           <option value="blue">Blue</option>
           <option value="teal">Teal</option>
         </select>
-        <button type="button" class="pill-btn" id="btnEditLayout" onclick="toggleEditLayout()"></button>
-        <div id="farmSwitchGroup" class="pill-group"></div>
-        <button type="button" class="pill-btn" id="btnSync" onclick="syncAllDatabases()"></button>
-        <button type="button" class="exit-btn" id="btnExit" onclick="doLogout()"></button>
+        <span id="farm-switch"></span>
+        <button class="icon-btn" onclick="syncAllDatabases()" title="Sync">🔄</button>
+        <button class="exit-btn" id="btn-exit" onclick="handleLogout()">Keluar</button>
       </div>
     </div>
 
-    <div class="status-grid">
-      <div class="st-box st-time"><div class="st-main" id="clockTxt">--:--:--</div><div class="st-sub" id="dateTxt">----/--/--</div></div>
-      <div class="st-box st-role"><div class="st-main" id="roleTxt">-</div><div class="st-sub" id="farmTxt">-</div></div>
-      <div class="st-box st-sync"><div class="st-main" id="syncCountTxt">-</div><div class="st-sub" id="syncTimeTxt">-</div></div>
-      <div class="st-box st-mode"><div class="st-main" id="modeTxt">-</div><div class="st-sub" id="queueTxt">0</div></div>
+    <!-- Top 3 Dynamic Tiles -->
+    <div class="top-three-grid">
+      <div class="wp-tile wp-blue top-time-tile" onclick="this.classList.toggle('flipped-x')">
+        <div class="tile-face wp-blue">
+          <div class="info-top-row">
+            <span id="lbl-tile-date">Tarikh & Masa</span>
+            <span id="iso-week-tag">W--</span>
+          </div>
+          <div class="time-center-box">
+            <div id="live-clock" style="font-size:28px; font-weight:600;">--:--:--</div>
+            <div id="live-date" style="font-size:13.5px; margin-top:4px;">----/--/--</div>
+            <div id="live-weekday" style="font-size:12px; margin-top:3px; opacity:0.9;">--</div>
+          </div>
+        </div>
+        <div class="tile-face wp-cobalt tile-back-x">
+          <div class="info-top-row"><span>GLA</span><span id="badge-farm">-</span></div>
+          <div class="time-center-box">
+            <div id="badge-user" style="font-size:17px; font-weight:700;">-</div>
+            <div id="queue-badge" style="font-size:12px; margin-top:4px;">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wp-tile wp-cyan top-side-tile" onclick="this.classList.toggle('flipped-x')">
+        <div class="tile-face wp-cyan">
+          <div class="info-top-row">
+            <span id="lbl-tile-loc">Lokasi & Suhu</span>
+            <span id="weather-now-temp" style="font-size:16px; font-weight:700;">--°C</span>
+          </div>
+          <div class="info-sub-val">Serian, Sarawak</div>
+        </div>
+        <div class="tile-face wp-blue tile-back-x">
+          <div class="info-top-row">
+            <span>Humidity</span>
+            <span id="weather-humidity" style="font-size:16px; font-weight:700;">--%</span>
+          </div>
+          <div class="info-sub-val">Sarawak</div>
+        </div>
+      </div>
+
+      <div class="wp-tile wp-green top-side-tile" onclick="this.classList.toggle('flipped-x')">
+        <div class="tile-face wp-green">
+          <div class="info-top-row">
+            <span id="lbl-tile-fc">6 Jam Depan</span>
+            <span id="weather-next6" style="font-size:15px; font-weight:700;">--°C</span>
+          </div>
+          <div id="weather-next6-sub" class="info-sub-val">--%</div>
+        </div>
+        <div class="tile-face wp-lime tile-back-x">
+          <div class="info-top-row">
+            <span>DB</span>
+            <span id="db-count-tag">0</span>
+          </div>
+          <div id="db-time-tag" class="info-sub-val">-</div>
+        </div>
+      </div>
     </div>
 
-    <section id="loginCard" class="card login-card">
-      <div style="font-size:16px;font-weight:800;margin-bottom:10px;" id="loginTitle"></div>
-      <div style="margin-bottom:8px;">
-        <label class="lbl" for="inpUser" id="lblUser"></label>
-        <input type="text" id="inpUser" class="inp" />
-      </div>
-      <div style="margin-bottom:8px;">
-        <label class="lbl" for="inpCode" id="lblCode"></label>
-        <input type="password" id="inpCode" class="inp" onkeydown="if(event.key==='Enter') doLogin();" />
-      </div>
-      <button type="button" class="btn-primary" id="btnLogin" onclick="doLogin()"></button>
-      <div id="loginErr" class="err-box hidden"></div>
-    </section>
+    <!-- Section 1: 8 Field Intake Modules with Big SVG Logos -->
+    <div class="wp-nav-strip">
+      <span id="sec-intake-title">Kemasukan Data Lapangan</span>
+      <button id="edit-layout-btn" class="edit-toggle-btn" onclick="toggleEditMode()">✏️ Susun & Saiz</button>
+    </div>
 
-    <main id="appMain" class="hidden">
-      <div class="sec-head">
-        <span id="secIntakeTitle"></span>
-        <span style="font-size:11px;color:var(--muted);" id="editHint"></span>
-      </div>
+    <div id="intake-grid" class="metro-grid"></div>
 
-      <div class="card">
-        <div class="metro-grid" id="intakeModuleGrid"></div>
-
-        <div id="intakeFormBox" class="hidden" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <strong id="intakeFormTitle" style="font-size:14px;color:#7dd3fc;"></strong>
-            <div class="pill-group">
-              <button type="button" class="btn-sec hidden" id="btnNextBatch" onclick="saveCurrentBatchToQueue()"></button>
-              <button type="button" class="btn-sec" id="btnCloseIntake" onclick="closeIntakeForm()"></button>
-            </div>
-          </div>
-          <div id="psExtraBox" class="form-grid hidden"></div>
-          <div id="intakeFieldsArea" style="margin-top:8px;"></div>
-          <button type="button" class="btn-primary" id="btnSubmitIntake" onclick="submitFieldIntake()"></button>
-          <div id="intakeMsg" class="hidden"></div>
+    <!-- Intake Form Panel -->
+    <div id="intake-panel" class="panel-box hidden">
+      <div class="panel-head">
+        <span id="intake-panel-title" class="panel-title"></span>
+        <div class="wp-controls">
+          <button type="button" class="btn-sec hidden" id="btn-next-5" onclick="saveCurrentBatchToQueue()"></button>
+          <button type="button" class="btn-sec" id="btn-close-intake" onclick="closeIntake()"></button>
         </div>
       </div>
+      <div id="ps-extra-box" class="form-grid hidden"></div>
+      <div id="intake-form-body"></div>
+      <button type="button" class="btn-primary" id="btn-submit-intake" onclick="submitIntake()"></button>
+      <div id="intake-msg" class="hidden"></div>
+    </div>
 
-      <div id="lookupAndAnalysisSection" class="hidden">
-        <div class="sec-head"><span id="secQueryTitle"></span></div>
-        <div class="metro-grid" id="queryTilesGrid"></div>
-
-        <div id="queryDetailPanel" class="card hidden" style="margin-top:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong id="qPanelTitle"></strong>
-            <button type="button" class="btn-sec" id="btnCloseQuery" onclick="closeQueryPanel()"></button>
-          </div>
-          <div style="display:flex;gap:6px;margin-top:8px;">
-            <input type="text" id="inpPedSearch" class="inp" onkeydown="if(event.key==='Enter') executePedigreeTileSearch();" />
-            <button type="button" class="btn-primary" id="btnRunQuery" style="width:auto;margin-top:0;padding:0 18px;" onclick="executePedigreeTileSearch()"></button>
-          </div>
-          <div id="qPanelMeta" class="hint"></div>
-          <div id="qPanelVisualArea"></div>
-          <div id="qPanelTableArea"></div>
-        </div>
-
-        <div class="sec-head" id="warRoomHeader"><span id="secWarTitle"></span></div>
-        <div class="metro-grid" id="analysisTilesGrid"></div>
-
-        <div id="analysisDetailPanel" class="card hidden" style="margin-top:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong id="aPanelTitle"></strong>
-            <button type="button" class="btn-sec" id="btnCloseAnalysis" onclick="closeAnalysisPanel()"></button>
-          </div>
-          <div id="aPanelSubTabs" class="pill-group" style="margin-top:8px;"></div>
-          <div id="aPanelMeta" class="hint"></div>
-          <div id="aPanelChartArea"></div>
-          <div id="aPanelTableArea"></div>
-        </div>
+    <!-- Section 2: Lookup & Farm Info (Visible for 510067 / qwert) -->
+    <div id="info-section" class="hidden">
+      <div class="wp-nav-strip">
+        <span id="sec-info-title">Pengumpulan Maklumat Ladang</span>
       </div>
-    </main>
+      <div id="info-grid" class="metro-grid"></div>
+
+      <div id="info-panel" class="panel-box hidden">
+        <div class="panel-head">
+          <span id="info-panel-title" class="panel-title"></span>
+          <button type="button" class="btn-sec" id="btn-close-info" onclick="closeInfo()"></button>
+        </div>
+        <div style="display:flex; gap:6px; margin-top:10px;">
+          <input type="text" id="inp-search" class="inp" onkeydown="if(event.key==='Enter') runInfoQuery();" />
+          <button type="button" class="btn-primary" id="btn-run-search" style="width:auto; margin-top:0; padding:0 18px;" onclick="runInfoQuery()"></button>
+        </div>
+        <div id="info-meta" class="hint"></div>
+        <div id="info-visual"></div>
+        <div id="info-table"></div>
+      </div>
+    </div>
   </div>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn" id="btnNavBack" onclick="closeAllPanels()"></button>
-    <button type="button" class="nav-btn" id="btnNavTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"></button>
+    <button type="button" class="nav-btn" id="btn-nav-back" onclick="closeIntake();closeInfo();"></button>
+    <button type="button" class="nav-btn" id="btn-nav-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"></button>
   </nav>
 
-  <script>
-    const APP_CFG = {
-      GAS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbxubHb4xFyPbC8GfSdaFLppZ0f563ICpbWR-suJ253AhfTb2WifXSaVSm8D572VAFSj/exec",
-      API_TOKEN: "GLA_FIELD_INTAKE_TOKEN_2026",
-      PEDIGREE_JSON_URLS: [
-        "https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_master.json",
-        "https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_c.json",
-        "https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_m.json",
-        "https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_w.json"
-      ]
-    };
+<script>
+  const APP_CFG = {
+    GAS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbxubHb4xFyPbC8GfSdaFLppZ0f563ICpbWR-suJ253AhfTb2WifXSaVSm8D572VAFSj/exec",
+    API_TOKEN: "GLA_FIELD_INTAKE_TOKEN_2026",
+    PEDIGREE_JSON_URLS: [
+      "https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_master.json",
+      "https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_c.json",
+      "https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_m.json",
+      "https://raw.githubusercontent.com/ecm62/GLA-pedigree-family-tree/main/data_w.json"
+    ]
+  };
 
-    const I18N = {
-      en: {
-        sync: "Sync", exit: "Exit", editOn: "Edit Tiles", editDone: "Done",
-        editHint: "Drag tiles or cycle size (1x1 / 2x1 / 2x2)",
-        guest: "Signed Out", farm: "Farm", syncLoading: "Loading...", syncReady: "Records",
-        syncWait: "Pending", syncUpdated: "Updated", modeTxt: "Field Hub", queueLbl: "Queued",
-        loginTitle: "GLA Field Hub", lblUser: "Name", phUser: "Worker name",
-        lblCode: "Passcode", phCode: "Passcode", btnLogin: "Enter",
-        errName: "Name required", errCode: "Invalid passcode",
-        secIntakeTitle: "Field Intake", secQueryTitle: "Individual Lookup", secWarTitle: "Farm Information",
-        closeForm: "Close", next5: "Save & Next 5", submitIntake: "Submit", closePanel: "Close",
-        searchBtn: "Search", phSearch: "Ear tag / tattoo / line", navBack: "Close Panels", navTop: "Top",
-        noData: "No records", sentOk: "Submitted", sentErr: "Failed", allFarms: "All",
-        psWing: "Zone", psRoom: "Room", slotNo: "#", sowEar: "Sow Ear", boarEar: "Boar Ear",
-        date: "Date", heatDate: "Heat", mateDate: "Mate", bornTotal: "Total", bornAlive: "Alive",
-        stillborn: "Stillborn", mummy: "Mummy", weanCount: "Weaned", weanWt: "Wean kg",
-        volMl: "ml", motility: "Motility%", note: "Note", fwMeterTab: "Meter & Heads", fwFeedTab: "Feed Bags",
-        tempAm: "AM °C", tempPm: "PM °C", meterAm: "07:00", meterPm: "17:00",
-        customFeed: "Code", customBags: "Bags", sex: "Sex", female: "Female", male: "Male",
-        breed: "Breed", wtKg: "kg", teatL: "Teat L", teatR: "Teat R", backLen: "Back cm",
-        backHint: "Ear base / behind shoulder to tail root (not tip).",
-        legF: "Front Leg", legR: "Rear Leg", chestG: "Chest cm", traitNote: "Traits",
-        pigletNoEar: "No ear tag yet", drug: "Drug", reason: "Reason", earOrSow: "Piglet OR Sow",
-        defCount: "Count", defHead: "Head", defTail: "Tail", defVulva: "Vulva", defLeg: "Legs",
-        defOther: "Other", saleEar: "Sale Ear", saleWt: "kg",
-        m_gestation: "Mating", m_farrowing: "Farrowing", m_boar_semen: "Semen", m_daily_fw: "Water & Feed",
-        m_conformation: "Conformation", m_treatment_mortality: "Treatment", m_malformation_disease: "Defects", m_exit_sales: "Exit",
-        q_sow: "Sows", q_boar: "Boars", q_semen: "Semen", q_registry: "Registry", q_farrow: "Farrow",
-        q_mating_audit: "Audit", q_carcass: "Carcass", q_tree_right: "Pedigree", q_butterfly: "Butterfly",
-        q_relation: "Network", q_bloodline: "Bloodline", q_offspring: "Offspring", q_blup: "BLUP",
-        a_wean_sel: "Wean Sel", a_dynamics: "8W/12M", a_repro: "Repro", a_breed: "Rank",
-        a_growth: "Growth", a_semen: "AM/PM", a_cross_def: "Defects", a_quota: "Quota", a_conserve: "Line", a_audit: "Log"
-      },
-      ms: {
-        sync: "Segerak", exit: "Keluar", editOn: "Ubah Jubin", editDone: "Selesai",
-        editHint: "Seret jubin atau tukar saiz (1x1 / 2x1 / 2x2)",
-        guest: "Belum Masuk", farm: "Ladang", syncLoading: "Memuatkan...", syncReady: "Rekod",
-        syncWait: "Menunggu", syncUpdated: "Kemaskini", modeTxt: "Hab Ladang", queueLbl: "Barisan",
-        loginTitle: "Hab Ladang GLA", lblUser: "Nama", phUser: "Nama pekerja",
-        lblCode: "Kod", phCode: "Kod laluan", btnLogin: "Masuk",
-        errName: "Nama diperlukan", errCode: "Kod tidak sah",
-        secIntakeTitle: "Kemasukan", secQueryTitle: "Carian Individu", secWarTitle: "Maklumat Ladang",
-        closeForm: "Tutup", next5: "Simpan & +5", submitIntake: "Hantar", closePanel: "Tutup",
-        searchBtn: "Cari", phSearch: "No. telinga / tatu", navBack: "Tutup Panel", navTop: "Atas",
-        noData: "Tiada rekod", sentOk: "Dihantar", sentErr: "Gagal", allFarms: "Semua",
-        psWing: "Zon", psRoom: "Bilik", slotNo: "#", sowEar: "Telinga Induk", boarEar: "Telinga Pejantan",
-        date: "Tarikh", heatDate: "Berahi", mateDate: "Kahwin", bornTotal: "Jumlah", bornAlive: "Hidup",
-        stillborn: "Mati", mummy: "Mumia", weanCount: "Cerai", weanWt: "Berat kg",
-        volMl: "ml", motility: "Motiliti%", note: "Catatan", fwMeterTab: "Meter & Ternakan", fwFeedTab: "Beg Makanan",
-        tempAm: "Pagi °C", tempPm: "Petang °C", meterAm: "07:00", meterPm: "17:00",
-        customFeed: "Kod", customBags: "Beg", sex: "Jantina", female: "Betina", male: "Jantan",
-        breed: "Baka", wtKg: "kg", teatL: "Puting K", teatR: "Puting Ka", backLen: "Belakang cm",
-        backHint: "Pangkal telinga / bahu ke pangkal ekor.",
-        legF: "Kaki Depan", legR: "Kaki Belakang", chestG: "Dada cm", traitNote: "Ciri",
-        pigletNoEar: "Tiada tag telinga", drug: "Ubat", reason: "Sebab", earOrSow: "Anak ATAU Induk",
-        defCount: "Bilangan", defHead: "Kepala", defTail: "Ekor", defVulva: "Vulva", defLeg: "Kaki",
-        defOther: "Lain", saleEar: "Tag Jualan", saleWt: "kg",
-        m_gestation: "Kahwin", m_farrowing: "Beranak", m_boar_semen: "Mani", m_daily_fw: "Air & Makanan",
-        m_conformation: "Fizikal", m_treatment_mortality: "Rawatan", m_malformation_disease: "Cacat", m_exit_sales: "Keluar",
-        q_sow: "Induk", q_boar: "Pejantan", q_semen: "Mani", q_registry: "Rekod", q_farrow: "Beranak",
-        q_mating_audit: "Semak", q_carcass: "Karkas", q_tree_right: "Salasilah", q_butterfly: "Kupu-kupu",
-        q_relation: "Rangkaian", q_bloodline: "Asal", q_offspring: "Keturunan", q_blup: "BLUP",
-        a_wean_sel: "Pilihan", a_dynamics: "8W/12M", a_repro: "Pembiakan", a_breed: "Ranking",
-        a_growth: "Tumbesaran", a_semen: "Pagi/Ptng", a_cross_def: "Cacat", a_quota: "Kuota", a_conserve: "Asal", a_audit: "Log"
-      },
-      "zh-TW": {
-        sync: "同步", exit: "離開", editOn: "編排磚塊", editDone: "完成",
-        editHint: "可拖曳移動磚塊或切換尺寸（1x1 / 2x1 / 2x2）",
-        guest: "未登入", farm: "場域", syncLoading: "載入中...", syncReady: "筆數",
-        syncWait: "待同步", syncUpdated: "更新", modeTxt: "現場作業", queueLbl: "暫存",
-        loginTitle: "GLA 現場作業", lblUser: "姓名", phUser: "操作人員",
-        lblCode: "密碼", phCode: "密碼", btnLogin: "進入",
-        errName: "請輸入姓名", errCode: "密碼錯誤",
-        secIntakeTitle: "現場採集", secQueryTitle: "個體查詢", secWarTitle: "全場資訊",
-        closeForm: "收合", next5: "暫存＋5", submitIntake: "送出", closePanel: "收合",
-        searchBtn: "查詢", phSearch: "耳號 / 刺青 / 家族", navBack: "收合面板", navTop: "頂部",
-        noData: "無資料", sentOk: "已送出", sentErr: "失敗", allFarms: "全部",
-        psWing: "區域", psRoom: "房號", slotNo: "#", sowEar: "母豬耳號", boarEar: "公豬耳號",
-        date: "日期", heatDate: "發情", mateDate: "配種", bornTotal: "總產", bornAlive: "活仔",
-        stillborn: "死胎", mummy: "黑胎", weanCount: "離乳", weanWt: "窩重kg",
-        volMl: "ml", motility: "活力%", note: "備註", fwMeterTab: "水錶與頭數", fwFeedTab: "飼料包數",
-        tempAm: "早溫°C", tempPm: "午溫°C", meterAm: "07:00", meterPm: "17:00",
-        customFeed: "料號", customBags: "包數", sex: "性別", female: "母", male: "公",
-        breed: "品種", wtKg: "kg", teatL: "左乳", teatR: "右乳", backLen: "背長cm",
-        backHint: "耳根／肩胛後緣至尾根（非尾尖）。",
-        legF: "前腿高", legR: "後腿高", chestG: "胸圍cm", traitNote: "特殊性狀",
-        pigletNoEar: "未打耳號仔豬", drug: "用藥", reason: "原因", earOrSow: "仔豬 或 母豬",
-        defCount: "頭數", defHead: "頭", defTail: "尾", defVulva: "陰部", defLeg: "腳",
-        defOther: "其他", saleEar: "出欄耳號", saleWt: "kg",
-        m_gestation: "配種", m_farrowing: "分娩", m_boar_semen: "採精", m_daily_fw: "水錶飼料",
-        m_conformation: "體型", m_treatment_mortality: "治療", m_malformation_disease: "畸形", m_exit_sales: "離場",
-        q_sow: "母豬", q_boar: "公豬", q_semen: "精蟲", q_registry: "主檔", q_farrow: "產房",
-        q_mating_audit: "防呆", q_carcass: "屠宰", q_tree_right: "血統書", q_butterfly: "蝴蝶樹",
-        q_relation: "關係網", q_bloodline: "血脈", q_offspring: "留種", q_blup: "BLUP",
-        a_wean_sel: "挑豬", a_dynamics: "8W/12M", a_repro: "繁殖", a_breed: "排行",
-        a_growth: "生長", a_semen: "時段", a_cross_def: "缺陷", a_quota: "定額", a_conserve: "保育", a_audit: "日誌"
-      }
-    };
+  // 自訂高辨識度 SVG 大圖案 (Logo 為主)
+  const LOGOS = {
+    // 配種與發情：雙環交配連結
+    gestation: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5"><circle cx="24" cy="34" r="13"/><circle cx="40" cy="30" r="13"/><path d="M49 21l8-8m0 0h-7m7 0v7"/></svg>',
+    // 分娩與離乳：母豬帶小豬
+    farrowing: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="26" cy="30" rx="16" ry="11" fill="rgba(255,255,255,0.22)"/><circle cx="14" cy="24" r="5" fill="#fff"/><path d="M18 40v7m14-7v7"/><ellipse cx="47" cy="41" rx="8" ry="6" fill="rgba(255,255,255,0.35)"/><path d="M43 47v4m7-4v4"/></svg>',
+    // 公豬採精：公豬頭帶獠牙
+    boar_semen: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="17" fill="rgba(255,255,255,0.18)"/><path d="M19 22l-5-10 11 4M45 22l5-10-11 4"/><ellipse cx="32" cy="40" rx="7" ry="5" fill="rgba(255,255,255,0.3)"/><path d="M22 41c-4 1-7-2-8-6M42 41c4 1 7-2 8-6" stroke-width="3.5"/></svg>',
+    // 每日水錶與飼料：飼料袋＋水滴
+    daily_fw: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><rect x="10" y="18" width="26" height="34" rx="4" fill="rgba(255,255,255,0.22)"/><path d="M16 18l3-6h8l3 6M16 32h14M16 40h14"/><path d="M49 20c-6 8-9 13-9 18a9 9 0 0 0 18 0c0-5-3-10-9-18z" fill="rgba(255,255,255,0.35)"/></svg>',
+    // 選種體型測定：量尺＋豬身
+    conformation: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="10" y="12" width="44" height="10" fill="rgba(255,255,255,0.25)"/><path d="M18 12v6m8-6v4m8-4v6m8-6v4"/><ellipse cx="32" cy="42" rx="18" ry="10" fill="rgba(255,255,255,0.18)"/><path d="M22 51v6m20-6v6"/></svg>',
+    // 治療與死亡：醫療十字
+    treatment_mortality: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5"><rect x="10" y="14" width="44" height="36" rx="4" fill="rgba(255,255,255,0.2)"/><path d="M32 23v18M23 32h18" stroke-width="5"/></svg>',
+    // 活體畸形與異常：警示三角
+    malformation_disease: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><path d="M32 10L56 52H8L32 10z" fill="rgba(255,255,255,0.2)"/><path d="M32 26v13M32 45v2" stroke-width="4" stroke-linecap="round"/></svg>',
+    // 離場與銷售：出欄貨車
+    exit_sales: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><rect x="8" y="20" width="30" height="22" fill="rgba(255,255,255,0.22)"/><path d="M38 28h12l6 8v6H38V28z" fill="rgba(255,255,255,0.32)"/><circle cx="19" cy="45" r="5" fill="#fff"/><circle cx="47" cy="45" r="5" fill="#fff"/></svg>',
+    // 查詢/報表共用圖示
+    query: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5"><circle cx="27" cy="27" r="14" fill="rgba(255,255,255,0.2)"/><path d="M38 38l14 14" stroke-linecap="round"/></svg>',
+    chart: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M12 50h40"/><rect x="16" y="30" width="8" height="20" fill="#fff"/><rect x="28" y="18" width="8" height="32" fill="#fff"/><rect x="40" y="24" width="8" height="26" fill="#fff"/></svg>',
+    tree: '<svg class="tile-logo" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><circle cx="14" cy="32" r="5" fill="#fff"/><circle cx="48" cy="18" r="5" fill="#fff"/><circle cx="48" cy="46" r="5" fill="#fff"/><path d="M19 32h12V18h12M31 32v14h12"/></svg>'
+  };
 
-    const ICONS = {
-      gestation: '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-13v8m-4-4h8"/>',
-      farrowing: '<path d="M4 17V9l8-5 8 5v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 19v-5h6v5"/>',
-      boar_semen: '<path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/>',
-      daily_fw: '<path d="M12 3c-4.5 5.2-7 8.4-7 11.5a7 7 0 0 0 14 0C19 11.4 16.5 8.2 12 3z"/>',
-      conformation: '<path d="M4 15h16M7 15V9l5-3 5 3v6M7 19v-4m10 4v-4"/>',
-      treatment_mortality: '<path d="M12 5v14M5 12h14"/>',
-      malformation_disease: '<circle cx="12" cy="12" r="8"/><path d="M9 9l6 6m0-6l-6 6"/>',
-      exit_sales: '<path d="M14 5l6 7-6 7M20 12H4"/>',
-      default: '<rect x="4" y="4" width="16" height="16" rx="2"/>'
-    };
+  // 將資料庫回傳的中文狀態值翻譯成馬來語 / 英文
+  const VALUE_TRANS = {
+    ms: {
+      '在役中': 'Aktif', '在役': 'Aktif', '現役': 'Aktif',
+      '已淘汰': 'Disingkir', '淘汰': 'Disingkir', '已離場': 'Keluar', '死亡': 'Mati',
+      '正常': 'Normal', '母': 'Betina', '公': 'Jantan',
+      'FEMALE': 'Betina', 'MALE': 'Jantan',
+      '待同步': 'Menunggu', '無異常': 'Tiada Masalah'
+    },
+    en: {
+      '在役中': 'Active', '在役': 'Active', '現役': 'Active',
+      '已淘汰': 'Culled', '淘汰': 'Culled', '已離場': 'Exited', '死亡': 'Dead',
+      '正常': 'Normal', '母': 'Female', '公': 'Male',
+      'FEMALE': 'Female', 'MALE': 'Male',
+      '待同步': 'Pending', '無異常': 'Normal'
+    }
+  };
 
-    const DEFAULT_INTAKE_TILES = [
-      { code: "gestation", color: "var(--t1)", size: "sz-2x1" },
-      { code: "farrowing", color: "var(--t4)", size: "sz-1x1" },
-      { code: "boar_semen", color: "var(--t5)", size: "sz-1x1" },
-      { code: "daily_fw", color: "var(--t2)", size: "sz-2x1" },
-      { code: "conformation", color: "var(--t3)", size: "sz-1x1" },
-      { code: "treatment_mortality", color: "var(--t6)", size: "sz-1x1" },
-      { code: "malformation_disease", color: "var(--t7)", size: "sz-1x1" },
-      { code: "exit_sales", color: "var(--t8)", size: "sz-1x1" }
+  function trVal(v) {
+    if (v === null || v === undefined || v === '') return '-';
+    const s = String(v).trim();
+    if (CURRENT_LANG === 'zh') return s;
+    const dict = VALUE_TRANS[CURRENT_LANG] || {};
+    if (dict[s]) return dict[s];
+    let out = s;
+    Object.keys(dict).forEach(k => {
+      if (out.indexOf(k) !== -1) out = out.split(k).join(dict[k]);
+    });
+    return out;
+  }
+
+  const I18N = {
+    ms: {
+      appTitle: 'Hab Ladang GLA', loginTitle: 'Hab Ladang GLA',
+      lblUser: 'Nama Pekerja', lblPwd: 'Kata Laluan', btnLogin: 'Masuk',
+      errName: 'Sila masukkan nama pekerja', errPwd: 'Kata laluan tidak sah',
+      exit: 'Keluar', dateTile: 'Tarikh & Masa', locTile: 'Lokasi & Suhu', fcTile: '6 Jam Depan',
+      secIntake: 'Kemasukan Data Lapangan', secInfo: 'Pengumpulan Maklumat Ladang',
+      editOff: '✏️ Susun & Saiz', editOn: '✅ Selesai',
+      close: 'Tutup', next5: 'Simpan & +5', submit: 'Hantar Rekod',
+      search: 'Cari', phSearch: 'No. telinga / tatu / kata kunci',
+      noData: 'Tiada rekod ditemui', sentOk: 'Berjaya dihantar', sentErr: 'Gagal dihantar',
+      queue: 'Kumpulan sedia', farm: 'Ladang',
+      psWing: 'Kawasan / Sayap', psRoom: 'No. Rumah / Bilik',
+      slot: 'Bilangan #', sowEar: 'No. Telinga Induk', boarEar: 'No. Telinga Pejantan',
+      date: 'Tarikh', heat: 'Tarikh Berahi', mate: 'Tarikh Mengawan',
+      tb: 'Jumlah Lahir', ba: 'Anak Hidup', sb: 'Lahir Mati', mm: 'Mumia',
+      wc: 'Cerai Susu', ww: 'Berat Cerai (kg)', vol: 'Isipadu (cc/ml)', mot: 'Motiliti (%)',
+      fwMeter: 'Meter Air & Bilangan', fwFeed: 'Beg Makanan',
+      tAm: 'Suhu Pagi (°C)', tPm: 'Suhu Petang (°C)', mAm: 'Meter 07:00', mPm: 'Meter 17:00',
+      cFeed: 'Kod Lain', cBag: 'Beg', sex: 'Jantina', fem: 'Betina', mal: 'Jantan',
+      breed: 'Baka', wt: 'Berat (kg)', tL: 'Puting Kiri', tR: 'Puting Kanan',
+      back: 'Panjang Belakang (cm)', backHint: 'Ukur dari pangkal telinga / belakang bahu ke pangkal ekor.',
+      lF: 'Kaki Depan (cm)', lR: 'Kaki Belakang (cm)', chest: 'Lilitan Dada (cm)',
+      trait: 'Ciri Khas (Tulisan Tangan)',
+      noEarPig: 'Anak babi belum bertanda telinga', drug: 'Ubat', reason: 'Sebab',
+      earOrSow: 'No. Telinga Anak ATAU Induk', defCnt: 'Bilangan Cacat',
+      dHead: 'Kepala', dTail: 'Ekor', dVulva: 'Vulva', dLeg: 'Kaki', dOther: 'Lain-lain',
+      saleEar: 'No. Telinga Jualan', note: 'Catatan',
+      // 8 原有名稱 (馬來語為主 + 小字副標)
+      m_gestation: 'Mengawan & Berahi', m_gestation_s: 'Rekod mengawan induk',
+      m_farrowing: 'Beranak & Cerai Susu', m_farrowing_s: 'Induk & anak babi',
+      m_boar_semen: 'Kutipan Mani Pejantan', m_boar_semen_s: 'Isipadu & motiliti',
+      m_daily_fw: 'Air & Makanan Harian', m_daily_fw_s: 'Meter air & beg 301-308',
+      m_conformation: 'Ukur Fizikal Pemilihan', m_conformation_s: 'Puting, belakang, dada',
+      m_treatment_mortality: 'Rawatan & Kematian', m_treatment_mortality_s: 'Ubat & sebab',
+      m_malformation_disease: 'Kecacatan & Abnormal', m_malformation_disease_s: 'Tanda kecacatan hidup',
+      m_exit_sales: 'Jualan & Keluar', m_exit_sales_s: 'Rekod keluar ladang',
+      // Info tiles
+      i_sow: 'Carian Induk', i_boar: 'Carian Pejantan', i_semen: 'Carian Mani',
+      i_carcass: 'Jejak Karkas', i_tree: 'Salasilah & Kupu-kupu', i_wean: 'Pilihan Mingguan',
+      i_quota: 'Kuota Ternakan', i_dyn: 'Dinamik 8W/12M'
+    },
+    en: {
+      appTitle: 'GLA Field Hub', loginTitle: 'GLA Field Hub',
+      lblUser: 'Worker Name', lblPwd: 'Passcode', btnLogin: 'Enter',
+      errName: 'Worker name required', errPwd: 'Invalid passcode',
+      exit: 'Exit', dateTile: 'Date & Time', locTile: 'Location & Temp', fcTile: 'Next 6H',
+      secIntake: 'Field Data Intake', secInfo: 'Farm Information Collection',
+      editOff: '✏️ Edit Layout', editOn: '✅ Done',
+      close: 'Close', next5: 'Save & Next 5', submit: 'Submit Records',
+      search: 'Search', phSearch: 'Ear tag / tattoo / keyword',
+      noData: 'No matching records', sentOk: 'Submitted', sentErr: 'Failed',
+      queue: 'Queued', farm: 'Farm',
+      psWing: 'Wing / Zone', psRoom: 'House / Room',
+      slot: 'Slot #', sowEar: 'Sow Ear Tag', boarEar: 'Boar Ear Tag',
+      date: 'Date', heat: 'Heat Date', mate: 'Mating Date',
+      tb: 'Total Born', ba: 'Born Alive', sb: 'Stillborn', mm: 'Mummified',
+      wc: 'Weaned', ww: 'Wean Wt (kg)', vol: 'Volume (cc/ml)', mot: 'Motility (%)',
+      fwMeter: 'Water Meter & Heads', fwFeed: 'Feed Bags',
+      tAm: 'AM Temp (°C)', tPm: 'PM Temp (°C)', mAm: '07:00 Meter', mPm: '17:00 Meter',
+      cFeed: 'Other Code', cBag: 'Bags', sex: 'Sex', fem: 'Female', mal: 'Male',
+      breed: 'Breed', wt: 'Weight (kg)', tL: 'Left Teats', tR: 'Right Teats',
+      back: 'Back Length (cm)', backHint: 'Measure from ear base / behind shoulder to tail root.',
+      lF: 'Front Leg (cm)', lR: 'Rear Leg (cm)', chest: 'Chest Girth (cm)',
+      trait: 'Special Traits (Handwritten)',
+      noEarPig: 'Piglets without ear tag yet', drug: 'Medication', reason: 'Reason',
+      earOrSow: 'Piglet OR Sow Ear Tag', defCnt: 'Defect Count',
+      dHead: 'Head', dTail: 'Tail', dVulva: 'Vulva', dLeg: 'Legs', dOther: 'Other',
+      saleEar: 'Sale Ear Tag', note: 'Note',
+      m_gestation: 'Mating & Heat', m_gestation_s: 'Heat & mating log',
+      m_farrowing: 'Farrowing & Wean', m_farrowing_s: 'Sow & piglets',
+      m_boar_semen: 'Boar Semen', m_boar_semen_s: 'Volume & motility',
+      m_daily_fw: 'Water & Feed', m_daily_fw_s: 'Meter & feed 301-308',
+      m_conformation: 'Conformation', m_conformation_s: 'Teats, back, chest',
+      m_treatment_mortality: 'Treatment & Mortality', m_treatment_mortality_s: 'Drug & reason',
+      m_malformation_disease: 'Live Defects', m_malformation_disease_s: 'Defect checklist',
+      m_exit_sales: 'Exit & Sales', m_exit_sales_s: 'Sales & exit log',
+      i_sow: 'Sow Query', i_boar: 'Boar Query', i_semen: 'Semen Query',
+      i_carcass: 'Carcass Trace', i_tree: 'Pedigree & Butterfly', i_wean: 'Weekly Selection',
+      i_quota: 'Herd Quota', i_dyn: '8W/12M Dynamics'
+    },
+    zh: {
+      appTitle: 'GLA 現場作業庫', loginTitle: 'GLA 現場作業庫',
+      lblUser: '操作人員姓名', lblPwd: '通行密碼', btnLogin: '進入系統',
+      errName: '請輸入操作人員姓名', errPwd: '密碼錯誤',
+      exit: '離開', dateTile: '今日日期與時間', locTile: '地點與溫度', fcTile: '未來 6H 預報',
+      secIntake: '現場資料採集', secInfo: '全場資訊收集',
+      editOff: '✏️ 調整大小/位置', editOn: '✅ 完成',
+      close: '收合', next5: '暫存並下一組 5 頭', submit: '送出紀錄',
+      search: '查詢', phSearch: '耳號 / 刺青碼 / 關鍵字',
+      noData: '查無符合資料', sentOk: '已送出', sentErr: '送出失敗',
+      queue: '已暫存', farm: '場域',
+      psWing: '區域', psRoom: '棟舍房號',
+      slot: '第', sowEar: '母豬耳號', boarEar: '公豬耳號',
+      date: '日期', heat: '發情日期', mate: '配種日期',
+      tb: '總產頭數', ba: '活仔數', sb: '死胎數', mm: '木乃伊數',
+      wc: '離乳數', ww: '離乳窩重(kg)', vol: '精液量(cc/ml)', mot: '活力(%)',
+      fwMeter: '水錶與存欄頭數', fwFeed: '飼料包數',
+      tAm: '上午溫度(°C)', tPm: '下午溫度(°C)', mAm: '07:00 水錶', mPm: '17:00 水錶',
+      cFeed: '其他料號', cBag: '包數', sex: '性別', fem: '母', mal: '公',
+      breed: '品種', wt: '體重(kg)', tL: '左乳頭', tR: '右乳頭',
+      back: '背長(cm)', backHint: '由耳根／肩胛後緣量至尾根（非尾尖）。',
+      lF: '前腿高(cm)', lR: '後腿高(cm)', chest: '胸圍(cm)',
+      trait: '其他特殊性狀（手寫）',
+      noEarPig: '尚未打耳號仔豬', drug: '用藥', reason: '原因',
+      earOrSow: '仔豬耳號 或 母豬耳號', defCnt: '異常頭數',
+      dHead: '頭部', dTail: '尾部', dVulva: '陰部', dLeg: '腳部', dOther: '其他',
+      saleEar: '出欄耳號', note: '備註',
+      m_gestation: '配種與發情記錄', m_gestation_s: '發情與配種登記',
+      m_farrowing: '分娩與離乳記錄', m_farrowing_s: '母豬帶小豬登記',
+      m_boar_semen: '公豬採精記錄', m_boar_semen_s: '精液量與活力',
+      m_daily_fw: '每日水錶與飼料', m_daily_fw_s: '水錶與 301-308 飼料',
+      m_conformation: '選種體型測定', m_conformation_s: '乳頭、背長、胸圍',
+      m_treatment_mortality: '治療與死亡記錄', m_treatment_mortality_s: '用藥與原因',
+      m_malformation_disease: '活體畸形與異常', m_malformation_disease_s: '外觀畸形勾選',
+      m_exit_sales: '離場與銷售記錄', m_exit_sales_s: '銷售出欄登記',
+      i_sow: '查母豬', i_boar: '查公豬', i_semen: '查精蟲',
+      i_carcass: '肉豬屠宰回溯', i_tree: '血統與雙翼蝴蝶樹', i_wean: '本週離乳挑豬',
+      i_quota: '存欄定額', i_dyn: '8週與12月動態'
+    }
+  };
+
+  const INTAKE_DEFS = [
+    { id: 'gestation', wpColor: 'wp-blue', defSpan: 'span-2x2' },
+    { id: 'farrowing', wpColor: 'wp-green', defSpan: 'span-2x2' },
+    { id: 'boar_semen', wpColor: 'wp-purple', defSpan: 'span-2x1' },
+    { id: 'daily_fw', wpColor: 'wp-cyan', defSpan: 'span-2x1' },
+    { id: 'conformation', wpColor: 'wp-teal', defSpan: 'span-2x1' },
+    { id: 'treatment_mortality', wpColor: 'wp-red', defSpan: 'span-2x1' },
+    { id: 'malformation_disease', wpColor: 'wp-orange', defSpan: 'span-2x1' },
+    { id: 'exit_sales', wpColor: 'wp-cobalt', defSpan: 'span-2x1' }
+  ];
+
+  let CURRENT_LANG = 'ms';
+  let AUTH = null;
+  let USER_NAME = '';
+  let ACTIVE_FARM = 'GP';
+  let EDIT_MODE = false;
+  let ACTIVE_MOD = '';
+  let ACTIVE_INFO = '';
+  let FW_TAB = 'meter';
+  let BATCH_QUEUE = [];
+  let PED_DATA = null;
+  let DRAG_ID = null;
+
+  function tr(k) { return (I18N[CURRENT_LANG] && I18N[CURRENT_LANG][k]) || I18N.ms[k] || k; }
+
+  function resolveAuth(raw) {
+    const p = String(raw || '').trim().toLowerCase();
+    if (p === 'qwert' || p === '510067') return { farm: 'ALL', canInfo: true, farms: ['ALL', 'PS', 'GP'], code: p };
+    if (p === 'gp2222' || p === 'gp3333') return { farm: 'GP', canInfo: false, farms: ['GP'], code: p };
+    if (p === 'gla8888' || p === 'gla9999') return { farm: 'PS', canInfo: false, farms: ['PS'], code: p };
+    return null;
+  }
+
+  function setTheme(v) {
+    document.body.classList.remove('theme-blue', 'theme-teal');
+    if (v === 'blue') document.body.classList.add('theme-blue');
+    if (v === 'teal') document.body.classList.add('theme-teal');
+    try { localStorage.setItem('GLA_THEME', v); } catch (e) {}
+  }
+
+  function setLang(l) {
+    CURRENT_LANG = l;
+    ['ms', 'en', 'zh'].forEach(x => document.getElementById('lang-' + x).classList.toggle('active', x === l));
+    applyLabels();
+    if (AUTH) {
+      renderGrids();
+      if (ACTIVE_MOD) renderIntakeForm();
+      if (ACTIVE_INFO) runInfoQuery();
+    }
+  }
+
+  function applyLabels() {
+    document.getElementById('login-title').textContent = tr('loginTitle');
+    document.getElementById('lbl-user').textContent = tr('lblUser');
+    document.getElementById('lbl-pwd').textContent = tr('lblPwd');
+    document.getElementById('login-submit-btn').textContent = tr('btnLogin');
+    document.getElementById('app-main-title').textContent = tr('appTitle');
+    document.getElementById('btn-exit').textContent = tr('exit');
+    document.getElementById('lbl-tile-date').textContent = tr('dateTile');
+    document.getElementById('lbl-tile-loc').textContent = tr('locTile');
+    document.getElementById('lbl-tile-fc').textContent = tr('fcTile');
+    document.getElementById('sec-intake-title').textContent = tr('secIntake');
+    document.getElementById('sec-info-title').textContent = tr('secInfo');
+    document.getElementById('edit-layout-btn').textContent = EDIT_MODE ? tr('editOn') : tr('editOff');
+    document.getElementById('btn-close-intake').textContent = tr('close');
+    document.getElementById('btn-next-5').textContent = tr('next5');
+    document.getElementById('btn-submit-intake').textContent = tr('submit');
+    document.getElementById('btn-close-info').textContent = tr('close');
+    document.getElementById('btn-run-search').textContent = tr('search');
+    document.getElementById('inp-search').placeholder = tr('phSearch');
+    document.getElementById('btn-nav-back').textContent = tr('close');
+    document.getElementById('btn-nav-top').textContent = '↑';
+    document.getElementById('queue-badge').textContent = tr('queue') + ': ' + BATCH_QUEUE.length;
+  }
+
+  function handleLogin() {
+    const u = document.getElementById('inp-user').value.trim();
+    const p = document.getElementById('pwd-field').value.trim();
+    const err = document.getElementById('login-err');
+    if (!u) { err.textContent = tr('errName'); return; }
+    const a = resolveAuth(p);
+    if (!a) { err.textContent = tr('errPwd'); return; }
+    err.textContent = '';
+    USER_NAME = u;
+    AUTH = a;
+    ACTIVE_FARM = a.farm === 'ALL' ? 'PS' : a.farm;
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app-container').style.display = 'block';
+    document.getElementById('badge-user').textContent = USER_NAME;
+    document.getElementById('badge-farm').textContent = ACTIVE_FARM;
+    applyLabels();
+    renderGrids();
+    syncAllDatabases();
+  }
+
+  function handleLogout() {
+    AUTH = null; ACTIVE_MOD = ''; ACTIVE_INFO = ''; BATCH_QUEUE = [];
+    document.getElementById('app-container').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('pwd-field').value = '';
+  }
+
+  function toggleEditMode() {
+    EDIT_MODE = !EDIT_MODE;
+    document.getElementById('edit-layout-btn').classList.toggle('active', EDIT_MODE);
+    applyLabels();
+    renderGrids();
+  }
+
+  function getCustomSize(id, def) {
+    try { return localStorage.getItem('GLA_SZ_' + id) || def; } catch (e) { return def; }
+  }
+  function setTileSize(ev, id, sz) {
+    ev.stopPropagation();
+    try { localStorage.setItem('GLA_SZ_' + id, sz); } catch (e) {}
+    renderGrids();
+  }
+  function applySavedOrder(items, key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return items;
+      const order = JSON.parse(raw), map = {}, out = [];
+      items.forEach(it => { map[it.id] = it; });
+      order.forEach(id => { if (map[id]) { out.push(map[id]); delete map[id]; } });
+      Object.keys(map).forEach(k => out.push(map[k]));
+      return out;
+    } catch (e) { return items; }
+  }
+
+  function buildResizeChips(id, cur) {
+    const arr = [['span-1x1','1×1'],['span-2x1','2×1'],['span-4x1','4×1'],['span-2x2','2×2']];
+    return '<div class="tile-resize-bar">' + arr.map(a =>
+      '<button type="button" class="sz-chip' + (cur===a[0]?' active':'') + '" onclick="setTileSize(event,\'' + id + '\',\'' + a[0] + '\')">' + a[1] + '</button>'
+    ).join('') + '</div>';
+  }
+
+  function renderGrids() {
+    if (!AUTH) return;
+    document.getElementById('farm-switch').innerHTML = AUTH.farms.length > 1
+      ? ['ALL','PS','GP'].map(f => '<button type="button" class="lang-btn' + (ACTIVE_FARM===f?' active':'') + '" onclick="ACTIVE_FARM=\''+f+'\';document.getElementById(\'badge-farm\').textContent=\''+f+'\';renderGrids();">' + f + '</button>').join('')
+      : '';
+
+    const editCls = EDIT_MODE ? ' edit-mode' : '';
+    const ordered = applySavedOrder(INTAKE_DEFS, 'GLA_ORDER_INTAKE');
+    document.getElementById('intake-grid').className = 'metro-grid' + editCls;
+    document.getElementById('intake-grid').innerHTML = ordered.map(m => {
+      const sp = getCustomSize(m.id, m.defSpan);
+      return '<div class="wp-tile ' + m.wpColor + ' ' + sp + '" draggable="' + EDIT_MODE + '" data-tile-id="' + m.id + '" onclick="openIntake(\'' + m.id + '\')">' +
+        buildResizeChips(m.id, sp) +
+        '<div class="tile-face ' + m.wpColor + '">' +
+          '<div class="tile-logo-wrap">' + LOGOS[m.id] + '<span class="tile-badge">' + ACTIVE_FARM + '</span></div>' +
+          '<div><div class="tile-big-text">' + tr('m_' + m.id) + '</div><div class="tile-sub-note">' + tr('m_' + m.id + '_s') + '</div></div>' +
+        '</div>' +
+        '<div class="tile-face ' + m.wpColor + ' tile-back-y">' +
+          '<div class="tile-logo-wrap">' + LOGOS[m.id] + '<span class="tile-badge">↗</span></div>' +
+          '<div class="tile-big-text">' + tr('m_' + m.id) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    bindDrag();
+
+    const infoSec = document.getElementById('info-section');
+    if (!AUTH.canInfo) { infoSec.classList.add('hidden'); return; }
+    infoSec.classList.remove('hidden');
+
+    const iDefs = [
+      { id: 'sow', c: 'wp-red', icon: 'farrowing' },
+      { id: 'boar', c: 'wp-purple', icon: 'boar_semen' },
+      { id: 'semen', c: 'wp-blue', icon: 'daily_fw' },
+      { id: 'carcass', c: 'wp-orange', icon: 'exit_sales' },
+      { id: 'tree', c: 'wp-teal', icon: 'tree' },
+      { id: 'wean', c: 'wp-green', icon: 'chart' },
+      { id: 'quota', c: 'wp-cyan', icon: 'chart' },
+      { id: 'dyn', c: 'wp-cobalt', icon: 'chart' }
     ];
+    document.getElementById('info-grid').innerHTML = iDefs.map(x =>
+      '<div class="wp-tile ' + x.c + ' span-2x1" onclick="openInfo(\'' + x.id + '\')">' +
+        '<div class="tile-face ' + x.c + '">' +
+          '<div class="tile-logo-wrap">' + (LOGOS[x.icon] || LOGOS.query) + '<span class="tile-badge">' + ACTIVE_FARM + '</span></div>' +
+          '<div class="tile-big-text">' + tr('i_' + x.id) + '</div>' +
+        '</div>' +
+      '</div>'
+    ).join('');
+  }
 
-    const state = {
-      lang: "en",
-      editMode: false,
-      userName: "",
-      auth: null,
-      activeFarm: "PS",
-      activeMod: "",
-      fwTab: "meter",
-      batchQueue: [],
-      activeQueryKey: "",
-      activeAnalysisKey: "",
-      activeSubTabIdx: 0,
-      pedData: null,
-      dragCode: "",
-      intakeTiles: loadIntakeTiles()
+  function bindDrag() {
+    const grid = document.getElementById('intake-grid');
+    if (!grid || !EDIT_MODE) return;
+    grid.querySelectorAll('.wp-tile').forEach(tile => {
+      tile.ondragstart = function() { DRAG_ID = this.dataset.tileId; this.classList.add('dragging'); };
+      tile.ondragend = function() { this.classList.remove('dragging'); };
+      tile.ondragover = function(e) { e.preventDefault(); this.classList.add('drag-over'); };
+      tile.ondragleave = function() { this.classList.remove('drag-over'); };
+      tile.ondrop = function(e) {
+        e.preventDefault(); this.classList.remove('drag-over');
+        if (!DRAG_ID || DRAG_ID === this.dataset.tileId) return;
+        const src = grid.querySelector('[data-tile-id="' + DRAG_ID + '"]');
+        if (!src) return;
+        const nodes = Array.from(grid.children);
+        if (nodes.indexOf(src) < nodes.indexOf(this)) grid.insertBefore(src, this.nextSibling);
+        else grid.insertBefore(src, this);
+        const order = Array.from(grid.querySelectorAll('.wp-tile')).map(el => el.dataset.tileId);
+        try { localStorage.setItem('GLA_ORDER_INTAKE', JSON.stringify(order)); } catch (err) {}
+      };
+    });
+  }
+
+  function openIntake(id) {
+    if (EDIT_MODE) return;
+    ACTIVE_MOD = id; BATCH_QUEUE = []; FW_TAB = 'meter';
+    document.getElementById('intake-msg').classList.add('hidden');
+    document.getElementById('intake-panel').classList.remove('hidden');
+    renderIntakeForm();
+    document.getElementById('intake-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function closeIntake() {
+    ACTIVE_MOD = ''; BATCH_QUEUE = [];
+    document.getElementById('intake-panel').classList.add('hidden');
+  }
+
+  function renderIntakeForm() {
+    const k = ACTIVE_MOD, today = new Date().toISOString().slice(0, 10);
+    const is5 = ['gestation','farrowing','boar_semen','exit_sales'].includes(k);
+    document.getElementById('btn-next-5').classList.toggle('hidden', !is5);
+    document.getElementById('intake-panel-title').textContent = ACTIVE_FARM + ' · ' + tr('m_' + k);
+    document.getElementById('queue-badge').textContent = tr('queue') + ': ' + BATCH_QUEUE.length;
+
+    const psBox = document.getElementById('ps-extra-box');
+    if (ACTIVE_FARM === 'PS') {
+      psBox.classList.remove('hidden');
+      psBox.innerHTML = '<div><label class="lbl">'+tr('psWing')+'</label><input id="psWing" class="inp"/></div><div><label class="lbl">'+tr('psRoom')+'</label><input id="psRoom" class="inp"/></div>';
+    } else { psBox.classList.add('hidden'); psBox.innerHTML = ''; }
+
+    const body = document.getElementById('intake-form-body'), base = BATCH_QUEUE.length * 5;
+    if (k === 'gestation') {
+      body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input class="inp g_sow"/></div><div><label class="lbl">'+tr('boarEar')+'</label><input class="inp g_boar"/></div><div><label class="lbl">'+tr('heat')+'</label><input type="date" class="inp g_heat" value="'+today+'"/></div><div><label class="lbl">'+tr('mate')+'</label><input type="date" class="inp g_mate" value="'+today+'"/></div></div></div>').join('');
+    } else if (k === 'farrowing') {
+      body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input class="inp f_sow"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp f_date" value="'+today+'"/></div><div><label class="lbl">'+tr('tb')+'</label><input type="number" class="inp f_tb"/></div><div><label class="lbl">'+tr('ba')+'</label><input type="number" class="inp f_ba"/></div><div><label class="lbl">'+tr('sb')+'</label><input type="number" class="inp f_sb"/></div><div><label class="lbl">'+tr('mm')+'</label><input type="number" class="inp f_mm"/></div><div><label class="lbl">'+tr('wc')+'</label><input type="number" class="inp f_wc"/></div><div><label class="lbl">'+tr('ww')+'</label><input type="number" step="0.1" class="inp f_ww"/></div></div></div>').join('');
+    } else if (k === 'boar_semen') {
+      body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('boarEar')+'</label><input class="inp b_ear"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp b_date" value="'+today+'"/></div><div><label class="lbl">'+tr('vol')+'</label><input type="number" step="0.1" class="inp b_vol"/></div><div><label class="lbl">'+tr('mot')+'</label><input type="number" step="0.1" class="inp b_mot"/></div></div></div>').join('');
+    } else if (k === 'daily_fw') {
+      const codes = ['301','302','303','304','305','306','307','308'];
+      body.innerHTML = '<div style="display:flex;gap:6px;margin-top:8px;"><button type="button" class="btn-sec'+(FW_TAB==='meter'?' active':'')+'" onclick="FW_TAB=\'meter\';renderIntakeForm();">'+tr('fwMeter')+'</button><button type="button" class="btn-sec'+(FW_TAB==='feed'?' active':'')+'" onclick="FW_TAB=\'feed\';renderIntakeForm();">'+tr('fwFeed')+'</button></div>' +
+        '<div class="form-grid"><div><label class="lbl">'+tr('date')+'</label><input type="date" id="fw_date" class="inp" value="'+today+'"/></div><div><label class="lbl">'+tr('tAm')+'</label><input type="number" step="0.1" id="fw_tam" class="inp"/></div><div><label class="lbl">'+tr('tPm')+'</label><input type="number" step="0.1" id="fw_tpm" class="inp"/></div></div>' +
+        (FW_TAB === 'meter'
+          ? '<div class="form-grid"><div><label class="lbl">'+tr('mAm')+'</label><input type="number" step="0.01" id="fw_mam" class="inp"/></div><div><label class="lbl">'+tr('mPm')+'</label><input type="number" step="0.01" id="fw_mpm" class="inp"/></div><div><label class="lbl">Gestation</label><input type="number" id="fw_h_gest" class="inp"/></div><div><label class="lbl">Farrowing</label><input type="number" id="fw_h_farr" class="inp"/></div><div><label class="lbl">Nursery</label><input type="number" id="fw_h_nurs" class="inp"/></div><div><label class="lbl">Boar</label><input type="number" id="fw_h_boar" class="inp"/></div><div><label class="lbl">Porker</label><input type="number" id="fw_h_pork" class="inp"/></div></div>'
+          : '<div class="form-grid">'+codes.map(c=>'<div><label class="lbl">'+c+'</label><input type="number" step="0.5" class="inp fw_bag" data-code="'+c+'"/></div>').join('')+'</div><div class="form-grid">'+[0,1,2,3].map(n=>'<div><label class="lbl">'+tr('cFeed')+' '+(n+1)+'</label><input class="inp fw_ccode"/></div><div><label class="lbl">'+tr('cBag')+' '+(n+1)+'</label><input type="number" step="0.5" class="inp fw_cbag"/></div>').join('')+'</div>');
+    } else if (k === 'conformation') {
+      body.innerHTML = '<div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input id="c_ear" class="inp"/></div><div><label class="lbl">'+tr('sex')+'</label><select id="c_sex" class="sel"><option value="female">'+tr('fem')+'</option><option value="male">'+tr('mal')+'</option></select></div><div><label class="lbl">'+tr('breed')+'</label><input id="c_breed" class="inp"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" id="c_date" class="inp" value="'+today+'"/></div><div><label class="lbl">'+tr('wt')+'</label><input type="number" step="0.1" id="c_wt" class="inp"/></div><div><label class="lbl">'+tr('tL')+'</label><input type="number" id="c_tl" class="inp"/></div><div><label class="lbl">'+tr('tR')+'</label><input type="number" id="c_tr" class="inp"/></div><div><label class="lbl">'+tr('chest')+'</label><input type="number" step="0.1" id="c_chest" class="inp"/></div><div><label class="lbl">'+tr('lF')+'</label><input type="number" step="0.1" id="c_lf" class="inp"/></div><div><label class="lbl">'+tr('lR')+'</label><input type="number" step="0.1" id="c_lr" class="inp"/></div><div><label class="lbl">'+tr('back')+'</label><input type="number" step="0.1" id="c_back" class="inp"/><div class="hint">'+tr('backHint')+'</div></div></div><div style="margin-top:8px;"><label class="lbl">'+tr('trait')+'</label><textarea id="c_note" class="txt" rows="2"></textarea></div>';
+    } else if (k === 'treatment_mortality') {
+      body.innerHTML = '<div class="chk-row"><label class="chk-lbl"><input type="checkbox" id="v_nopig"/> '+tr('noEarPig')+'</label></div>' +
+        [0,1,2].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input class="inp v_ear"/></div><div><label class="lbl">'+tr('drug')+'</label><input class="inp v_drug"/></div><div><label class="lbl">'+tr('reason')+'</label><input class="inp v_reason"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp v_date" value="'+today+'"/></div></div></div>').join('');
+    } else if (k === 'malformation_disease') {
+      body.innerHTML = '<div class="form-grid"><div><label class="lbl">'+tr('earOrSow')+'</label><input id="d_ear" class="inp"/></div><div><label class="lbl">'+tr('defCnt')+'</label><input type="number" id="d_cnt" class="inp"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" id="d_date" class="inp" value="'+today+'"/></div></div><div class="chk-row"><label class="chk-lbl"><input type="checkbox" class="d_chk" value="head"/> '+tr('dHead')+'</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="tail"/> '+tr('dTail')+'</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="vulva"/> '+tr('dVulva')+'</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="leg"/> '+tr('dLeg')+'</label></div><div style="margin-top:8px;"><label class="lbl">'+tr('dOther')+'</label><input id="d_other" class="inp"/></div>';
+    } else if (k === 'exit_sales') {
+      body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('saleEar')+'</label><input class="inp e_ear"/></div><div><label class="lbl">'+tr('wt')+'</label><input type="number" step="0.1" class="inp e_wt"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp e_date" value="'+today+'"/></div><div><label class="lbl">'+tr('note')+'</label><input class="inp e_note"/></div></div></div>').join('');
+    }
+  }
+
+  function collectRows() {
+    const k = ACTIVE_MOD, out = [];
+    if (k === 'gestation') document.querySelectorAll('.g_sow').forEach((el,i)=>{ if(el.value.trim()) out.push({ ear_tag:el.value.trim(), service_boar_tag:document.querySelectorAll('.g_boar')[i].value.trim(), heat_date:document.querySelectorAll('.g_heat')[i].value, breeding_date:document.querySelectorAll('.g_mate')[i].value }); });
+    else if (k === 'farrowing') document.querySelectorAll('.f_sow').forEach((el,i)=>{ if(el.value.trim()) out.push({ sow_ear_tag:el.value.trim(), record_date:document.querySelectorAll('.f_date')[i].value, total_born:document.querySelectorAll('.f_tb')[i].value, born_alive:document.querySelectorAll('.f_ba')[i].value, stillborn:document.querySelectorAll('.f_sb')[i].value, mummified:document.querySelectorAll('.f_mm')[i].value, weaned_count:document.querySelectorAll('.f_wc')[i].value, wean_litter_wt_kg:document.querySelectorAll('.f_ww')[i].value }); });
+    else if (k === 'boar_semen') document.querySelectorAll('.b_ear').forEach((el,i)=>{ if(el.value.trim()) out.push({ boar_ear_tag:el.value.trim(), collection_date:document.querySelectorAll('.b_date')[i].value, volume_ml:document.querySelectorAll('.b_vol')[i].value, motility_pct:document.querySelectorAll('.b_mot')[i].value }); });
+    else if (k === 'exit_sales') document.querySelectorAll('.e_ear').forEach((el,i)=>{ if(el.value.trim()) out.push({ ear_tags_list:el.value.trim(), total_weight_kg:document.querySelectorAll('.e_wt')[i].value, record_date:document.querySelectorAll('.e_date')[i].value, brief_note:document.querySelectorAll('.e_note')[i].value }); });
+    else if (k === 'daily_fw') {
+      const feeds = {}; document.querySelectorAll('.fw_bag').forEach(el=>{ if(el.value) feeds[el.dataset.code]=el.value; });
+      const custom = []; document.querySelectorAll('.fw_ccode').forEach((el,i)=>{ const b=document.querySelectorAll('.fw_cbag')[i].value; if(el.value.trim()||b) custom.push({code:el.value.trim(),bags:b}); });
+      out.push({ record_date:document.getElementById('fw_date')?.value||'', temp_am_c:document.getElementById('fw_tam')?.value||'', temp_pm_c:document.getElementById('fw_tpm')?.value||'', water_meter_am:document.getElementById('fw_mam')?.value||'', water_meter_pm:document.getElementById('fw_mpm')?.value||'', head_stages:{ gest:document.getElementById('fw_h_gest')?.value||'', farr:document.getElementById('fw_h_farr')?.value||'', nurs:document.getElementById('fw_h_nurs')?.value||'', boar:document.getElementById('fw_h_boar')?.value||'', pork:document.getElementById('fw_h_pork')?.value||'' }, feeds, custom });
+    } else if (k === 'conformation') out.push({ ear_tag:document.getElementById('c_ear')?.value.trim()||'', sex:document.getElementById('c_sex')?.value||'', breed:document.getElementById('c_breed')?.value.trim()||'', test_date:document.getElementById('c_date')?.value||'', test_weight_kg:document.getElementById('c_wt')?.value||'', left_teats:document.getElementById('c_tl')?.value||'', right_teats:document.getElementById('c_tr')?.value||'', chest_girth_cm:document.getElementById('c_chest')?.value||'', front_leg_h:document.getElementById('c_lf')?.value||'', rear_leg_h:document.getElementById('c_lr')?.value||'', back_length_cm:document.getElementById('c_back')?.value||'', special_traits:document.getElementById('c_note')?.value.trim()||'' });
+    else if (k === 'treatment_mortality') {
+      const noPig = Boolean(document.getElementById('v_nopig')?.checked);
+      document.querySelectorAll('.v_ear').forEach((el,i)=>{ const e=el.value.trim(),d=document.querySelectorAll('.v_drug')[i].value.trim(),r=document.querySelectorAll('.v_reason')[i].value.trim(); if(e||d||r||noPig) out.push({ear_tags_list:e,no_ear_tag_piglet:noPig,medication_option:d,exit_reason:r,record_date:document.querySelectorAll('.v_date')[i].value}); });
+    } else if (k === 'malformation_disease') {
+      const chks = [...document.querySelectorAll('.d_chk:checked')].map(x=>x.value);
+      const other = document.getElementById('d_other')?.value.trim()||''; if(other) chks.push(other);
+      out.push({ ear_or_sow:document.getElementById('d_ear')?.value.trim()||'', affected_count:document.getElementById('d_cnt')?.value||'', record_date:document.getElementById('d_date')?.value||'', selected_items:chks });
+    }
+    return out;
+  }
+
+  function saveCurrentBatchToQueue() {
+    collectRows().forEach(r => BATCH_QUEUE.push(r));
+    renderIntakeForm();
+  }
+
+  async function submitIntake() {
+    const rows = BATCH_QUEUE.concat(collectRows());
+    const msg = document.getElementById('intake-msg');
+    const payload = {
+      token: APP_CFG.API_TOKEN,
+      module: ACTIVE_MOD,
+      common: { farm_mode: ACTIVE_FARM, wing: document.getElementById('psWing')?.value.trim()||'', room: document.getElementById('psRoom')?.value.trim()||'', batch: {} },
+      records: rows.map(d => ({ data: d })),
+      meta: { worker_name: USER_NAME, role_level: AUTH.code, ui_lang: CURRENT_LANG }
     };
+    try {
+      const r = await fetch(APP_CFG.GAS_WEBAPP_URL, { method: 'POST', body: JSON.stringify(payload) });
+      const j = await r.json();
+      msg.className = j && j.ok ? 'msg-ok' : 'msg-err';
+      msg.textContent = j && j.ok ? (tr('sentOk') + ' (' + j.rowId + ')') : tr('sentErr');
+      msg.classList.remove('hidden');
+      BATCH_QUEUE = [];
+      document.getElementById('queue-badge').textContent = tr('queue') + ': 0';
+    } catch (e) {
+      msg.className = 'msg-err'; msg.textContent = tr('sentErr') + ': ' + e.message; msg.classList.remove('hidden');
+    }
+  }
 
-    function loadIntakeTiles() {
+  async function syncAllDatabases() {
+    for (const u of APP_CFG.PEDIGREE_JSON_URLS) {
       try {
-        const raw = localStorage.getItem("gla_wp_tiles_v1");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length === DEFAULT_INTAKE_TILES.length) return parsed;
+        const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) continue;
+        const j = await r.json();
+        if (j && (j.pedigree || j.boar_info || j.carcass_sales)) {
+          PED_DATA = j;
+          document.getElementById('db-count-tag').textContent = (j.pedigree || []).length;
+          document.getElementById('db-time-tag').textContent = j.updated_at || '-';
+          return;
         }
       } catch (e) {}
-      return DEFAULT_INTAKE_TILES.map(x => ({ ...x }));
+    }
+  }
+
+  function openInfo(id) {
+    ACTIVE_INFO = id;
+    document.getElementById('info-panel-title').textContent = tr('i_' + id);
+    document.getElementById('info-panel').classList.remove('hidden');
+    runInfoQuery();
+    document.getElementById('info-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function closeInfo() { ACTIVE_INFO = ''; document.getElementById('info-panel').classList.add('hidden'); }
+
+  function runInfoQuery() {
+    const kw = document.getElementById('inp-search').value.trim().toUpperCase();
+    const ds = PED_DATA || {};
+    const ped = (ds.pedigree || []).filter(p => ACTIVE_FARM === 'ALL' ? true : (ACTIVE_FARM === 'GP' ? String(p.farm_site||'').toUpperCase().includes('GP') : !String(p.farm_site||'').toUpperCase().includes('GP')));
+    const vis = document.getElementById('info-visual'), tbl = document.getElementById('info-table'), meta = document.getElementById('info-meta');
+    vis.innerHTML = ''; tbl.innerHTML = '';
+    let headers = [], rows = [];
+
+    if (ACTIVE_INFO === 'sow') {
+      headers = [tr('sowEar'), tr('breed'), 'Parity', 'Grade', 'Status'];
+      rows = ped.filter(p => p.sex === 'FEMALE' && (!kw || JSON.stringify(p).toUpperCase().includes(kw))).slice(0, 80).map(p => [p.ear, p.breed, p.parity, p.grade, trVal(p.dod && p.dod !== '-' ? '已離場' : '在役中')]);
+    } else if (ACTIVE_INFO === 'boar') {
+      headers = [tr('boarEar'), tr('breed'), 'Rate%', 'Status'];
+      rows = Object.values(ds.boar_info || {}).filter(b => !kw || JSON.stringify(b).toUpperCase().includes(kw)).slice(0, 80).map(b => [b.ear, b.breed, b.farrow_rate, trVal(b.status)]);
+    } else if (ACTIVE_INFO === 'semen') {
+      headers = [tr('boarEar'), tr('date'), tr('vol'), tr('mot')];
+      Object.keys(ds.semen_logs || {}).forEach(e => (ds.semen_logs[e]||[]).forEach(s => { if (!kw || (e+' '+s.date).toUpperCase().includes(kw)) rows.push([e, s.date, s.vol, s.vitality]); }));
+      rows = rows.slice(0, 80);
+    } else if (ACTIVE_INFO === 'carcass') {
+      headers = ['Ear', 'Sire', 'Dam', tr('wt'), 'Defects'];
+      rows = (ds.carcass_sales || []).filter(c => !kw || JSON.stringify(c).toUpperCase().includes(kw)).slice(0, 80).map(c => [c.ear, c.sire, c.dam, c.wt, (c.defects&&c.defects.length)?c.defects.map(trVal).join(', '):trVal('正常')]);
+    } else if (ACTIVE_INFO === 'tree') {
+      const target = ped.find(p => kw && p.ear.toUpperCase() === kw) || ped.find(p => !kw || p.ear.toUpperCase().includes(kw));
+      if (!target) { meta.textContent = tr('noData'); return; }
+      meta.textContent = target.ear + ' (' + target.breed + ' · ' + trVal(target.dod && target.dod !== '-' ? '已離場' : '在役中') + ')';
+      vis.innerHTML = '<div class="diagram-box"><svg viewBox="0 0 760 190" width="100%" style="max-width:760px;display:block;margin:0 auto;"><line x1="200" y1="55" x2="340" y2="95" stroke="#00BCF2" stroke-width="2.5"/><line x1="200" y1="135" x2="340" y2="95" stroke="#0078D7" stroke-width="2"/><line x1="420" y1="95" x2="560" y2="55" stroke="#107C10" stroke-width="2.5"/><line x1="420" y1="95" x2="560" y2="135" stroke="#008272" stroke-width="2"/><rect x="330" y="65" width="100" height="60" fill="#0078D7"/><text x="380" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">'+target.ear+'</text><text x="380" y="114" text-anchor="middle" font-size="10" fill="#e0f2fe">'+target.breed+'</text><rect x="20" y="34" width="180" height="42" fill="#0050EF"/><text x="110" y="60" text-anchor="middle" font-size="11" fill="#fff">'+(target.g5_sire||target.g3_sire_line||'-')+'</text><rect x="20" y="114" width="180" height="42" fill="#008272"/><text x="110" y="140" text-anchor="middle" font-size="11" fill="#fff">'+(target.ss_line||'-')+'</text><rect x="560" y="34" width="180" height="42" fill="#107C10"/><text x="650" y="60" text-anchor="middle" font-size="11" fill="#fff">'+(target.g5_dam||target.g3_dam_line||'-')+'</text><rect x="560" y="114" width="180" height="42" fill="#881798"/><text x="650" y="140" text-anchor="middle" font-size="11" fill="#fff">'+(target.ds_line||'-')+'</text></svg></div>';
+      return;
+    } else if (ACTIVE_INFO === 'wean') {
+      headers = ['Week', tr('sowEar'), tr('ba'), tr('wc'), 'Action'];
+      rows = (ds.weaning_selection || []).slice(0, 60).map(w => [w.week, w.sow_ear, w.nba, w.weaned, trVal(w.action)]);
+    } else if (ACTIVE_INFO === 'quota') {
+      const q = ds.quota_table || []; if (q.length >= 2) { headers = q[0]; rows = q.slice(1).map(r => r.map(trVal)); }
+    } else if (ACTIVE_INFO === 'dyn') {
+      const b = (ds.dynamics_tables || [])[0]; if (b && b.rows && b.rows.length >= 2) { headers = b.rows[0]; rows = b.rows.slice(1).map(r => r.map(trVal)); }
     }
 
-    function saveIntakeTiles() {
-      try { localStorage.setItem("gla_wp_tiles_v1", JSON.stringify(state.intakeTiles)); } catch (e) {}
-    }
+    if (!rows.length) { tbl.innerHTML = '<div class="msg-err">' + tr('noData') + '</div>'; return; }
+    meta.textContent = rows.length + ' records';
+    const vals = rows.slice(0, 8).map(r => parseFloat(String(r[2] ?? r[1] ?? 0).replace(/[^\d.-]/g, '')) || 0);
+    const max = Math.max(1, ...vals);
+    vis.innerHTML = '<div class="chart-box"><svg viewBox="0 0 420 110" width="100%" style="max-width:520px;display:block;margin:0 auto;">' + vals.map((v,i)=>{ const h=Math.max(6,Math.round(v/max*70)); return '<rect x="'+(20+i*50)+'" y="'+(90-h)+'" width="32" height="'+h+'" fill="#00BCF2"/><text x="'+(36+i*50)+'" y="104" text-anchor="middle" font-size="9" fill="#fff">'+v+'</text>'; }).join('') + '</svg></div>';
+    tbl.innerHTML = '<div class="tbl-wrap"><table class="q-tbl"><thead><tr>' + headers.map(h=>'<th>'+h+'</th>').join('') + '</tr></thead><tbody>' + rows.map(r=>'<tr>'+r.map(c=>'<td>'+trVal(c)+'</td>').join('')+'</tr>').join('') + '</tbody></table></div>';
+  }
 
-    function setTheme(val) {
-      document.body.classList.remove("theme-blue", "theme-teal");
-      if (val === "blue") document.body.classList.add("theme-blue");
-      if (val === "teal") document.body.classList.add("theme-teal");
-      try { localStorage.setItem("gla_wp_theme", val); } catch (e) {}
-    }
+  // Clock
+  setInterval(() => {
+    const n = new Date(), p = x => String(x).padStart(2, '0');
+    document.getElementById('live-clock').textContent = p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());
+    document.getElementById('live-date').textContent = n.getFullYear()+'/'+p(n.getMonth()+1)+'/'+p(n.getDate());
+    const dMs=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'], dEn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], dZh=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+    document.getElementById('live-weekday').textContent = CURRENT_LANG==='en'?dEn[n.getDay()]:(CURRENT_LANG==='zh'?dZh[n.getDay()]:dMs[n.getDay()]);
+    const d = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
+    const dayNum = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yr = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    document.getElementById('iso-week-tag').textContent = 'W' + Math.ceil((((d - yr) / 86400000) + 1) / 7);
+  }, 1000);
 
-    function toggleEditLayout() {
-      state.editMode = !state.editMode;
-      document.body.classList.toggle("edit-layout", state.editMode);
-      renderWorkspace();
-    }
-
-    function cycleTileSize(code, ev) {
-      ev.stopPropagation();
-      const order = ["sz-1x1", "sz-2x1", "sz-2x2"];
-      const item = state.intakeTiles.find(t => t.code === code);
-      if (!item) return;
-      item.size = order[(order.indexOf(item.size) + 1) % order.length];
-      saveIntakeTiles();
-      renderWorkspace();
-    }
-
-    function tr(k) { return (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k; }
-
-    function resolveAuth(rawPass) {
-      const p = String(rawPass || "").trim().toLowerCase();
-      if (p === "qwert") return { farm: "ALL", canInfo: true, canAudit: true, farms: ["ALL", "PS", "GP"], code: p };
-      if (p === "510067") return { farm: "ALL", canInfo: true, canAudit: false, farms: ["ALL", "PS", "GP"], code: p };
-      if (p === "gp3333") return { farm: "GP", canInfo: false, canAudit: false, farms: ["GP"], code: p };
-      if (p === "gp2222") return { farm: "GP", canInfo: false, canAudit: false, farms: ["GP"], code: p };
-      if (p === "gla9999") return { farm: "PS", canInfo: false, canAudit: false, farms: ["PS"], code: p };
-      if (p === "gla8888") return { farm: "PS", canInfo: false, canAudit: false, farms: ["PS"], code: p };
-      return null;
-    }
-
-    function setLang(l) {
-      state.lang = l;
-      document.documentElement.lang = l;
-      document.querySelectorAll(".pill-btn[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
-      applyUI();
-      if (state.activeQueryKey) executePedigreeTileSearch();
-      if (state.activeAnalysisKey) renderAnalysisPanelContent();
-    }
-
-    function applyUI() {
-      document.getElementById("btnSync").textContent = tr("sync");
-      document.getElementById("btnExit").textContent = tr("exit");
-      document.getElementById("btnEditLayout").textContent = state.editMode ? tr("editDone") : tr("editOn");
-      document.getElementById("editHint").textContent = state.editMode ? tr("editHint") : "";
-      document.getElementById("modeTxt").textContent = tr("modeTxt");
-      document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: ${state.batchQueue.length}`;
-      document.getElementById("loginTitle").textContent = tr("loginTitle");
-      document.getElementById("lblUser").textContent = tr("lblUser");
-      document.getElementById("inpUser").placeholder = tr("phUser");
-      document.getElementById("lblCode").textContent = tr("lblCode");
-      document.getElementById("inpCode").placeholder = tr("phCode");
-      document.getElementById("btnLogin").textContent = tr("btnLogin");
-      document.getElementById("secIntakeTitle").textContent = tr("secIntakeTitle");
-      document.getElementById("secQueryTitle").textContent = tr("secQueryTitle");
-      document.getElementById("secWarTitle").textContent = tr("secWarTitle");
-      document.getElementById("btnCloseIntake").textContent = tr("closeForm");
-      document.getElementById("btnNextBatch").textContent = tr("next5");
-      document.getElementById("btnSubmitIntake").textContent = tr("submitIntake");
-      document.getElementById("btnCloseQuery").textContent = tr("closePanel");
-      document.getElementById("inpPedSearch").placeholder = tr("phSearch");
-      document.getElementById("btnRunQuery").textContent = tr("searchBtn");
-      document.getElementById("btnCloseAnalysis").textContent = tr("closePanel");
-      document.getElementById("btnNavBack").textContent = tr("navBack");
-      document.getElementById("btnNavTop").textContent = tr("navTop");
-      updateSyncLabels();
-      if (!state.auth) {
-        document.getElementById("roleTxt").textContent = tr("guest");
-        document.getElementById("farmTxt").textContent = tr("farm");
-      } else {
-        renderWorkspace();
+  // Weather
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=1.168&longitude=110.566&current=temperature_2m,relative_humidity_2m&hourly=temperature_2m,precipitation_probability&forecast_hours=7&timezone=Asia%2FKuching')
+    .then(r => r.json()).then(d => {
+      if (!d || !d.current) return;
+      document.getElementById('weather-now-temp').textContent = Math.round(d.current.temperature_2m*10)/10 + '°C';
+      document.getElementById('weather-humidity').textContent = d.current.relative_humidity_2m + '%';
+      if (d.hourly && d.hourly.temperature_2m && d.hourly.temperature_2m.length) {
+        const last = d.hourly.temperature_2m.length - 1;
+        document.getElementById('weather-next6').textContent = Math.round(d.hourly.temperature_2m[last]*10)/10 + '°C';
+        document.getElementById('weather-next6-sub').textContent = (d.hourly.precipitation_probability?.[last] ?? '--') + '%';
       }
-    }
+    }).catch(()=>{});
 
-    function updateSyncLabels() {
-      const ds = state.pedData;
-      if (!ds) {
-        document.getElementById("syncCountTxt").textContent = tr("syncLoading");
-        document.getElementById("syncTimeTxt").textContent = tr("syncWait");
-      } else {
-        document.getElementById("syncCountTxt").textContent = `${tr("syncReady")}: ${(ds.pedigree || []).length}`;
-        document.getElementById("syncTimeTxt").textContent = `${tr("syncUpdated")}: ${ds.updated_at || "-"}`;
-      }
-    }
+  // Random 3D flip
+  setInterval(() => {
+    if (EDIT_MODE) return;
+    const tiles = document.querySelectorAll('#intake-grid .wp-tile:not(.dragging)');
+    if (!tiles.length) return;
+    const t = tiles[Math.floor(Math.random() * tiles.length)];
+    t.classList.add('flipped-y');
+    setTimeout(() => t.classList.remove('flipped-y'), 2200);
+  }, 3200);
 
-    function doLogin() {
-      const name = document.getElementById("inpUser").value.trim();
-      const code = document.getElementById("inpCode").value.trim();
-      const err = document.getElementById("loginErr");
-      if (!name) { err.textContent = tr("errName"); err.classList.remove("hidden"); return; }
-      const auth = resolveAuth(code);
-      if (!auth) { err.textContent = tr("errCode"); err.classList.remove("hidden"); return; }
-      err.classList.add("hidden");
-      state.userName = name;
-      state.auth = auth;
-      state.activeFarm = auth.farm === "ALL" ? "PS" : auth.farm;
-      document.getElementById("loginCard").classList.add("hidden");
-      document.getElementById("appMain").classList.remove("hidden");
-      renderWorkspace();
-      syncAllDatabases();
-    }
-
-    function doLogout() {
-      state.auth = null; state.batchQueue = []; state.activeMod = ""; state.activeQueryKey = ""; state.activeAnalysisKey = "";
-      document.getElementById("appMain").classList.add("hidden");
-      document.getElementById("loginCard").classList.remove("hidden");
-      document.getElementById("inpCode").value = "";
-      applyUI();
-    }
-
-    async function syncAllDatabases() {
-      for (const u of APP_CFG.PEDIGREE_JSON_URLS) {
-        try {
-          const r = await fetch(`${u}?t=${Date.now()}`, { cache: "no-store" });
-          if (!r.ok) continue;
-          const j = await r.json();
-          if (j && (j.pedigree || j.boar_info || j.carcass_sales)) {
-            state.pedData = j;
-            updateSyncLabels();
-            if (state.auth) renderWorkspace();
-            return;
-          }
-        } catch (e) {}
-      }
-    }
-
-    function filterByActiveFarm(list) {
-      if (!Array.isArray(list)) return [];
-      if (state.activeFarm === "ALL") return list;
-      return list.filter(item => {
-        const s = String(item.farm_site || item.herd_tier || "").toUpperCase();
-        return state.activeFarm === "GP" ? s.includes("GP") : !s.includes("GP");
-      });
-    }
-
-    function svgIcon(code) {
-      const path = ICONS[code] || ICONS.default;
-      return `<svg class="wp-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
-    }
-
-    function renderWorkspace() {
-      if (!state.auth) return;
-      document.getElementById("roleTxt").textContent = state.userName;
-      document.getElementById("farmTxt").textContent = `${tr("farm")}: ${state.activeFarm}`;
-
-      const fs = document.getElementById("farmSwitchGroup");
-      fs.innerHTML = state.auth.farms.length > 1
-        ? ["ALL", "PS", "GP"].map(f => `<button type="button" class="pill-btn ${state.activeFarm === f ? "active" : ""}" onclick="state.activeFarm='${f}';renderWorkspace();">${f === "ALL" ? tr("allFarms") : f}</button>`).join("")
-        : "";
-
-      const grid = document.getElementById("intakeModuleGrid");
-      grid.innerHTML = state.intakeTiles.map(t => `
-        <div class="wp-tile ${t.size} ${state.activeMod === t.code ? "selected" : ""}" style="background:${t.color};"
-             draggable="${state.editMode}"
-             ondragstart="onDragStart('${t.code}')"
-             ondragover="event.preventDefault();this.classList.add('drag-over');"
-             ondragleave="this.classList.remove('drag-over');"
-             ondrop="onDropTile('${t.code}',event)"
-             onclick="openIntakeForm('${t.code}')">
-          <div class="wp-top">
-            ${svgIcon(t.code)}
-            <div class="wp-controls">
-              <button type="button" class="wp-ctrl-btn" onclick="cycleTileSize('${t.code}',event)">${t.size.replace("sz-","")}</button>
-            </div>
-          </div>
-          <div class="wp-bottom">
-            <div class="wp-title">${tr("m_" + t.code)}</div>
-            <div class="wp-metric">${state.activeFarm}</div>
-          </div>
-        </div>
-      `).join("");
-
-      const la = document.getElementById("lookupAndAnalysisSection");
-      if (!state.auth.canInfo) { la.classList.add("hidden"); }
-      else {
-        la.classList.remove("hidden");
-        const ds = state.pedData || {};
-        const ped = filterByActiveFarm(ds.pedigree || []);
-        const qTiles = [
-          { k: "q_sow", c: "var(--t6)", s: "sz-1x1", v: ped.filter(p => p.sex === "FEMALE").length },
-          { k: "q_boar", c: "var(--t5)", s: "sz-1x1", v: Object.keys(ds.boar_info || {}).length },
-          { k: "q_semen", c: "var(--t1)", s: "sz-1x1", v: Object.values(ds.semen_logs || {}).reduce((a,b)=>a+(b||[]).length,0) },
-          { k: "q_registry", c: "var(--t2)", s: "sz-1x1", v: ped.length },
-          { k: "q_farrow", c: "var(--t4)", s: "sz-1x1", v: "FAR" },
-          { k: "q_mating_audit", c: "var(--t7)", s: "sz-1x1", v: "F%" },
-          { k: "q_carcass", c: "var(--t8)", s: "sz-1x1", v: (ds.carcass_sales || []).length },
-          { k: "q_tree_right", c: "var(--t3)", s: "sz-2x1", v: "G4→G1" },
-          { k: "q_butterfly", c: "var(--t5)", s: "sz-1x1", v: "S⇄D" },
-          { k: "q_relation", c: "var(--t1)", s: "sz-1x1", v: "NET" },
-          { k: "q_bloodline", c: "var(--t2)", s: "sz-1x1", v: "%" },
-          { k: "q_offspring", c: "var(--t4)", s: "sz-1x1", v: "F1-F3" },
-          { k: "q_blup", c: "var(--t6)", s: "sz-1x1", v: "EBV" }
-        ];
-        document.getElementById("queryTilesGrid").innerHTML = qTiles.map(t => `
-          <div class="wp-tile ${t.s} ${state.activeQueryKey === t.k ? "selected" : ""}" style="background:${t.c};" onclick="openQueryTile('${t.k}')">
-            <div class="wp-top">${svgIcon("default")}<div class="wp-metric">${t.v}</div></div>
-            <div class="wp-bottom"><div class="wp-title">${tr(t.k)}</div></div>
-          </div>
-        `).join("");
-
-        const aTiles = [
-          { k: "a_wean_sel", c: "var(--t4)", s: "sz-2x1", v: (ds.weaning_selection || []).length, show: true },
-          { k: "a_dynamics", c: "var(--t1)", s: "sz-1x1", v: "8W", show: true },
-          { k: "a_repro", c: "var(--t6)", s: "sz-1x1", v: "P", show: true },
-          { k: "a_breed", c: "var(--t5)", s: "sz-1x1", v: "LYD", show: true },
-          { k: "a_growth", c: "var(--t2)", s: "sz-1x1", v: "ADG", show: true },
-          { k: "a_semen", c: "var(--t3)", s: "sz-1x1", v: "AM/PM", show: true },
-          { k: "a_cross_def", c: "var(--t7)", s: "sz-1x1", v: "6", show: true },
-          { k: "a_quota", c: "var(--t8)", s: "sz-1x1", v: "105", show: true },
-          { k: "a_conserve", c: "var(--t1)", s: "sz-1x1", v: "<3", show: true },
-          { k: "a_audit", c: "var(--t5)", s: "sz-1x1", v: "LOG", show: state.auth.canAudit }
-        ];
-        document.getElementById("analysisTilesGrid").innerHTML = aTiles.filter(x => x.show).map(t => `
-          <div class="wp-tile ${t.s} ${state.activeAnalysisKey === t.k ? "selected" : ""}" style="background:${t.c};" onclick="openAnalysisTile('${t.k}')">
-            <div class="wp-top">${svgIcon("default")}<div class="wp-metric">${t.v}</div></div>
-            <div class="wp-bottom"><div class="wp-title">${tr(t.k)}</div></div>
-          </div>
-        `).join("");
-      }
-
-      if (state.activeMod) renderIntakeFormBody();
-    }
-
-    function onDragStart(code) { state.dragCode = code; }
-    function onDropTile(targetCode, ev) {
-      ev.preventDefault();
-      ev.currentTarget.classList.remove("drag-over");
-      if (!state.dragCode || state.dragCode === targetCode) return;
-      const fromIdx = state.intakeTiles.findIndex(t => t.code === state.dragCode);
-      const toIdx = state.intakeTiles.findIndex(t => t.code === targetCode);
-      if (fromIdx < 0 || toIdx < 0) return;
-      const [moved] = state.intakeTiles.splice(fromIdx, 1);
-      state.intakeTiles.splice(toIdx, 0, moved);
-      state.dragCode = "";
-      saveIntakeTiles();
-      renderWorkspace();
-    }
-
-    function openIntakeForm(code) {
-      if (state.editMode) return;
-      state.activeMod = code; state.batchQueue = []; state.fwTab = "meter";
-      document.getElementById("intakeMsg").classList.add("hidden");
-      document.getElementById("intakeFormBox").classList.remove("hidden");
-      document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: 0`;
-      renderWorkspace();
-    }
-    function closeIntakeForm() { state.activeMod = ""; state.batchQueue = []; document.getElementById("intakeFormBox").classList.add("hidden"); renderWorkspace(); }
-
-    function renderIntakeFormBody() {
-      const k = state.activeMod, today = new Date().toISOString().slice(0, 10);
-      const isBatch5 = ["gestation", "farrowing", "boar_semen", "exit_sales"].includes(k);
-      document.getElementById("btnNextBatch").classList.toggle("hidden", !isBatch5);
-      document.getElementById("intakeFormTitle").textContent = `${state.activeFarm} · ${tr("m_" + k)}`;
-      const psBox = document.getElementById("psExtraBox");
-      if (state.activeFarm === "PS") {
-        psBox.classList.remove("hidden");
-        psBox.innerHTML = `<div><label class="lbl">${tr("psWing")}</label><input id="psWing" class="inp"/></div><div><label class="lbl">${tr("psRoom")}</label><input id="psRoom" class="inp"/></div>`;
-      } else { psBox.classList.add("hidden"); psBox.innerHTML = ""; }
-
-      const area = document.getElementById("intakeFieldsArea"), baseIdx = state.batchQueue.length * 5;
-      if (k === "gestation") {
-        area.innerHTML = [0,1,2,3,4].map(i => `<div class="batch-item"><div class="batch-head">${tr("slotNo")} ${baseIdx+i+1}</div><div class="form-grid"><div><label class="lbl">${tr("sowEar")}</label><input class="inp g_sow"/></div><div><label class="lbl">${tr("boarEar")}</label><input class="inp g_boar"/></div><div><label class="lbl">${tr("heatDate")}</label><input type="date" class="inp g_heat" value="${today}"/></div><div><label class="lbl">${tr("mateDate")}</label><input type="date" class="inp g_mate" value="${today}"/></div></div></div>`).join("");
-      } else if (k === "farrowing") {
-        area.innerHTML = [0,1,2,3,4].map(i => `<div class="batch-item"><div class="batch-head">${tr("slotNo")} ${baseIdx+i+1}</div><div class="form-grid"><div><label class="lbl">${tr("sowEar")}</label><input class="inp f_sow"/></div><div><label class="lbl">${tr("date")}</label><input type="date" class="inp f_date" value="${today}"/></div><div><label class="lbl">${tr("bornTotal")}</label><input type="number" class="inp f_tb"/></div><div><label class="lbl">${tr("bornAlive")}</label><input type="number" class="inp f_ba"/></div><div><label class="lbl">${tr("stillborn")}</label><input type="number" class="inp f_sb"/></div><div><label class="lbl">${tr("mummy")}</label><input type="number" class="inp f_mm"/></div><div><label class="lbl">${tr("weanCount")}</label><input type="number" class="inp f_wc"/></div><div><label class="lbl">${tr("weanWt")}</label><input type="number" step="0.1" class="inp f_ww"/></div></div></div>`).join("");
-      } else if (k === "boar_semen") {
-        area.innerHTML = [0,1,2,3,4].map(i => `<div class="batch-item"><div class="batch-head">${tr("slotNo")} ${baseIdx+i+1}</div><div class="form-grid"><div><label class="lbl">${tr("boarEar")}</label><input class="inp b_ear"/></div><div><label class="lbl">${tr("date")}</label><input type="date" class="inp b_date" value="${today}"/></div><div><label class="lbl">${tr("volMl")}</label><input type="number" step="0.1" class="inp b_vol"/></div><div><label class="lbl">${tr("motility")}</label><input type="number" step="0.1" class="inp b_mot"/></div></div></div>`).join("");
-      } else if (k === "daily_fw") {
-        const codes = ["301","302","303","304","305","306","307","308"];
-        area.innerHTML = `<div class="pill-group" style="margin-bottom:8px;"><button type="button" class="pill-btn ${state.fwTab==='meter'?'active':''}" onclick="state.fwTab='meter';renderIntakeFormBody();">${tr("fwMeterTab")}</button><button type="button" class="pill-btn ${state.fwTab==='feed'?'active':''}" onclick="state.fwTab='feed';renderIntakeFormBody();">${tr("fwFeedTab")}</button></div><div class="form-grid"><div><label class="lbl">${tr("date")}</label><input type="date" id="fw_date" class="inp" value="${today}"/></div><div><label class="lbl">${tr("tempAm")}</label><input type="number" step="0.1" id="fw_tam" class="inp"/></div><div><label class="lbl">${tr("tempPm")}</label><input type="number" step="0.1" id="fw_tpm" class="inp"/></div></div>${state.fwTab==="meter"?`<div class="form-grid"><div><label class="lbl">${tr("meterAm")}</label><input type="number" step="0.01" id="fw_mam" class="inp"/></div><div><label class="lbl">${tr("meterPm")}</label><input type="number" step="0.01" id="fw_mpm" class="inp"/></div><div><label class="lbl">Gestation</label><input type="number" id="fw_h_gest" class="inp"/></div><div><label class="lbl">Farrowing</label><input type="number" id="fw_h_farr" class="inp"/></div><div><label class="lbl">Nursery</label><input type="number" id="fw_h_nurs" class="inp"/></div><div><label class="lbl">Boar</label><input type="number" id="fw_h_boar" class="inp"/></div><div><label class="lbl">Porker</label><input type="number" id="fw_h_pork" class="inp"/></div></div>`:`<div class="form-grid">${codes.map(c=>`<div><label class="lbl">${c}</label><input type="number" step="0.5" class="inp fw_bag" data-code="${c}"/></div>`).join("")}</div><div class="form-grid">${[0,1,2,3].map(n=>`<div><label class="lbl">${tr("customFeed")} ${n+1}</label><input class="inp fw_ccode"/></div><div><label class="lbl">${tr("customBags")} ${n+1}</label><input type="number" step="0.5" class="inp fw_cbag"/></div>`).join("")}</div>`}`;
-      } else if (k === "conformation") {
-        area.innerHTML = `<div class="form-grid"><div><label class="lbl">${tr("sowEar")}</label><input id="c_ear" class="inp"/></div><div><label class="lbl">${tr("sex")}</label><select id="c_sex" class="sel"><option value="female">${tr("female")}</option><option value="male">${tr("male")}</option></select></div><div><label class="lbl">${tr("breed")}</label><input id="c_breed" class="inp"/></div><div><label class="lbl">${tr("date")}</label><input type="date" id="c_date" class="inp" value="${today}"/></div><div><label class="lbl">${tr("wtKg")}</label><input type="number" step="0.1" id="c_wt" class="inp"/></div><div><label class="lbl">${tr("teatL")}</label><input type="number" id="c_tl" class="inp"/></div><div><label class="lbl">${tr("teatR")}</label><input type="number" id="c_tr" class="inp"/></div><div><label class="lbl">${tr("chestG")}</label><input type="number" step="0.1" id="c_chest" class="inp"/></div><div><label class="lbl">${tr("legF")}</label><input type="number" step="0.1" id="c_lf" class="inp"/></div><div><label class="lbl">${tr("legR")}</label><input type="number" step="0.1" id="c_lr" class="inp"/></div><div><label class="lbl">${tr("backLen")}</label><input type="number" step="0.1" id="c_back" class="inp"/><div class="hint">${tr("backHint")}</div></div></div><div style="margin-top:8px;"><label class="lbl">${tr("traitNote")}</label><textarea id="c_note" class="txt" rows="2"></textarea></div>`;
-      } else if (k === "treatment_mortality") {
-        area.innerHTML = `<div class="chk-row"><label class="chk-lbl"><input type="checkbox" id="v_nopiglet"/> ${tr("pigletNoEar")}</label></div>`+[0,1,2].map(i=>`<div class="batch-item"><div class="batch-head">${tr("slotNo")} ${i+1}</div><div class="form-grid"><div><label class="lbl">${tr("sowEar")}</label><input class="inp v_ear"/></div><div><label class="lbl">${tr("drug")}</label><input class="inp v_drug"/></div><div><label class="lbl">${tr("reason")}</label><input class="inp v_reason"/></div><div><label class="lbl">${tr("date")}</label><input type="date" class="inp v_date" value="${today}"/></div></div></div>`).join("");
-      } else if (k === "malformation_disease") {
-        area.innerHTML = `<div class="form-grid"><div><label class="lbl">${tr("earOrSow")}</label><input id="d_ear" class="inp"/></div><div><label class="lbl">${tr("defCount")}</label><input type="number" id="d_cnt" class="inp"/></div><div><label class="lbl">${tr("date")}</label><input type="date" id="d_date" class="inp" value="${today}"/></div></div><div class="chk-row"><label class="chk-lbl"><input type="checkbox" class="d_chk" value="head"/> ${tr("defHead")}</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="tail"/> ${tr("defTail")}</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="vulva"/> ${tr("defVulva")}</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="leg"/> ${tr("defLeg")}</label></div><div style="margin-top:8px;"><label class="lbl">${tr("defOther")}</label><input id="d_other" class="inp"/></div>`;
-      } else if (k === "exit_sales") {
-        area.innerHTML = [0,1,2,3,4].map(i => `<div class="batch-item"><div class="batch-head">${tr("slotNo")} ${baseIdx+i+1}</div><div class="form-grid"><div><label class="lbl">${tr("saleEar")}</label><input class="inp e_ear"/></div><div><label class="lbl">${tr("saleWt")}</label><input type="number" step="0.1" class="inp e_wt"/></div><div><label class="lbl">${tr("date")}</label><input type="date" class="inp e_date" value="${today}"/></div><div><label class="lbl">${tr("note")}</label><input class="inp e_note"/></div></div></div>`).join("");
-      }
-    }
-
-    function collectCurrentRows() {
-      const k = state.activeMod, rows = [];
-      if (k === "gestation") document.querySelectorAll(".g_sow").forEach((el,i)=>{ if(el.value.trim()) rows.push({ ear_tag:el.value.trim(), service_boar_tag:document.querySelectorAll(".g_boar")[i].value.trim(), heat_date:document.querySelectorAll(".g_heat")[i].value, breeding_date:document.querySelectorAll(".g_mate")[i].value }); });
-      else if (k === "farrowing") document.querySelectorAll(".f_sow").forEach((el,i)=>{ if(el.value.trim()) rows.push({ sow_ear_tag:el.value.trim(), record_date:document.querySelectorAll(".f_date")[i].value, total_born:document.querySelectorAll(".f_tb")[i].value, born_alive:document.querySelectorAll(".f_ba")[i].value, stillborn:document.querySelectorAll(".f_sb")[i].value, mummified:document.querySelectorAll(".f_mm")[i].value, weaned_count:document.querySelectorAll(".f_wc")[i].value, wean_litter_wt_kg:document.querySelectorAll(".f_ww")[i].value }); });
-      else if (k === "boar_semen") document.querySelectorAll(".b_ear").forEach((el,i)=>{ if(el.value.trim()) rows.push({ boar_ear_tag:el.value.trim(), collection_date:document.querySelectorAll(".b_date")[i].value, volume_ml:document.querySelectorAll(".b_vol")[i].value, motility_pct:document.querySelectorAll(".b_mot")[i].value }); });
-      else if (k === "exit_sales") document.querySelectorAll(".e_ear").forEach((el,i)=>{ if(el.value.trim()) rows.push({ ear_tags_list:el.value.trim(), total_weight_kg:document.querySelectorAll(".e_wt")[i].value, record_date:document.querySelectorAll(".e_date")[i].value, brief_note:document.querySelectorAll(".e_note")[i].value }); });
-      else if (k === "daily_fw") {
-        const feeds = {}; document.querySelectorAll(".fw_bag").forEach(el=>{ if(el.value) feeds[el.dataset.code]=el.value; });
-        const custom = []; document.querySelectorAll(".fw_ccode").forEach((el,i)=>{ const b=document.querySelectorAll(".fw_cbag")[i].value; if(el.value.trim()||b) custom.push({code:el.value.trim(),bags:b}); });
-        rows.push({ record_date:document.getElementById("fw_date")?.value||"", temp_am_c:document.getElementById("fw_tam")?.value||"", temp_pm_c:document.getElementById("fw_tpm")?.value||"", water_meter_am:document.getElementById("fw_mam")?.value||"", water_meter_pm:document.getElementById("fw_mpm")?.value||"", head_stages:{ gest:document.getElementById("fw_h_gest")?.value||"", farr:document.getElementById("fw_h_farr")?.value||"", nurs:document.getElementById("fw_h_nurs")?.value||"", boar:document.getElementById("fw_h_boar")?.value||"", pork:document.getElementById("fw_h_pork")?.value||"" }, feeds, custom });
-      } else if (k === "conformation") rows.push({ ear_tag:document.getElementById("c_ear")?.value.trim()||"", sex:document.getElementById("c_sex")?.value||"", breed:document.getElementById("c_breed")?.value.trim()||"", test_date:document.getElementById("c_date")?.value||"", test_weight_kg:document.getElementById("c_wt")?.value||"", left_teats:document.getElementById("c_tl")?.value||"", right_teats:document.getElementById("c_tr")?.value||"", chest_girth_cm:document.getElementById("c_chest")?.value||"", front_leg_h:document.getElementById("c_lf")?.value||"", rear_leg_h:document.getElementById("c_lr")?.value||"", back_length_cm:document.getElementById("c_back")?.value||"", special_traits:document.getElementById("c_note")?.value.trim()||"" });
-      else if (k === "treatment_mortality") {
-        const noPig = Boolean(document.getElementById("v_nopiglet")?.checked);
-        document.querySelectorAll(".v_ear").forEach((el,i)=>{ const ear=el.value.trim(),drug=document.querySelectorAll(".v_drug")[i].value.trim(),reason=document.querySelectorAll(".v_reason")[i].value.trim(); if(ear||drug||reason||noPig) rows.push({ ear_tags_list:ear,no_ear_tag_piglet:noPig,medication_option:drug,exit_reason:reason,record_date:document.querySelectorAll(".v_date")[i].value }); });
-      } else if (k === "malformation_disease") {
-        const chks = [...document.querySelectorAll(".d_chk:checked")].map(x=>x.value);
-        const other = document.getElementById("d_other")?.value.trim()||""; if(other) chks.push(other);
-        rows.push({ ear_or_sow:document.getElementById("d_ear")?.value.trim()||"", affected_count:document.getElementById("d_cnt")?.value||"", record_date:document.getElementById("d_date")?.value||"", selected_items:chks });
-      }
-      return rows;
-    }
-
-    function saveCurrentBatchToQueue() {
-      collectCurrentRows().forEach(r => state.batchQueue.push(r));
-      document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: ${state.batchQueue.length}`;
-      renderIntakeFormBody();
-    }
-
-    async function submitFieldIntake() {
-      const rows = state.batchQueue.concat(collectCurrentRows());
-      const msgBox = document.getElementById("intakeMsg");
-      const payload = { token: APP_CFG.API_TOKEN, module: state.activeMod, common: { farm_mode: state.activeFarm, wing: document.getElementById("psWing")?.value.trim() || "", room: document.getElementById("psRoom")?.value.trim() || "", batch: {} }, records: rows.map(d => ({ data: d })), meta: { worker_name: state.userName, role_level: state.auth.code, ui_lang: state.lang } };
-      try {
-        const res = await fetch(APP_CFG.GAS_WEBAPP_URL, { method: "POST", body: JSON.stringify(payload) });
-        const j = await res.json();
-        msgBox.className = j && j.ok ? "ok-box" : "err-box";
-        msgBox.textContent = j && j.ok ? `${tr("sentOk")} (${j.rowId})` : `${tr("sentErr")}: ${(j && j.error) || ""}`;
-        msgBox.classList.remove("hidden");
-        state.batchQueue = [];
-        document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: 0`;
-      } catch (e) {
-        msgBox.className = "err-box"; msgBox.textContent = `${tr("sentErr")}: ${e.message}`; msgBox.classList.remove("hidden");
-      }
-    }
-
-    function openQueryTile(key) {
-      state.activeQueryKey = key; renderWorkspace();
-      const panel = document.getElementById("queryDetailPanel");
-      panel.classList.remove("hidden");
-      document.getElementById("qPanelTitle").textContent = tr(key);
-      executePedigreeTileSearch();
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-    function closeQueryPanel() { document.getElementById("queryDetailPanel").classList.add("hidden"); state.activeQueryKey = ""; renderWorkspace(); }
-
-    function renderSvgTreeDiagram(mode, target, relatives) {
-      const g1 = target.g1_nodes || {};
-      const sire = target.g5_sire || target.g3_sire_line || "-", dam = target.g5_dam || target.g3_dam_line || "-";
-      const g1L = [g1.sss, g1.ssd, g1.sds, g1.sdd].filter(x => x && x !== "-").join("/") || "-";
-      const g1R = [g1.dss, g1.dsd, g1.dds, g1.ddd].filter(x => x && x !== "-").join("/") || "-";
-      if (mode === "q_butterfly") {
-        return `<div class="diagram-box"><svg viewBox="0 0 820 220" width="100%" style="max-width:820px;height:auto;display:block;margin:0 auto;"><line x1="210" y1="60" x2="365" y2="115" stroke="#00a4ef" stroke-width="2.5"/><line x1="210" y1="165" x2="365" y2="115" stroke="#0078d7" stroke-width="2"/><line x1="455" y1="115" x2="610" y2="60" stroke="#107c10" stroke-width="2.5"/><line x1="455" y1="115" x2="610" y2="165" stroke="#008272" stroke-width="2"/><rect x="355" y="85" width="110" height="60" fill="#0078d7"/><text x="410" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${target.ear}</text><text x="410" y="130" text-anchor="middle" font-size="10" fill="#e0f2fe">${target.breed} · ${target.grade}</text><rect x="20" y="38" width="190" height="44" fill="#005a9e"/><text x="115" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${sire}</text><rect x="20" y="143" width="190" height="44" fill="#008272"/><text x="115" y="169" text-anchor="middle" font-size="10" fill="#fff">${g1L}</text><rect x="610" y="38" width="190" height="44" fill="#107c10"/><text x="705" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${dam}</text><rect x="610" y="143" width="190" height="44" fill="#5c2d91"/><text x="705" y="169" text-anchor="middle" font-size="10" fill="#fff">${g1R}</text></svg></div>`;
-      }
-      if (mode === "q_relation") {
-        const rel = (relatives || []).slice(0, 5);
-        return `<div class="diagram-box"><svg viewBox="0 0 740 ${Math.max(190, rel.length*38+20)}" width="100%" style="max-width:740px;height:auto;display:block;margin:0 auto;">${rel.map((r,i)=>`<line x1="190" y1="95" x2="450" y2="${34+i*36}" stroke="#00a4ef" stroke-width="2"/><rect x="450" y="${20+i*36}" width="260" height="28" fill="#5c2d91"/><text x="580" y="${38+i*36}" text-anchor="middle" font-size="11" fill="#fff">${r.ear} (${r.breed})</text>`).join("")}<rect x="20" y="65" width="170" height="60" fill="#0078d7"/><text x="105" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${target.ear}</text></svg></div>`;
-      }
-      return `<div class="diagram-box"><svg viewBox="0 0 780 180" width="100%" style="max-width:780px;height:auto;display:block;margin:0 auto;"><line x1="160" y1="90" x2="290" y2="52" stroke="#00a4ef" stroke-width="2"/><line x1="160" y1="90" x2="290" y2="128" stroke="#107c10" stroke-width="2"/><rect x="20" y="62" width="140" height="56" fill="#0078d7"/><text x="90" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${target.ear}</text><rect x="290" y="30" width="190" height="44" fill="#005a9e"/><text x="385" y="56" text-anchor="middle" font-size="11" fill="#fff">${sire}</text><rect x="290" y="106" width="190" height="44" fill="#107c10"/><text x="385" y="132" text-anchor="middle" font-size="11" fill="#fff">${dam}</text></svg></div>`;
-    }
-
-    function renderSvgBarChart(rows) {
-      if (!rows || rows.length < 2) return "";
-      const items = rows.slice(1, 9).map((r, i) => {
-        let v = 0;
-        for (let c = 1; c < r.length; c++) { const n = parseFloat(String(r[c] || "").replace(/[^\d.-]/g, "")); if (!isNaN(n) && n > 0) { v = n; break; } }
-        return { l: String(r[0] || `#${i+1}`).slice(0, 10), v };
-      });
-      const max = Math.max(1, ...items.map(x => x.v));
-      const cols = ["#0078d7","#00a4ef","#107c10","#008272","#5c2d91","#d83b01","#2b88d8","#005a9e"];
-      return `<div class="chart-box"><svg viewBox="0 0 ${Math.max(420, items.length*68+40)} 150" width="100%" style="max-width:740px;height:auto;display:block;margin:0 auto;"><line x1="28" y1="122" x2="${items.length*68+32}" y2="122" stroke="#64748b"/><rect x="0" y="0" width="0" height="0"/>${items.map((it,i)=>{const h=Math.max(8,Math.round(it.v/max*90));return `<rect x="${38+i*66}" y="${122-h}" width="40" height="${h}" fill="${cols[i%cols.length]}"/><text x="${58+i*66}" y="${116-h}" text-anchor="middle" font-size="10" fill="#fff">${it.v}</text><text x="${58+i*66}" y="138" text-anchor="middle" font-size="9" fill="#cbd5e1">${it.l}</text>`;}).join("")}</svg></div>`;
-    }
-
-    function executePedigreeTileSearch() {
-      const kw = document.getElementById("inpPedSearch").value.trim().toUpperCase();
-      const ds = state.pedData || {}, key = state.activeQueryKey;
-      const ped = filterByActiveFarm(ds.pedigree || []);
-      const vis = document.getElementById("qPanelVisualArea"), tbl = document.getElementById("qPanelTableArea"), meta = document.getElementById("qPanelMeta");
-      vis.innerHTML = ""; tbl.innerHTML = "";
-      let headers = [], rows = [];
-      if (key === "q_sow") { headers = ["Ear","Breed","Parity","Grade"]; rows = ped.filter(p=>p.sex==="FEMALE"&&(!kw||JSON.stringify(p).toUpperCase().includes(kw))).slice(0,80).map(p=>[p.ear,p.breed,p.parity,p.grade]); }
-      else if (key === "q_boar") { headers = ["Ear","Breed","Rate%","Status"]; rows = Object.values(ds.boar_info||{}).filter(b=>!kw||JSON.stringify(b).toUpperCase().includes(kw)).slice(0,80).map(b=>[b.ear,b.breed,b.farrow_rate,b.status]); }
-      else if (key === "q_semen") { headers = ["Boar","Date","Vol","Vit%"]; Object.keys(ds.semen_logs||{}).forEach(e=>(ds.semen_logs[e]||[]).forEach(s=>{if(!kw||`${e} ${s.date}`.toUpperCase().includes(kw))rows.push([e,s.date,s.vol,s.vitality]);})); rows=rows.slice(0,80); }
-      else if (key === "q_carcass") { headers = ["Ear","Sire","Dam","Wt"]; rows = (ds.carcass_sales||[]).filter(c=>!kw||JSON.stringify(c).toUpperCase().includes(kw)).slice(0,80).map(c=>[c.ear,c.sire,c.dam,c.wt]); }
-      else if (["q_tree_right","q_butterfly","q_relation"].includes(key)) {
-        const target = ped.find(p=>kw&&p.ear.toUpperCase()===kw)||ped.find(p=>!kw||p.ear.toUpperCase().includes(kw));
-        if (!target) { meta.textContent = tr("noData"); return; }
-        const rel = ped.filter(p=>p.ear!==target.ear&&((target.g3_sire_line&&p.g3_sire_line===target.g3_sire_line)||(target.g3_dam_line&&p.g3_dam_line===target.g3_dam_line)));
-        meta.textContent = `${target.ear} (${target.breed})`; vis.innerHTML = renderSvgTreeDiagram(key, target, rel); return;
-      } else { headers = ["Ear","Breed","Grade","DOD"]; rows = ped.filter(p=>!kw||JSON.stringify(p).toUpperCase().includes(kw)).slice(0,80).map(p=>[p.ear,p.breed,p.grade,p.dod||"-"]); }
-      meta.textContent = `${rows.length}`;
-      drawCenteredTable(tbl, headers, rows);
-    }
-
-    function openAnalysisTile(key) {
-      state.activeAnalysisKey = key; state.activeSubTabIdx = 0; renderWorkspace();
-      const panel = document.getElementById("analysisDetailPanel");
-      panel.classList.remove("hidden"); document.getElementById("aPanelTitle").textContent = tr(key);
-      renderAnalysisPanelContent(); panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-    function closeAnalysisPanel() { document.getElementById("analysisDetailPanel").classList.add("hidden"); state.activeAnalysisKey = ""; renderWorkspace(); }
-    function switchAnalysisSubTab(i) { state.activeSubTabIdx = i; renderAnalysisPanelContent(); }
-
-    function renderAnalysisPanelContent() {
-      const ds = state.pedData || {}, key = state.activeAnalysisKey;
-      const sub = document.getElementById("aPanelSubTabs"), ch = document.getElementById("aPanelChartArea"), tbl = document.getElementById("aPanelTableArea"), meta = document.getElementById("aPanelMeta");
-      sub.innerHTML = ""; ch.innerHTML = ""; tbl.innerHTML = "";
-      let blocks = [];
-      if (key === "a_wean_sel") { const rows = (ds.weaning_selection||[]).map(w=>[w.week,w.sow_ear,w.nba,w.weaned,w.action]); blocks = [{ cleanTitle: tr(key), rows: [["Week","Sow","NBA","Wean","Action"]].concat(rows) }]; }
-      else if (key === "a_dynamics") blocks = ds.dynamics_tables || [];
-      else if (key === "a_quota") { const q = ds.quota_table || []; if (q.length>=2) blocks = [{ cleanTitle: tr(key), rows: q }]; }
-      else if (key === "a_conserve") { const c = ds.conservation_table || []; if (c.length>=2) blocks = [{ cleanTitle: tr(key), rows: c }]; }
-      else if (ds.analytics) { const map = { a_repro:"repro", a_breed:"breed", a_growth:"growth", a_semen:"semen", a_cross_def:"cross" }; blocks = ds.analytics[map[key]] || []; }
-      if (!blocks.length) { meta.textContent = tr("noData"); return; }
-      const idx = Math.min(state.activeSubTabIdx, blocks.length - 1);
-      sub.innerHTML = blocks.map((b,i)=>`<button type="button" class="pill-btn ${i===idx?"active":""}" onclick="switchAnalysisSubTab(${i})">${b.cleanTitle||b.rawTitle||("#"+(i+1))}</button>`).join("");
-      const cur = blocks[idx]; meta.textContent = cur.cleanTitle || "";
-      if (cur.rows && cur.rows.length >= 2) { ch.innerHTML = renderSvgBarChart(cur.rows); drawCenteredTable(tbl, cur.rows[0], cur.rows.slice(1)); }
-    }
-
-    function drawCenteredTable(container, headers, rows) {
-      if (!rows || !rows.length) { container.innerHTML = `<div class="err-box">${tr("noData")}</div>`; return; }
-      container.innerHTML = `<div class="tbl-wrap"><table class="q-tbl"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c??"-"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    }
-
-    function closeAllPanels() { closeIntakeForm(); closeQueryPanel(); closeAnalysisPanel(); }
-
-    setInterval(() => {
-      const n = new Date(), p = x => String(x).padStart(2, "0");
-      document.getElementById("clockTxt").textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
-      document.getElementById("dateTxt").textContent = `${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}`;
-    }, 1000);
-
-    try { const savedTheme = localStorage.getItem("gla_wp_theme") || "metro"; document.getElementById("themeSel").value = savedTheme; setTheme(savedTheme); } catch (e) {}
-    applyUI();
-    syncAllDatabases();
-  </script>
+  try { const th = localStorage.getItem('GLA_THEME') || 'metro'; document.getElementById('theme-sel').value = th; setTheme(th); } catch (e) {}
+  applyLabels();
+</script>
 </body>
 </html>
