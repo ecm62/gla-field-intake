@@ -7,31 +7,37 @@
   <title>Hab Ladang GLA</title>
   <style>
     :root {
-      --wp-bg: #000000;
-      --wp-blue: #0078D7;
-      --wp-cyan: #00BCF2;
-      --wp-green: #107C10;
-      --wp-lime: #60A917;
-      --wp-red: #D83B01;
-      --wp-orange: #FA6800;
-      --wp-purple: #881798;
-      --wp-cobalt: #0050EF;
-      --wp-teal: #008272;
-      --wp-dark: #1A1A1A;
+      --bg: #F3F4F6;
+      --surface: #FFFFFF;
+      --panel: #E5E7EB;
+      --fg: #0F172A;
+      --muted: #475569;
+      --line: #CBD5E1;
+      --t1: #0078D7;
+      --t2: #00A4EF;
+      --t3: #107C10;
+      --t4: #008272;
+      --t5: #5C2D91;
+      --t6: #D83B01;
+      --t7: #0050EF;
+      --t8: #2B88D8;
       --gap: 8px;
     }
 
-    body.theme-blue {
-      --wp-blue: #005A9E; --wp-cyan: #0078D7; --wp-green: #0063B1;
-      --wp-lime: #0099BC; --wp-red: #004E8C; --wp-orange: #2B88D8;
-      --wp-purple: #003966; --wp-cobalt: #002050; --wp-teal: #106EBE;
-    }
+    body.bg-dark      { --bg: #000000; --surface: #111111; --panel: #1E1E1E; --fg: #F8FAFC; --muted: #94A3B8; --line: #334155; }
+    body.bg-midnight  { --bg: #071324; --surface: #0D213D; --panel: #16335C; --fg: #F1F5F9; --muted: #93C5FD; --line: #2563EB; }
+    body.bg-warm      { --bg: #F6F1E7; --surface: #FFFDF9; --panel: #EAE2D3; --fg: #1C1917; --muted: #57534E; --line: #D6CFC2; }
+    body.bg-slate     { --bg: #E2E8F0; --surface: #F8FAFC; --panel: #CBD5E1; --fg: #0F172A; --muted: #475569; --line: #94A3B8; }
 
-    body.theme-teal {
-      --wp-blue: #008272; --wp-cyan: #00B294; --wp-green: #0B6A0B;
-      --wp-lime: #10893E; --wp-red: #038387; --wp-orange: #0099BC;
-      --wp-purple: #014B50; --wp-cobalt: #0284C7; --wp-teal: #0F766E;
-    }
+    body.pal-blue    { --t1:#005A9E; --t2:#0078D7; --t3:#0099BC; --t4:#106EBE; --t5:#004578; --t6:#2B88D8; --t7:#003366; --t8:#3A96DD; }
+    body.pal-teal    { --t1:#008272; --t2:#00B294; --t3:#0B6A0B; --t4:#0F766E; --t5:#0369A1; --t6:#0D9488; --t7:#0284C7; --t8:#14B8A6; }
+    body.pal-slate   { --t1:#334155; --t2:#475569; --t3:#0F766E; --t4:#1D4ED8; --t5:#4338CA; --t6:#B45309; --t7:#1E3A8A; --t8:#0369A1; }
+    body.pal-forest  { --t1:#166534; --t2:#15803D; --t3:#0F766E; --t4:#3F6212; --t5:#065F46; --t6:#B45309; --t7:#14532D; --t8:#4D7C0F; }
+    body.pal-amber   { --t1:#B45309; --t2:#D97706; --t3:#92400E; --t4:#0F766E; --t5:#7C2D12; --t6:#0078D7; --t7:#78350F; --t8:#0369A1; }
+    body.pal-crimson { --t1:#B91C1C; --t2:#DC2626; --t3:#991B1B; --t4:#C2410C; --t5:#7F1D1D; --t6:#EA580C; --t7:#9A3412; --t8:#E11D48; }
+    body.pal-violet  { --t1:#6D28D9; --t2:#7C3AED; --t3:#5B21B6; --t4:#4338CA; --t5:#4C1D95; --t6:#9333EA; --t7:#3730A3; --t8:#A855F7; }
+    body.pal-cyan    { --t1:#0E7490; --t2:#0891B2; --t3:#0284C7; --t4:#0F766E; --t5:#0369A1; --t6:#06B6D4; --t7:#155E75; --t8:#38BDF8; }
+    body.pal-citrus  { --t1:#4D7C0F; --t2:#65A30D; --t3:#15803D; --t4:#CA8A04; --t5:#3F6212; --t6:#D97706; --t7:#166534; --t8:#84CC16; }
 
     * {
       box-sizing: border-box;
@@ -43,55 +49,54 @@
 
     body {
       font-family: 'Segoe UI', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--wp-bg);
-      color: #FFFFFF;
+      background-color: var(--bg);
+      color: var(--fg);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    .wp-blue   { background-color: var(--wp-blue);   color: #FFFFFF; }
-    .wp-cyan   { background-color: var(--wp-cyan);   color: #FFFFFF; }
-    .wp-green  { background-color: var(--wp-green);  color: #FFFFFF; }
-    .wp-lime   { background-color: var(--wp-lime);   color: #FFFFFF; }
-    .wp-red    { background-color: var(--wp-red);    color: #FFFFFF; }
-    .wp-orange { background-color: var(--wp-orange); color: #FFFFFF; }
-    .wp-purple { background-color: var(--wp-purple); color: #FFFFFF; }
-    .wp-cobalt { background-color: var(--wp-cobalt); color: #FFFFFF; }
-    .wp-teal   { background-color: var(--wp-teal);   color: #FFFFFF; }
-    .wp-dark   { background-color: var(--wp-dark);   color: #FFFFFF; border: 1px solid #333333; }
+    .wp-t1 { background-color: var(--t1); color: #FFFFFF; }
+    .wp-t2 { background-color: var(--t2); color: #FFFFFF; }
+    .wp-t3 { background-color: var(--t3); color: #FFFFFF; }
+    .wp-t4 { background-color: var(--t4); color: #FFFFFF; }
+    .wp-t5 { background-color: var(--t5); color: #FFFFFF; }
+    .wp-t6 { background-color: var(--t6); color: #FFFFFF; }
+    .wp-t7 { background-color: var(--t7); color: #FFFFFF; }
+    .wp-t8 { background-color: var(--t8); color: #FFFFFF; }
 
     /* ================= Login Screen ================= */
     #login-screen {
       position: fixed; inset: 0; z-index: 9999;
-      background: #000000;
+      background: var(--bg);
       display: flex; align-items: center; justify-content: center; padding: 24px;
     }
     .login-box {
       width: 100%; max-width: 380px;
-      background: #111111;
-      border-left: 6px solid var(--wp-blue);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--t1);
       padding: 32px 24px;
     }
     .login-wp-squares {
       display: grid; grid-template-columns: repeat(2, 16px); gap: 3px; margin-bottom: 16px;
     }
     .login-wp-squares span { width: 16px; height: 16px; display: block; }
-    .login-title { font-size: 23px; font-weight: 400; letter-spacing: 0.4px; color: #FFFFFF; }
-    .login-sub { font-size: 12.5px; color: #A0A0A0; margin-top: 4px; margin-bottom: 20px; }
-    .login-lbl { display: block; font-size: 12px; color: #CCCCCC; margin-bottom: 5px; font-weight: 600; }
+    .login-title { font-size: 23px; font-weight: 400; letter-spacing: 0.4px; }
+    .login-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; margin-bottom: 20px; }
+    .login-lbl { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
     .pwd-input {
       width: 100%; padding: 11px 13px; margin-bottom: 12px;
-      border: 2px solid #555555; background: #000000; color: #FFFFFF;
+      border: 2px solid var(--line); background: var(--bg); color: var(--fg);
       font-size: 16px; font-weight: 600; text-align: center; outline: none;
     }
-    .pwd-input:focus { border-color: var(--wp-cyan); }
+    .pwd-input:focus { border-color: var(--t2); }
     .login-btn {
       width: 100%; margin-top: 10px; padding: 13px; border: none;
-      background: var(--wp-blue); color: #FFFFFF;
+      background: var(--t1); color: #FFFFFF;
       font-size: 16px; font-weight: 700; cursor: pointer;
     }
-    .login-btn:active { transform: scale(0.98); background: var(--wp-cobalt); }
-    .login-err { color: #FF6B6B; font-size: 13px; margin-top: 10px; min-height: 18px; text-align: center; }
+    .login-btn:active { transform: scale(0.98); background: var(--t7); }
+    .login-err { color: #EF4444; font-size: 13px; margin-top: 10px; min-height: 18px; text-align: center; }
 
     /* ================= Main Container ================= */
     #app-container {
@@ -108,13 +113,14 @@
     .wp-main-title { font-size: 21px; font-weight: 400; letter-spacing: 0.3px; }
     .wp-controls { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .lang-btn, .icon-btn, .theme-sel {
-      background: #1A1A1A; border: 1px solid #333333; color: #CCCCCC;
-      padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--line); color: var(--fg);
+      padding: 5px 8px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .lang-btn.active { background: var(--wp-blue); border-color: var(--wp-blue); color: #FFFFFF; }
+    .lang-btn.active { background: var(--t1); border-color: var(--t1); color: #FFFFFF; }
+    .color-pick { width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); background: transparent; cursor: pointer; }
     .exit-btn { background: #7F1D1D; border: 1px solid #DC2626; color: #FFFFFF; padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* ================= Top 3 Info Tiles (Time 2x2 + Loc + Forecast) ================= */
+    /* ================= Top 3 Info Tiles ================= */
     .top-three-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -142,10 +148,10 @@
     .wp-nav-strip {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
       gap: 8px; margin: 12px 0 8px; padding: 6px 2px;
-      border-bottom: 1px solid #262626; font-size: 14px; font-weight: 700;
+      border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 700;
     }
     .edit-toggle-btn {
-      background: #1A1A1A; border: 1px solid #444444; color: #FFFFFF;
+      background: var(--surface); border: 1px solid var(--line); color: var(--fg);
       padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .edit-toggle-btn.active { background: #FFB900; border-color: #FFB900; color: #000000; }
@@ -177,14 +183,8 @@
     .wp-tile.dragging { opacity: 0.4; }
     .wp-tile.drag-over { outline: 2.5px solid #FFFFFF; outline-offset: -2px; }
 
-    .edit-mode .wp-tile {
-      outline: 1.5px dashed rgba(255, 255, 255, 0.7);
-      outline-offset: -3px;
-      cursor: grab;
-    }
-    .tile-resize-bar {
-      display: none; position: absolute; top: 4px; left: 5px; z-index: 20; gap: 3px;
-    }
+    .edit-mode .wp-tile { outline: 1.5px dashed rgba(255, 255, 255, 0.7); outline-offset: -3px; cursor: grab; }
+    .tile-resize-bar { display: none; position: absolute; top: 4px; left: 5px; z-index: 20; gap: 3px; }
     .edit-mode .tile-resize-bar { display: flex; }
     .sz-chip {
       background: rgba(0, 0, 0, 0.8); color: #FFFFFF;
@@ -203,63 +203,32 @@
     .tile-back-x { transform: rotateX(180deg); }
     .tile-back-y { transform: rotateY(180deg); }
 
-    .tile-logo-wrap {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    }
-    .tile-logo {
-      width: 44px; height: 44px; flex-shrink: 0;
-    }
+    .tile-logo-wrap { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .tile-logo { width: 44px; height: 44px; flex-shrink: 0; }
     .span-2x2 .tile-logo { width: 68px; height: 68px; }
     .span-1x1 .tile-logo { width: 34px; height: 34px; }
-
-    .tile-badge {
-      font-size: 11px; font-weight: 700; opacity: 0.9;
-    }
-    .tile-big-text {
-      margin-top: auto;
-      font-size: 15.5px; font-weight: 700; line-height: 1.2;
-      word-break: break-word;
-    }
+    .tile-badge { font-size: 11px; font-weight: 700; opacity: 0.9; }
+    .tile-big-text { margin-top: auto; font-size: 15.5px; font-weight: 700; line-height: 1.2; word-break: break-word; }
     .span-2x2 .tile-big-text { font-size: 20px; }
     .span-1x1 .tile-big-text { font-size: 12px; }
-    .tile-sub-note {
-      font-size: 11px; opacity: 0.88; margin-top: 2px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .tile-sub-note { font-size: 11px; opacity: 0.88; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* ================= Forms & Panels ================= */
-    .panel-box {
-      background: #111111; border: 1px solid #333333;
-      padding: 14px; margin-top: 10px;
-    }
-    .panel-head {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #2A2A2A;
-    }
-    .panel-title { font-size: 16px; font-weight: 700; color: var(--wp-cyan); }
-    .form-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px;
-    }
+    .panel-box { background: var(--surface); border: 1px solid var(--line); padding: 14px; margin-top: 10px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .panel-title { font-size: 16px; font-weight: 700; color: var(--t2); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
     @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .lbl { display: block; font-size: 12px; font-weight: 700; color: #E2E8F0; margin-bottom: 4px; }
-    .hint { font-size: 11px; color: #94A3B8; margin-top: 3px; line-height: 1.35; }
-    .inp, .sel, .txt {
-      width: 100%; padding: 8px 10px; border: 1.5px solid #444444;
-      background: #000000; color: #FFFFFF; font-size: 13px; outline: none;
-    }
-    .inp:focus, .sel:focus, .txt:focus { border-color: var(--wp-cyan); }
-    .btn-primary {
-      width: 100%; margin-top: 12px; padding: 11px; border: none;
-      background: var(--wp-blue); color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer;
-    }
-    .btn-sec {
-      padding: 6px 10px; border: 1px solid #555555; background: #1E1E1E;
-      color: #FFFFFF; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .btn-sec.active { background: var(--wp-blue); border-color: var(--wp-blue); }
-    .batch-item { padding: 10px 0; border-bottom: 1px dashed #3A3A3A; }
+    .lbl { display: block; font-size: 12px; font-weight: 700; color: var(--fg); margin-bottom: 4px; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .inp, .sel, .txt { width: 100%; padding: 8px 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); font-size: 13px; outline: none; }
+    .inp:focus, .sel:focus, .txt:focus { border-color: var(--t2); }
+    .btn-primary { width: 100%; margin-top: 12px; padding: 11px; border: none; background: var(--t1); color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-sec { padding: 6px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-sec.active { background: var(--t1); border-color: var(--t1); color: #FFFFFF; }
+    .batch-item { padding: 10px 0; border-bottom: 1px dashed var(--line); }
     .batch-item:last-child { border-bottom: none; }
-    .batch-head { font-size: 12.5px; font-weight: 700; color: var(--wp-cyan); margin-bottom: 4px; }
+    .batch-head { font-size: 12.5px; font-weight: 700; color: var(--t2); margin-bottom: 4px; }
     .chk-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
     .chk-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; }
 
@@ -267,35 +236,14 @@
     .msg-err { margin-top: 10px; padding: 9px 11px; background: #7F1D1D; color: #FECACA; font-size: 13px; font-weight: 700; }
 
     /* ================= Tables & Charts ================= */
-    .tbl-wrap {
-      overflow-x: auto; border: 1px solid #333333; background: #0A0A0A;
-      margin-top: 10px; max-height: 440px;
-    }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--bg); margin-top: 10px; max-height: 440px; }
     table.q-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-    table.q-tbl thead th {
-      position: sticky; top: 0; z-index: 2;
-      background: var(--wp-blue); color: #FFFFFF; font-weight: 700;
-      padding: 7px 8px; border: 1px solid #2A2A2A;
-      text-align: center; vertical-align: bottom; white-space: pre-line;
-    }
-    table.q-tbl tbody td {
-      padding: 6px 8px; border: 1px solid #222222;
-      text-align: center; vertical-align: middle; color: #F1F5F9;
-    }
-    .chart-box, .diagram-box {
-      margin-top: 10px; padding: 10px; border: 1px solid #333333;
-      background: #0A0A0A; overflow-x: auto;
-    }
+    table.q-tbl thead th { position: sticky; top: 0; z-index: 2; background: var(--t1); color: #FFFFFF; font-weight: 700; padding: 7px 8px; border: 1px solid var(--line); text-align: center; vertical-align: bottom; white-space: pre-line; }
+    table.q-tbl tbody td { padding: 6px 8px; border: 1px solid var(--line); text-align: center; vertical-align: middle; color: var(--fg); }
+    .chart-box, .diagram-box { margin-top: 10px; padding: 10px; border: 1px solid var(--line); background: var(--bg); overflow-x: auto; }
 
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; height: 50px;
-      background: #111111; border-top: 1px solid #2A2A2A;
-      display: flex; gap: 8px; padding: 7px 10px; z-index: 40;
-    }
-    .nav-btn {
-      flex: 1; border: 1px solid #333333; background: #1A1A1A;
-      color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 50px; background: var(--surface); border-top: 1px solid var(--line); display: flex; gap: 8px; padding: 7px 10px; z-index: 40; }
+    .nav-btn { flex: 1; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font-size: 13px; font-weight: 700; cursor: pointer; }
 
     .hidden { display: none !important; }
   </style>
@@ -306,9 +254,9 @@
   <div id="login-screen">
     <div class="login-box">
       <div class="login-wp-squares">
-        <span style="background:#D83B01;"></span>
-        <span style="background:#107C10;"></span>
-        <span style="background:#0078D7;"></span>
+        <span class="wp-t6"></span>
+        <span class="wp-t3"></span>
+        <span class="wp-t1"></span>
         <span style="background:#FFB900;"></span>
       </div>
       <div class="login-title" id="login-title">Hab Ladang GLA</div>
@@ -330,10 +278,26 @@
         <button id="lang-ms" class="lang-btn active" onclick="setLang('ms')">BM</button>
         <button id="lang-en" class="lang-btn" onclick="setLang('en')">EN</button>
         <button id="lang-zh" class="lang-btn" onclick="setLang('zh')">中文</button>
+        <select id="bg-sel" class="theme-sel" onchange="setBg(this.value)">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="midnight">Midnight</option>
+          <option value="warm">Warm</option>
+          <option value="slate">Slate</option>
+          <option value="custom">Custom BG</option>
+        </select>
+        <input type="color" id="bg-color-pick" class="color-pick" value="#0B132B" title="Custom BG" onchange="setCustomBg(this.value)" />
         <select id="theme-sel" class="theme-sel" onchange="setTheme(this.value)">
           <option value="metro">Metro</option>
-          <option value="blue">Blue</option>
+          <option value="blue">Cobalt Blue</option>
           <option value="teal">Teal</option>
+          <option value="slate">Slate</option>
+          <option value="forest">Forest</option>
+          <option value="amber">Amber</option>
+          <option value="crimson">Crimson</option>
+          <option value="violet">Violet</option>
+          <option value="cyan">Cyan</option>
+          <option value="citrus">Citrus</option>
         </select>
         <span id="farm-switch"></span>
         <button class="icon-btn" onclick="syncAllDatabases()" title="Sync">🔄</button>
@@ -343,8 +307,8 @@
 
     <!-- Top 3 Dynamic Tiles -->
     <div class="top-three-grid">
-      <div class="wp-tile wp-blue top-time-tile" onclick="this.classList.toggle('flipped-x')">
-        <div class="tile-face wp-blue">
+      <div class="wp-tile wp-t1 top-time-tile" onclick="this.classList.toggle('flipped-x')">
+        <div class="tile-face wp-t1">
           <div class="info-top-row">
             <span id="lbl-tile-date">Tarikh & Masa</span>
             <span id="iso-week-tag">W--</span>
@@ -355,7 +319,7 @@
             <div id="live-weekday" style="font-size:12px; margin-top:3px; opacity:0.9;">--</div>
           </div>
         </div>
-        <div class="tile-face wp-cobalt tile-back-x">
+        <div class="tile-face wp-t7 tile-back-x">
           <div class="info-top-row"><span>GLA</span><span id="badge-farm">-</span></div>
           <div class="time-center-box">
             <div id="badge-user" style="font-size:17px; font-weight:700;">-</div>
@@ -364,15 +328,15 @@
         </div>
       </div>
 
-      <div class="wp-tile wp-cyan top-side-tile" onclick="this.classList.toggle('flipped-x')">
-        <div class="tile-face wp-cyan">
+      <div class="wp-tile wp-t2 top-side-tile" onclick="this.classList.toggle('flipped-x')">
+        <div class="tile-face wp-t2">
           <div class="info-top-row">
             <span id="lbl-tile-loc">Lokasi & Suhu</span>
             <span id="weather-now-temp" style="font-size:16px; font-weight:700;">--°C</span>
           </div>
           <div class="info-sub-val">Serian, Sarawak</div>
         </div>
-        <div class="tile-face wp-blue tile-back-x">
+        <div class="tile-face wp-t1 tile-back-x">
           <div class="info-top-row">
             <span>Humidity</span>
             <span id="weather-humidity" style="font-size:16px; font-weight:700;">--%</span>
@@ -381,15 +345,15 @@
         </div>
       </div>
 
-      <div class="wp-tile wp-green top-side-tile" onclick="this.classList.toggle('flipped-x')">
-        <div class="tile-face wp-green">
+      <div class="wp-tile wp-t3 top-side-tile" onclick="this.classList.toggle('flipped-x')">
+        <div class="tile-face wp-t3">
           <div class="info-top-row">
             <span id="lbl-tile-fc">6 Jam Depan</span>
             <span id="weather-next6" style="font-size:15px; font-weight:700;">--°C</span>
           </div>
           <div id="weather-next6-sub" class="info-sub-val">--%</div>
         </div>
-        <div class="tile-face wp-lime tile-back-x">
+        <div class="tile-face wp-t4 tile-back-x">
           <div class="info-top-row">
             <span>DB</span>
             <span id="db-count-tag">0</span>
@@ -399,7 +363,7 @@
       </div>
     </div>
 
-    <!-- Section 1: 8 Field Intake Modules with Big SVG Logos -->
+    <!-- Section 1 -->
     <div class="wp-nav-strip">
       <span id="sec-intake-title">Kemasukan Data Lapangan</span>
       <button id="edit-layout-btn" class="edit-toggle-btn" onclick="toggleEditMode()">✏️ Susun & Saiz</button>
@@ -422,7 +386,7 @@
       <div id="intake-msg" class="hidden"></div>
     </div>
 
-    <!-- Section 2: Lookup & Farm Info (Visible for 510067 / qwert) -->
+    <!-- Section 2 -->
     <div id="info-section" class="hidden">
       <div class="wp-nav-strip">
         <span id="sec-info-title">Pengumpulan Maklumat Ladang</span>
@@ -500,9 +464,7 @@
     const dict = VALUE_TRANS[CURRENT_LANG] || {};
     if (dict[s]) return dict[s];
     let out = s;
-    Object.keys(dict).forEach(k => {
-      if (out.indexOf(k) !== -1) out = out.split(k).join(dict[k]);
-    });
+    Object.keys(dict).forEach(k => { if (out.indexOf(k) !== -1) out = out.split(k).join(dict[k]); });
     return out;
   }
 
@@ -627,30 +589,21 @@
   };
 
   const INTAKE_DEFS = [
-    { id: 'gestation', wpColor: 'wp-blue', defSpan: 'span-2x2' },
-    { id: 'farrowing', wpColor: 'wp-green', defSpan: 'span-2x2' },
-    { id: 'boar_semen', wpColor: 'wp-purple', defSpan: 'span-2x1' },
-    { id: 'daily_fw', wpColor: 'wp-cyan', defSpan: 'span-2x1' },
-    { id: 'conformation', wpColor: 'wp-teal', defSpan: 'span-1x1' },
-    { id: 'treatment_mortality', wpColor: 'wp-red', defSpan: 'span-1x1' },
-    { id: 'malformation_disease', wpColor: 'wp-orange', defSpan: 'span-1x1' },
-    { id: 'exit_sales', wpColor: 'wp-cobalt', defSpan: 'span-1x1' }
+    { id: 'gestation', wpColor: 'wp-t1', defSpan: 'span-2x2' },
+    { id: 'farrowing', wpColor: 'wp-t3', defSpan: 'span-2x2' },
+    { id: 'boar_semen', wpColor: 'wp-t5', defSpan: 'span-2x1' },
+    { id: 'daily_fw', wpColor: 'wp-t2', defSpan: 'span-2x1' },
+    { id: 'conformation', wpColor: 'wp-t4', defSpan: 'span-1x1' },
+    { id: 'treatment_mortality', wpColor: 'wp-t6', defSpan: 'span-1x1' },
+    { id: 'malformation_disease', wpColor: 'wp-t8', defSpan: 'span-1x1' },
+    { id: 'exit_sales', wpColor: 'wp-t7', defSpan: 'span-1x1' }
   ];
 
-  let CURRENT_LANG = 'ms';
-  let AUTH = null;
-  let USER_NAME = '';
-  let ACTIVE_FARM = 'GP';
-  let EDIT_MODE = false;
-  let ACTIVE_MOD = '';
-  let ACTIVE_INFO = '';
-  let FW_TAB = 'meter';
-  let BATCH_QUEUE = [];
-  let PED_DATA = null;
-  let DRAG_ID = null;
+  let CURRENT_LANG = 'ms', AUTH = null, USER_NAME = '', ACTIVE_FARM = 'GP';
+  let EDIT_MODE = false, ACTIVE_MOD = '', ACTIVE_INFO = '', FW_TAB = 'meter';
+  let BATCH_QUEUE = [], PED_DATA = null, DRAG_ID = null;
 
   function tr(k) { return (I18N[CURRENT_LANG] && I18N[CURRENT_LANG][k]) || I18N.ms[k] || k; }
-
   function resolveAuth(raw) {
     const p = String(raw || '').trim().toLowerCase();
     if (p === 'qwert' || p === '510067') return { farm: 'ALL', canInfo: true, farms: ['ALL', 'PS', 'GP'], code: p };
@@ -659,10 +612,46 @@
     return null;
   }
 
+  function isHexDark(hex) {
+    const c = String(hex || '').replace('#', '');
+    if (c.length !== 6) return true;
+    const r = parseInt(c.slice(0,2),16), g = parseInt(c.slice(2,4),16), b = parseInt(c.slice(4,6),16);
+    return (r * 0.299 + g * 0.587 + b * 0.114) < 140;
+  }
+
+  function setBg(v) {
+    document.body.classList.remove('bg-dark','bg-midnight','bg-warm','bg-slate');
+    document.body.style.removeProperty('--bg');
+    document.body.style.removeProperty('--surface');
+    document.body.style.removeProperty('--panel');
+    document.body.style.removeProperty('--fg');
+    document.body.style.removeProperty('--muted');
+    if (v === 'dark') document.body.classList.add('bg-dark');
+    else if (v === 'midnight') document.body.classList.add('bg-midnight');
+    else if (v === 'warm') document.body.classList.add('bg-warm');
+    else if (v === 'slate') document.body.classList.add('bg-slate');
+    else if (v === 'custom') {
+      const hex = document.getElementById('bg-color-pick').value || '#0B132B';
+      setCustomBg(hex);
+    }
+    try { localStorage.setItem('GLA_BG_MODE', v); } catch (e) {}
+  }
+
+  function setCustomBg(hex) {
+    document.body.classList.remove('bg-dark','bg-midnight','bg-warm','bg-slate');
+    document.getElementById('bg-sel').value = 'custom';
+    const dark = isHexDark(hex);
+    document.body.style.setProperty('--bg', hex);
+    document.body.style.setProperty('--surface', dark ? '#141D2E' : '#FFFFFF');
+    document.body.style.setProperty('--panel', dark ? '#1F2C44' : '#E2E8F0');
+    document.body.style.setProperty('--fg', dark ? '#F8FAFC' : '#0F172A');
+    document.body.style.setProperty('--muted', dark ? '#94A3B8' : '#475569');
+    try { localStorage.setItem('GLA_BG_MODE', 'custom'); localStorage.setItem('GLA_BG_HEX', hex); } catch (e) {}
+  }
+
   function setTheme(v) {
-    document.body.classList.remove('theme-blue', 'theme-teal');
-    if (v === 'blue') document.body.classList.add('theme-blue');
-    if (v === 'teal') document.body.classList.add('theme-teal');
+    document.body.classList.remove('pal-blue','pal-teal','pal-slate','pal-forest','pal-amber','pal-crimson','pal-violet','pal-cyan','pal-citrus');
+    if (v !== 'metro') document.body.classList.add('pal-' + v);
     try { localStorage.setItem('GLA_THEME', v); } catch (e) {}
   }
 
@@ -670,11 +659,7 @@
     CURRENT_LANG = l;
     ['ms', 'en', 'zh'].forEach(x => document.getElementById('lang-' + x).classList.toggle('active', x === l));
     applyLabels();
-    if (AUTH) {
-      renderGrids();
-      if (ACTIVE_MOD) renderIntakeForm();
-      if (ACTIVE_INFO) runInfoQuery();
-    }
+    if (AUTH) { renderGrids(); if (ACTIVE_MOD) renderIntakeForm(); if (ACTIVE_INFO) runInfoQuery(); }
   }
 
   function applyLabels() {
@@ -702,23 +687,15 @@
   }
 
   function handleLogin() {
-    const u = document.getElementById('inp-user').value.trim();
-    const p = document.getElementById('pwd-field').value.trim();
-    const err = document.getElementById('login-err');
+    const u = document.getElementById('inp-user').value.trim(), p = document.getElementById('pwd-field').value.trim(), err = document.getElementById('login-err');
     if (!u) { err.textContent = tr('errName'); return; }
-    const a = resolveAuth(p);
-    if (!a) { err.textContent = tr('errPwd'); return; }
-    err.textContent = '';
-    USER_NAME = u;
-    AUTH = a;
-    ACTIVE_FARM = a.farm === 'ALL' ? 'PS' : a.farm;
+    const a = resolveAuth(p); if (!a) { err.textContent = tr('errPwd'); return; }
+    err.textContent = ''; USER_NAME = u; AUTH = a; ACTIVE_FARM = a.farm === 'ALL' ? 'PS' : a.farm;
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app-container').style.display = 'block';
     document.getElementById('badge-user').textContent = USER_NAME;
     document.getElementById('badge-farm').textContent = ACTIVE_FARM;
-    applyLabels();
-    renderGrids();
-    syncAllDatabases();
+    applyLabels(); renderGrids(); syncAllDatabases();
   }
 
   function handleLogout() {
@@ -728,25 +705,12 @@
     document.getElementById('pwd-field').value = '';
   }
 
-  function toggleEditMode() {
-    EDIT_MODE = !EDIT_MODE;
-    document.getElementById('edit-layout-btn').classList.toggle('active', EDIT_MODE);
-    applyLabels();
-    renderGrids();
-  }
-
-  function getCustomSize(id, def) {
-    try { return localStorage.getItem('GLA_SZ_' + id) || def; } catch (e) { return def; }
-  }
-  function setTileSize(ev, id, sz) {
-    ev.stopPropagation();
-    try { localStorage.setItem('GLA_SZ_' + id, sz); } catch (e) {}
-    renderGrids();
-  }
+  function toggleEditMode() { EDIT_MODE = !EDIT_MODE; document.getElementById('edit-layout-btn').classList.toggle('active', EDIT_MODE); applyLabels(); renderGrids(); }
+  function getCustomSize(id, def) { try { return localStorage.getItem('GLA_SZ_' + id) || def; } catch (e) { return def; } }
+  function setTileSize(ev, id, sz) { ev.stopPropagation(); try { localStorage.setItem('GLA_SZ_' + id, sz); } catch (e) {} renderGrids(); }
   function applySavedOrder(items, key) {
     try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return items;
+      const raw = localStorage.getItem(key); if (!raw) return items;
       const order = JSON.parse(raw), map = {}, out = [];
       items.forEach(it => { map[it.id] = it; });
       order.forEach(id => { if (map[id]) { out.push(map[id]); delete map[id]; } });
@@ -754,12 +718,9 @@
       return out;
     } catch (e) { return items; }
   }
-
   function buildResizeChips(id, cur) {
     const arr = [['span-1x1','1×1'],['span-2x1','2×1'],['span-4x1','4×1'],['span-2x2','2×2']];
-    return '<div class="tile-resize-bar">' + arr.map(a =>
-      '<button type="button" class="sz-chip' + (cur===a[0]?' active':'') + '" onclick="setTileSize(event,\'' + id + '\',\'' + a[0] + '\')">' + a[1] + '</button>'
-    ).join('') + '</div>';
+    return '<div class="tile-resize-bar">' + arr.map(a => '<button type="button" class="sz-chip' + (cur===a[0]?' active':'') + '" onclick="setTileSize(event,\'' + id + '\',\'' + a[0] + '\')">' + a[1] + '</button>').join('') + '</div>';
   }
 
   function renderGrids() {
@@ -767,47 +728,29 @@
     document.getElementById('farm-switch').innerHTML = AUTH.farms.length > 1
       ? ['ALL','PS','GP'].map(f => '<button type="button" class="lang-btn' + (ACTIVE_FARM===f?' active':'') + '" onclick="ACTIVE_FARM=\''+f+'\';document.getElementById(\'badge-farm\').textContent=\''+f+'\';renderGrids();">' + f + '</button>').join('')
       : '';
-
-    const editCls = EDIT_MODE ? ' edit-mode' : '';
     const ordered = applySavedOrder(INTAKE_DEFS, 'GLA_ORDER_INTAKE');
-    document.getElementById('intake-grid').className = 'metro-grid' + editCls;
-    document.getElementById('intake-grid').innerHTML = ordered.map(m => {
+    const grid = document.getElementById('intake-grid');
+    grid.className = 'metro-grid' + (EDIT_MODE ? ' edit-mode' : '');
+    grid.innerHTML = ordered.map(m => {
       const sp = getCustomSize(m.id, m.defSpan);
       return '<div class="wp-tile ' + m.wpColor + ' ' + sp + '" draggable="' + EDIT_MODE + '" data-tile-id="' + m.id + '" onclick="openIntake(\'' + m.id + '\')">' +
         buildResizeChips(m.id, sp) +
-        '<div class="tile-face ' + m.wpColor + '">' +
-          '<div class="tile-logo-wrap">' + LOGOS[m.id] + '<span class="tile-badge">' + ACTIVE_FARM + '</span></div>' +
-          '<div><div class="tile-big-text">' + tr('m_' + m.id) + '</div><div class="tile-sub-note">' + tr('m_' + m.id + '_s') + '</div></div>' +
-        '</div>' +
-        '<div class="tile-face ' + m.wpColor + ' tile-back-y">' +
-          '<div class="tile-logo-wrap">' + LOGOS[m.id] + '<span class="tile-badge">↗</span></div>' +
-          '<div class="tile-big-text">' + tr('m_' + m.id) + '</div>' +
-        '</div>' +
-      '</div>';
+        '<div class="tile-face ' + m.wpColor + '"><div class="tile-logo-wrap">' + LOGOS[m.id] + '<span class="tile-badge">' + ACTIVE_FARM + '</span></div><div><div class="tile-big-text">' + tr('m_' + m.id) + '</div><div class="tile-sub-note">' + tr('m_' + m.id + '_s') + '</div></div></div>' +
+        '<div class="tile-face ' + m.wpColor + ' tile-back-y"><div class="tile-logo-wrap">' + LOGOS[m.id] + '<span class="tile-badge">↗</span></div><div class="tile-big-text">' + tr('m_' + m.id) + '</div></div></div>';
     }).join('');
     bindDrag();
 
     const infoSec = document.getElementById('info-section');
     if (!AUTH.canInfo) { infoSec.classList.add('hidden'); return; }
     infoSec.classList.remove('hidden');
-
     const iDefs = [
-      { id: 'sow', c: 'wp-red', icon: 'farrowing' },
-      { id: 'boar', c: 'wp-purple', icon: 'boar_semen' },
-      { id: 'semen', c: 'wp-blue', icon: 'daily_fw' },
-      { id: 'carcass', c: 'wp-orange', icon: 'exit_sales' },
-      { id: 'tree', c: 'wp-teal', icon: 'tree' },
-      { id: 'wean', c: 'wp-green', icon: 'chart' },
-      { id: 'quota', c: 'wp-cyan', icon: 'chart' },
-      { id: 'dyn', c: 'wp-cobalt', icon: 'chart' }
+      { id:'sow', c:'wp-t6', icon:'farrowing' }, { id:'boar', c:'wp-t5', icon:'boar_semen' },
+      { id:'semen', c:'wp-t1', icon:'daily_fw' }, { id:'carcass', c:'wp-t8', icon:'exit_sales' },
+      { id:'tree', c:'wp-t4', icon:'tree' }, { id:'wean', c:'wp-t3', icon:'chart' },
+      { id:'quota', c:'wp-t2', icon:'chart' }, { id:'dyn', c:'wp-t7', icon:'chart' }
     ];
     document.getElementById('info-grid').innerHTML = iDefs.map(x =>
-      '<div class="wp-tile ' + x.c + ' span-2x1" onclick="openInfo(\'' + x.id + '\')">' +
-        '<div class="tile-face ' + x.c + '">' +
-          '<div class="tile-logo-wrap">' + (LOGOS[x.icon] || LOGOS.query) + '<span class="tile-badge">' + ACTIVE_FARM + '</span></div>' +
-          '<div class="tile-big-text">' + tr('i_' + x.id) + '</div>' +
-        '</div>' +
-      '</div>'
+      '<div class="wp-tile ' + x.c + ' span-2x1" onclick="openInfo(\'' + x.id + '\')"><div class="tile-face ' + x.c + '"><div class="tile-logo-wrap">' + (LOGOS[x.icon]||LOGOS.query) + '<span class="tile-badge">' + ACTIVE_FARM + '</span></div><div class="tile-big-text">' + tr('i_' + x.id) + '</div></div></div>'
     ).join('');
   }
 
@@ -833,56 +776,32 @@
     });
   }
 
-  function openIntake(id) {
-    if (EDIT_MODE) return;
-    ACTIVE_MOD = id; BATCH_QUEUE = []; FW_TAB = 'meter';
-    document.getElementById('intake-msg').classList.add('hidden');
-    document.getElementById('intake-panel').classList.remove('hidden');
-    renderIntakeForm();
-    document.getElementById('intake-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-  function closeIntake() {
-    ACTIVE_MOD = ''; BATCH_QUEUE = [];
-    document.getElementById('intake-panel').classList.add('hidden');
-  }
+  function openIntake(id) { if (EDIT_MODE) return; ACTIVE_MOD = id; BATCH_QUEUE = []; FW_TAB = 'meter'; document.getElementById('intake-msg').classList.add('hidden'); document.getElementById('intake-panel').classList.remove('hidden'); renderIntakeForm(); document.getElementById('intake-panel').scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+  function closeIntake() { ACTIVE_MOD = ''; BATCH_QUEUE = []; document.getElementById('intake-panel').classList.add('hidden'); }
 
   function renderIntakeForm() {
-    const k = ACTIVE_MOD, today = new Date().toISOString().slice(0, 10);
-    const is5 = ['gestation','farrowing','boar_semen','exit_sales'].includes(k);
+    const k = ACTIVE_MOD, today = new Date().toISOString().slice(0, 10), is5 = ['gestation','farrowing','boar_semen','exit_sales'].includes(k);
     document.getElementById('btn-next-5').classList.toggle('hidden', !is5);
     document.getElementById('intake-panel-title').textContent = ACTIVE_FARM + ' · ' + tr('m_' + k);
     document.getElementById('queue-badge').textContent = tr('queue') + ': ' + BATCH_QUEUE.length;
-
     const psBox = document.getElementById('ps-extra-box');
-    if (ACTIVE_FARM === 'PS') {
-      psBox.classList.remove('hidden');
-      psBox.innerHTML = '<div><label class="lbl">'+tr('psWing')+'</label><input id="psWing" class="inp"/></div><div><label class="lbl">'+tr('psRoom')+'</label><input id="psRoom" class="inp"/></div>';
-    } else { psBox.classList.add('hidden'); psBox.innerHTML = ''; }
-
+    if (ACTIVE_FARM === 'PS') { psBox.classList.remove('hidden'); psBox.innerHTML = '<div><label class="lbl">'+tr('psWing')+'</label><input id="psWing" class="inp"/></div><div><label class="lbl">'+tr('psRoom')+'</label><input id="psRoom" class="inp"/></div>'; }
+    else { psBox.classList.add('hidden'); psBox.innerHTML = ''; }
     const body = document.getElementById('intake-form-body'), base = BATCH_QUEUE.length * 5;
-    if (k === 'gestation') {
-      body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input class="inp g_sow"/></div><div><label class="lbl">'+tr('boarEar')+'</label><input class="inp g_boar"/></div><div><label class="lbl">'+tr('heat')+'</label><input type="date" class="inp g_heat" value="'+today+'"/></div><div><label class="lbl">'+tr('mate')+'</label><input type="date" class="inp g_mate" value="'+today+'"/></div></div></div>').join('');
-    } else if (k === 'farrowing') {
-      body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input class="inp f_sow"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp f_date" value="'+today+'"/></div><div><label class="lbl">'+tr('tb')+'</label><input type="number" class="inp f_tb"/></div><div><label class="lbl">'+tr('ba')+'</label><input type="number" class="inp f_ba"/></div><div><label class="lbl">'+tr('sb')+'</label><input type="number" class="inp f_sb"/></div><div><label class="lbl">'+tr('mm')+'</label><input type="number" class="inp f_mm"/></div><div><label class="lbl">'+tr('wc')+'</label><input type="number" class="inp f_wc"/></div><div><label class="lbl">'+tr('ww')+'</label><input type="number" step="0.1" class="inp f_ww"/></div></div></div>').join('');
-    } else if (k === 'boar_semen') {
-      body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('boarEar')+'</label><input class="inp b_ear"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp b_date" value="'+today+'"/></div><div><label class="lbl">'+tr('vol')+'</label><input type="number" step="0.1" class="inp b_vol"/></div><div><label class="lbl">'+tr('mot')+'</label><input type="number" step="0.1" class="inp b_mot"/></div></div></div>').join('');
-    } else if (k === 'daily_fw') {
+    if (k === 'gestation') body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input class="inp g_sow"/></div><div><label class="lbl">'+tr('boarEar')+'</label><input class="inp g_boar"/></div><div><label class="lbl">'+tr('heat')+'</label><input type="date" class="inp g_heat" value="'+today+'"/></div><div><label class="lbl">'+tr('mate')+'</label><input type="date" class="inp g_mate" value="'+today+'"/></div></div></div>').join('');
+    else if (k === 'farrowing') body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input class="inp f_sow"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp f_date" value="'+today+'"/></div><div><label class="lbl">'+tr('tb')+'</label><input type="number" class="inp f_tb"/></div><div><label class="lbl">'+tr('ba')+'</label><input type="number" class="inp f_ba"/></div><div><label class="lbl">'+tr('sb')+'</label><input type="number" class="inp f_sb"/></div><div><label class="lbl">'+tr('mm')+'</label><input type="number" class="inp f_mm"/></div><div><label class="lbl">'+tr('wc')+'</label><input type="number" class="inp f_wc"/></div><div><label class="lbl">'+tr('ww')+'</label><input type="number" step="0.1" class="inp f_ww"/></div></div></div>').join('');
+    else if (k === 'boar_semen') body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('boarEar')+'</label><input class="inp b_ear"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp b_date" value="'+today+'"/></div><div><label class="lbl">'+tr('vol')+'</label><input type="number" step="0.1" class="inp b_vol"/></div><div><label class="lbl">'+tr('mot')+'</label><input type="number" step="0.1" class="inp b_mot"/></div></div></div>').join('');
+    else if (k === 'daily_fw') {
       const codes = ['301','302','303','304','305','306','307','308'];
       body.innerHTML = '<div style="display:flex;gap:6px;margin-top:8px;"><button type="button" class="btn-sec'+(FW_TAB==='meter'?' active':'')+'" onclick="FW_TAB=\'meter\';renderIntakeForm();">'+tr('fwMeter')+'</button><button type="button" class="btn-sec'+(FW_TAB==='feed'?' active':'')+'" onclick="FW_TAB=\'feed\';renderIntakeForm();">'+tr('fwFeed')+'</button></div>' +
         '<div class="form-grid"><div><label class="lbl">'+tr('date')+'</label><input type="date" id="fw_date" class="inp" value="'+today+'"/></div><div><label class="lbl">'+tr('tAm')+'</label><input type="number" step="0.1" id="fw_tam" class="inp"/></div><div><label class="lbl">'+tr('tPm')+'</label><input type="number" step="0.1" id="fw_tpm" class="inp"/></div></div>' +
         (FW_TAB === 'meter'
           ? '<div class="form-grid"><div><label class="lbl">'+tr('mAm')+'</label><input type="number" step="0.01" id="fw_mam" class="inp"/></div><div><label class="lbl">'+tr('mPm')+'</label><input type="number" step="0.01" id="fw_mpm" class="inp"/></div><div><label class="lbl">Gestation</label><input type="number" id="fw_h_gest" class="inp"/></div><div><label class="lbl">Farrowing</label><input type="number" id="fw_h_farr" class="inp"/></div><div><label class="lbl">Nursery</label><input type="number" id="fw_h_nurs" class="inp"/></div><div><label class="lbl">Boar</label><input type="number" id="fw_h_boar" class="inp"/></div><div><label class="lbl">Porker</label><input type="number" id="fw_h_pork" class="inp"/></div></div>'
           : '<div class="form-grid">'+codes.map(c=>'<div><label class="lbl">'+c+'</label><input type="number" step="0.5" class="inp fw_bag" data-code="'+c+'"/></div>').join('')+'</div><div class="form-grid">'+[0,1,2,3].map(n=>'<div><label class="lbl">'+tr('cFeed')+' '+(n+1)+'</label><input class="inp fw_ccode"/></div><div><label class="lbl">'+tr('cBag')+' '+(n+1)+'</label><input type="number" step="0.5" class="inp fw_cbag"/></div>').join('')+'</div>');
-    } else if (k === 'conformation') {
-      body.innerHTML = '<div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input id="c_ear" class="inp"/></div><div><label class="lbl">'+tr('sex')+'</label><select id="c_sex" class="sel"><option value="female">'+tr('fem')+'</option><option value="male">'+tr('mal')+'</option></select></div><div><label class="lbl">'+tr('breed')+'</label><input id="c_breed" class="inp"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" id="c_date" class="inp" value="'+today+'"/></div><div><label class="lbl">'+tr('wt')+'</label><input type="number" step="0.1" id="c_wt" class="inp"/></div><div><label class="lbl">'+tr('tL')+'</label><input type="number" id="c_tl" class="inp"/></div><div><label class="lbl">'+tr('tR')+'</label><input type="number" id="c_tr" class="inp"/></div><div><label class="lbl">'+tr('chest')+'</label><input type="number" step="0.1" id="c_chest" class="inp"/></div><div><label class="lbl">'+tr('lF')+'</label><input type="number" step="0.1" id="c_lf" class="inp"/></div><div><label class="lbl">'+tr('lR')+'</label><input type="number" step="0.1" id="c_lr" class="inp"/></div><div><label class="lbl">'+tr('back')+'</label><input type="number" step="0.1" id="c_back" class="inp"/><div class="hint">'+tr('backHint')+'</div></div></div><div style="margin-top:8px;"><label class="lbl">'+tr('trait')+'</label><textarea id="c_note" class="txt" rows="2"></textarea></div>';
-    } else if (k === 'treatment_mortality') {
-      body.innerHTML = '<div class="chk-row"><label class="chk-lbl"><input type="checkbox" id="v_nopig"/> '+tr('noEarPig')+'</label></div>' +
-        [0,1,2].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input class="inp v_ear"/></div><div><label class="lbl">'+tr('drug')+'</label><input class="inp v_drug"/></div><div><label class="lbl">'+tr('reason')+'</label><input class="inp v_reason"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp v_date" value="'+today+'"/></div></div></div>').join('');
-    } else if (k === 'malformation_disease') {
-      body.innerHTML = '<div class="form-grid"><div><label class="lbl">'+tr('earOrSow')+'</label><input id="d_ear" class="inp"/></div><div><label class="lbl">'+tr('defCnt')+'</label><input type="number" id="d_cnt" class="inp"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" id="d_date" class="inp" value="'+today+'"/></div></div><div class="chk-row"><label class="chk-lbl"><input type="checkbox" class="d_chk" value="head"/> '+tr('dHead')+'</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="tail"/> '+tr('dTail')+'</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="vulva"/> '+tr('dVulva')+'</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="leg"/> '+tr('dLeg')+'</label></div><div style="margin-top:8px;"><label class="lbl">'+tr('dOther')+'</label><input id="d_other" class="inp"/></div>';
-    } else if (k === 'exit_sales') {
-      body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('saleEar')+'</label><input class="inp e_ear"/></div><div><label class="lbl">'+tr('wt')+'</label><input type="number" step="0.1" class="inp e_wt"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp e_date" value="'+today+'"/></div><div><label class="lbl">'+tr('note')+'</label><input class="inp e_note"/></div></div></div>').join('');
-    }
+    } else if (k === 'conformation') body.innerHTML = '<div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input id="c_ear" class="inp"/></div><div><label class="lbl">'+tr('sex')+'</label><select id="c_sex" class="sel"><option value="female">'+tr('fem')+'</option><option value="male">'+tr('mal')+'</option></select></div><div><label class="lbl">'+tr('breed')+'</label><input id="c_breed" class="inp"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" id="c_date" class="inp" value="'+today+'"/></div><div><label class="lbl">'+tr('wt')+'</label><input type="number" step="0.1" id="c_wt" class="inp"/></div><div><label class="lbl">'+tr('tL')+'</label><input type="number" id="c_tl" class="inp"/></div><div><label class="lbl">'+tr('tR')+'</label><input type="number" id="c_tr" class="inp"/></div><div><label class="lbl">'+tr('chest')+'</label><input type="number" step="0.1" id="c_chest" class="inp"/></div><div><label class="lbl">'+tr('lF')+'</label><input type="number" step="0.1" id="c_lf" class="inp"/></div><div><label class="lbl">'+tr('lR')+'</label><input type="number" step="0.1" id="c_lr" class="inp"/></div><div><label class="lbl">'+tr('back')+'</label><input type="number" step="0.1" id="c_back" class="inp"/><div class="hint">'+tr('backHint')+'</div></div></div><div style="margin-top:8px;"><label class="lbl">'+tr('trait')+'</label><textarea id="c_note" class="txt" rows="2"></textarea></div>';
+    else if (k === 'treatment_mortality') body.innerHTML = '<div class="chk-row"><label class="chk-lbl"><input type="checkbox" id="v_nopig"/> '+tr('noEarPig')+'</label></div>' + [0,1,2].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('sowEar')+'</label><input class="inp v_ear"/></div><div><label class="lbl">'+tr('drug')+'</label><input class="inp v_drug"/></div><div><label class="lbl">'+tr('reason')+'</label><input class="inp v_reason"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp v_date" value="'+today+'"/></div></div></div>').join('');
+    else if (k === 'malformation_disease') body.innerHTML = '<div class="form-grid"><div><label class="lbl">'+tr('earOrSow')+'</label><input id="d_ear" class="inp"/></div><div><label class="lbl">'+tr('defCnt')+'</label><input type="number" id="d_cnt" class="inp"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" id="d_date" class="inp" value="'+today+'"/></div></div><div class="chk-row"><label class="chk-lbl"><input type="checkbox" class="d_chk" value="head"/> '+tr('dHead')+'</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="tail"/> '+tr('dTail')+'</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="vulva"/> '+tr('dVulva')+'</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="leg"/> '+tr('dLeg')+'</label></div><div style="margin-top:8px;"><label class="lbl">'+tr('dOther')+'</label><input id="d_other" class="inp"/></div>';
+    else if (k === 'exit_sales') body.innerHTML = [0,1,2,3,4].map(i => '<div class="batch-item"><div class="batch-head">'+tr('slot')+' '+(base+i+1)+'</div><div class="form-grid"><div><label class="lbl">'+tr('saleEar')+'</label><input class="inp e_ear"/></div><div><label class="lbl">'+tr('wt')+'</label><input type="number" step="0.1" class="inp e_wt"/></div><div><label class="lbl">'+tr('date')+'</label><input type="date" class="inp e_date" value="'+today+'"/></div><div><label class="lbl">'+tr('note')+'</label><input class="inp e_note"/></div></div></div>').join('');
   }
 
   function collectRows() {
@@ -894,7 +813,7 @@
     else if (k === 'daily_fw') {
       const feeds = {}; document.querySelectorAll('.fw_bag').forEach(el=>{ if(el.value) feeds[el.dataset.code]=el.value; });
       const custom = []; document.querySelectorAll('.fw_ccode').forEach((el,i)=>{ const b=document.querySelectorAll('.fw_cbag')[i].value; if(el.value.trim()||b) custom.push({code:el.value.trim(),bags:b}); });
-      out.push({ record_date:document.getElementById('fw_date')?.value||'', temp_am_c:document.getElementById('fw_tam')?.value||'', temp_pm_c:document.getElementById('fw_tpm')?.value||'', water_meter_am:document.getElementById('fw_mam')?.value||'', water_meter_pm:document.getElementById('fw_mpm')?.value||'', head_stages:{ gest:document.getElementById('fw_h_gest')?.value||'', farr:document.getElementById('fw_h_farr')?.value||'', nurs:document.getElementById('fw_h_nurs')?.value||'', boar:document.getElementById('fw_h_boar')?.value||'', pork:document.getElementById('fw_h_pork')?.value||'' }, feeds, custom });
+      out.push({ record_date:document.getElementById('fw_date')?.value||'', temp_am_c:document.getElementById('fw_tam')?.value||'', temp_pm_c:document.getElementById('fw_tpm')?.value||'', water_meter_am:document.getElementById('fw_mam')?.value||'', water_meter_pm:document.getElementById('fw_mpm')?.value||'', feeds, custom });
     } else if (k === 'conformation') out.push({ ear_tag:document.getElementById('c_ear')?.value.trim()||'', sex:document.getElementById('c_sex')?.value||'', breed:document.getElementById('c_breed')?.value.trim()||'', test_date:document.getElementById('c_date')?.value||'', test_weight_kg:document.getElementById('c_wt')?.value||'', left_teats:document.getElementById('c_tl')?.value||'', right_teats:document.getElementById('c_tr')?.value||'', chest_girth_cm:document.getElementById('c_chest')?.value||'', front_leg_h:document.getElementById('c_lf')?.value||'', rear_leg_h:document.getElementById('c_lr')?.value||'', back_length_cm:document.getElementById('c_back')?.value||'', special_traits:document.getElementById('c_note')?.value.trim()||'' });
     else if (k === 'treatment_mortality') {
       const noPig = Boolean(document.getElementById('v_nopig')?.checked);
@@ -907,140 +826,77 @@
     return out;
   }
 
-  function saveCurrentBatchToQueue() {
-    collectRows().forEach(r => BATCH_QUEUE.push(r));
-    renderIntakeForm();
-  }
+  function saveCurrentBatchToQueue() { collectRows().forEach(r => BATCH_QUEUE.push(r)); renderIntakeForm(); }
 
   async function submitIntake() {
-    const rows = BATCH_QUEUE.concat(collectRows());
-    const msg = document.getElementById('intake-msg');
-    const payload = {
-      token: APP_CFG.API_TOKEN,
-      module: ACTIVE_MOD,
-      common: { farm_mode: ACTIVE_FARM, wing: document.getElementById('psWing')?.value.trim()||'', room: document.getElementById('psRoom')?.value.trim()||'', batch: {} },
-      records: rows.map(d => ({ data: d })),
-      meta: { worker_name: USER_NAME, role_level: AUTH.code, ui_lang: CURRENT_LANG }
-    };
-    try {
-      const r = await fetch(APP_CFG.GAS_WEBAPP_URL, { method: 'POST', body: JSON.stringify(payload) });
-      const j = await r.json();
-      msg.className = j && j.ok ? 'msg-ok' : 'msg-err';
-      msg.textContent = j && j.ok ? (tr('sentOk') + ' (' + j.rowId + ')') : tr('sentErr');
-      msg.classList.remove('hidden');
-      BATCH_QUEUE = [];
-      document.getElementById('queue-badge').textContent = tr('queue') + ': 0';
-    } catch (e) {
-      msg.className = 'msg-err'; msg.textContent = tr('sentErr') + ': ' + e.message; msg.classList.remove('hidden');
-    }
+    const rows = BATCH_QUEUE.concat(collectRows()), msg = document.getElementById('intake-msg');
+    const payload = { token:APP_CFG.API_TOKEN, module:ACTIVE_MOD, common:{ farm_mode:ACTIVE_FARM, wing:document.getElementById('psWing')?.value.trim()||'', room:document.getElementById('psRoom')?.value.trim()||'', batch:{} }, records:rows.map(d=>({data:d})), meta:{ worker_name:USER_NAME, role_level:AUTH.code, ui_lang:CURRENT_LANG } };
+    try { const r = await fetch(APP_CFG.GAS_WEBAPP_URL,{method:'POST',body:JSON.stringify(payload)}); const j = await r.json(); msg.className = j&&j.ok?'msg-ok':'msg-err'; msg.textContent = j&&j.ok?(tr('sentOk')+' ('+j.rowId+')'):tr('sentErr'); msg.classList.remove('hidden'); BATCH_QUEUE=[]; document.getElementById('queue-badge').textContent=tr('queue')+': 0'; }
+    catch (e) { msg.className='msg-err'; msg.textContent=tr('sentErr')+': '+e.message; msg.classList.remove('hidden'); }
   }
 
   async function syncAllDatabases() {
     for (const u of APP_CFG.PEDIGREE_JSON_URLS) {
-      try {
-        const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' });
-        if (!r.ok) continue;
-        const j = await r.json();
-        if (j && (j.pedigree || j.boar_info || j.carcass_sales)) {
-          PED_DATA = j;
-          document.getElementById('db-count-tag').textContent = (j.pedigree || []).length;
-          document.getElementById('db-time-tag').textContent = j.updated_at || '-';
-          return;
-        }
-      } catch (e) {}
+      try { const r = await fetch(u+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok)continue; const j = await r.json(); if(j&&(j.pedigree||j.boar_info||j.carcass_sales)){ PED_DATA=j; document.getElementById('db-count-tag').textContent=(j.pedigree||[]).length; document.getElementById('db-time-tag').textContent=j.updated_at||'-'; return; } } catch (e) {}
     }
   }
 
-  function openInfo(id) {
-    ACTIVE_INFO = id;
-    document.getElementById('info-panel-title').textContent = tr('i_' + id);
-    document.getElementById('info-panel').classList.remove('hidden');
-    runInfoQuery();
-    document.getElementById('info-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
+  function openInfo(id) { ACTIVE_INFO = id; document.getElementById('info-panel-title').textContent = tr('i_' + id); document.getElementById('info-panel').classList.remove('hidden'); runInfoQuery(); document.getElementById('info-panel').scrollIntoView({behavior:'smooth',block:'nearest'}); }
   function closeInfo() { ACTIVE_INFO = ''; document.getElementById('info-panel').classList.add('hidden'); }
 
   function runInfoQuery() {
-    const kw = document.getElementById('inp-search').value.trim().toUpperCase();
-    const ds = PED_DATA || {};
-    const ped = (ds.pedigree || []).filter(p => ACTIVE_FARM === 'ALL' ? true : (ACTIVE_FARM === 'GP' ? String(p.farm_site||'').toUpperCase().includes('GP') : !String(p.farm_site||'').toUpperCase().includes('GP')));
+    const kw = document.getElementById('inp-search').value.trim().toUpperCase(), ds = PED_DATA || {};
+    const ped = (ds.pedigree||[]).filter(p => ACTIVE_FARM==='ALL'?true:(ACTIVE_FARM==='GP'?String(p.farm_site||'').toUpperCase().includes('GP'):!String(p.farm_site||'').toUpperCase().includes('GP')));
     const vis = document.getElementById('info-visual'), tbl = document.getElementById('info-table'), meta = document.getElementById('info-meta');
-    vis.innerHTML = ''; tbl.innerHTML = '';
-    let headers = [], rows = [];
-
-    if (ACTIVE_INFO === 'sow') {
-      headers = [tr('sowEar'), tr('breed'), 'Parity', 'Grade', 'Status'];
-      rows = ped.filter(p => p.sex === 'FEMALE' && (!kw || JSON.stringify(p).toUpperCase().includes(kw))).slice(0, 80).map(p => [p.ear, p.breed, p.parity, p.grade, trVal(p.dod && p.dod !== '-' ? '已離場' : '在役中')]);
-    } else if (ACTIVE_INFO === 'boar') {
-      headers = [tr('boarEar'), tr('breed'), 'Rate%', 'Status'];
-      rows = Object.values(ds.boar_info || {}).filter(b => !kw || JSON.stringify(b).toUpperCase().includes(kw)).slice(0, 80).map(b => [b.ear, b.breed, b.farrow_rate, trVal(b.status)]);
-    } else if (ACTIVE_INFO === 'semen') {
-      headers = [tr('boarEar'), tr('date'), tr('vol'), tr('mot')];
-      Object.keys(ds.semen_logs || {}).forEach(e => (ds.semen_logs[e]||[]).forEach(s => { if (!kw || (e+' '+s.date).toUpperCase().includes(kw)) rows.push([e, s.date, s.vol, s.vitality]); }));
-      rows = rows.slice(0, 80);
-    } else if (ACTIVE_INFO === 'carcass') {
-      headers = ['Ear', 'Sire', 'Dam', tr('wt'), 'Defects'];
-      rows = (ds.carcass_sales || []).filter(c => !kw || JSON.stringify(c).toUpperCase().includes(kw)).slice(0, 80).map(c => [c.ear, c.sire, c.dam, c.wt, (c.defects&&c.defects.length)?c.defects.map(trVal).join(', '):trVal('正常')]);
-    } else if (ACTIVE_INFO === 'tree') {
-      const target = ped.find(p => kw && p.ear.toUpperCase() === kw) || ped.find(p => !kw || p.ear.toUpperCase().includes(kw));
-      if (!target) { meta.textContent = tr('noData'); return; }
-      meta.textContent = target.ear + ' (' + target.breed + ' · ' + trVal(target.dod && target.dod !== '-' ? '已離場' : '在役中') + ')';
-      vis.innerHTML = '<div class="diagram-box"><svg viewBox="0 0 760 190" width="100%" style="max-width:760px;display:block;margin:0 auto;"><line x1="200" y1="55" x2="340" y2="95" stroke="#00BCF2" stroke-width="2.5"/><line x1="200" y1="135" x2="340" y2="95" stroke="#0078D7" stroke-width="2"/><line x1="420" y1="95" x2="560" y2="55" stroke="#107C10" stroke-width="2.5"/><line x1="420" y1="95" x2="560" y2="135" stroke="#008272" stroke-width="2"/><rect x="330" y="65" width="100" height="60" fill="#0078D7"/><text x="380" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">'+target.ear+'</text><text x="380" y="114" text-anchor="middle" font-size="10" fill="#e0f2fe">'+target.breed+'</text><rect x="20" y="34" width="180" height="42" fill="#0050EF"/><text x="110" y="60" text-anchor="middle" font-size="11" fill="#fff">'+(target.g5_sire||target.g3_sire_line||'-')+'</text><rect x="20" y="114" width="180" height="42" fill="#008272"/><text x="110" y="140" text-anchor="middle" font-size="11" fill="#fff">'+(target.ss_line||'-')+'</text><rect x="560" y="34" width="180" height="42" fill="#107C10"/><text x="650" y="60" text-anchor="middle" font-size="11" fill="#fff">'+(target.g5_dam||target.g3_dam_line||'-')+'</text><rect x="560" y="114" width="180" height="42" fill="#881798"/><text x="650" y="140" text-anchor="middle" font-size="11" fill="#fff">'+(target.ds_line||'-')+'</text></svg></div>';
+    vis.innerHTML=''; tbl.innerHTML='';
+    let headers=[], rows=[];
+    if (ACTIVE_INFO==='sow') { headers=[tr('sowEar'),tr('breed'),'Parity','Grade','Status']; rows=ped.filter(p=>p.sex==='FEMALE'&&(!kw||JSON.stringify(p).toUpperCase().includes(kw))).slice(0,80).map(p=>[p.ear,p.breed,p.parity,p.grade,trVal(p.dod&&p.dod!=='-'?'已離場':'在役中')]); }
+    else if (ACTIVE_INFO==='boar') { headers=[tr('boarEar'),tr('breed'),'Rate%','Status']; rows=Object.values(ds.boar_info||{}).filter(b=>!kw||JSON.stringify(b).toUpperCase().includes(kw)).slice(0,80).map(b=>[b.ear,b.breed,b.farrow_rate,trVal(b.status)]); }
+    else if (ACTIVE_INFO==='semen') { headers=[tr('boarEar'),tr('date'),tr('vol'),tr('mot')]; Object.keys(ds.semen_logs||{}).forEach(e=>(ds.semen_logs[e]||[]).forEach(s=>{if(!kw||(e+' '+s.date).toUpperCase().includes(kw))rows.push([e,s.date,s.vol,s.vitality]);})); rows=rows.slice(0,80); }
+    else if (ACTIVE_INFO==='carcass') { headers=['Ear','Sire','Dam',tr('wt'),'Defects']; rows=(ds.carcass_sales||[]).filter(c=>!kw||JSON.stringify(c).toUpperCase().includes(kw)).slice(0,80).map(c=>[c.ear,c.sire,c.dam,c.wt,(c.defects&&c.defects.length)?c.defects.map(trVal).join(', '):trVal('正常')]); }
+    else if (ACTIVE_INFO==='tree') {
+      const target = ped.find(p=>kw&&p.ear.toUpperCase()===kw)||ped.find(p=>!kw||p.ear.toUpperCase().includes(kw));
+      if (!target) { meta.textContent=tr('noData'); return; }
+      meta.textContent = target.ear+' ('+target.breed+' · '+trVal(target.dod&&target.dod!=='-'?'已離場':'在役中')+')';
+      vis.innerHTML = '<div class="diagram-box"><svg viewBox="0 0 760 190" width="100%" style="max-width:760px;display:block;margin:0 auto;"><line x1="200" y1="55" x2="340" y2="95" stroke="var(--t2)" stroke-width="2.5"/><line x1="200" y1="135" x2="340" y2="95" stroke="var(--t1)" stroke-width="2"/><line x1="420" y1="95" x2="560" y2="55" stroke="var(--t3)" stroke-width="2.5"/><line x1="420" y1="95" x2="560" y2="135" stroke="var(--t4)" stroke-width="2"/><rect x="330" y="65" width="100" height="60" fill="var(--t1)"/><text x="380" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">'+target.ear+'</text><text x="380" y="114" text-anchor="middle" font-size="10" fill="#e0f2fe">'+target.breed+'</text><rect x="20" y="34" width="180" height="42" fill="var(--t7)"/><text x="110" y="60" text-anchor="middle" font-size="11" fill="#fff">'+(target.g5_sire||target.g3_sire_line||'-')+'</text><rect x="20" y="114" width="180" height="42" fill="var(--t4)"/><text x="110" y="140" text-anchor="middle" font-size="11" fill="#fff">'+(target.ss_line||'-')+'</text><rect x="560" y="34" width="180" height="42" fill="var(--t3)"/><text x="650" y="60" text-anchor="middle" font-size="11" fill="#fff">'+(target.g5_dam||target.g3_dam_line||'-')+'</text><rect x="560" y="114" width="180" height="42" fill="var(--t5)"/><text x="650" y="140" text-anchor="middle" font-size="11" fill="#fff">'+(target.ds_line||'-')+'</text></svg></div>';
       return;
-    } else if (ACTIVE_INFO === 'wean') {
-      headers = ['Week', tr('sowEar'), tr('ba'), tr('wc'), 'Action'];
-      rows = (ds.weaning_selection || []).slice(0, 60).map(w => [w.week, w.sow_ear, w.nba, w.weaned, trVal(w.action)]);
-    } else if (ACTIVE_INFO === 'quota') {
-      const q = ds.quota_table || []; if (q.length >= 2) { headers = q[0]; rows = q.slice(1).map(r => r.map(trVal)); }
-    } else if (ACTIVE_INFO === 'dyn') {
-      const b = (ds.dynamics_tables || [])[0]; if (b && b.rows && b.rows.length >= 2) { headers = b.rows[0]; rows = b.rows.slice(1).map(r => r.map(trVal)); }
-    }
+    } else if (ACTIVE_INFO==='wean') { headers=['Week',tr('sowEar'),tr('ba'),tr('wc'),'Action']; rows=(ds.weaning_selection||[]).slice(0,60).map(w=>[w.week,w.sow_ear,w.nba,w.weaned,trVal(w.action)]); }
+    else if (ACTIVE_INFO==='quota') { const q=ds.quota_table||[]; if(q.length>=2){headers=q[0];rows=q.slice(1).map(r=>r.map(trVal));} }
+    else if (ACTIVE_INFO==='dyn') { const b=(ds.dynamics_tables||[])[0]; if(b&&b.rows&&b.rows.length>=2){headers=b.rows[0];rows=b.rows.slice(1).map(r=>r.map(trVal));} }
 
-    if (!rows.length) { tbl.innerHTML = '<div class="msg-err">' + tr('noData') + '</div>'; return; }
+    if (!rows.length) { tbl.innerHTML='<div class="msg-err">'+tr('noData')+'</div>'; return; }
     meta.textContent = rows.length + ' records';
-    const vals = rows.slice(0, 8).map(r => parseFloat(String(r[2] ?? r[1] ?? 0).replace(/[^\d.-]/g, '')) || 0);
-    const max = Math.max(1, ...vals);
-    vis.innerHTML = '<div class="chart-box"><svg viewBox="0 0 420 110" width="100%" style="max-width:520px;display:block;margin:0 auto;">' + vals.map((v,i)=>{ const h=Math.max(6,Math.round(v/max*70)); return '<rect x="'+(20+i*50)+'" y="'+(90-h)+'" width="32" height="'+h+'" fill="#00BCF2"/><text x="'+(36+i*50)+'" y="104" text-anchor="middle" font-size="9" fill="#fff">'+v+'</text>'; }).join('') + '</svg></div>';
+    const vals = rows.slice(0,8).map(r => parseFloat(String(r[2]??r[1]??0).replace(/[^\d.-]/g,''))||0), max = Math.max(1,...vals);
+    vis.innerHTML = '<div class="chart-box"><svg viewBox="0 0 420 110" width="100%" style="max-width:520px;display:block;margin:0 auto;">' + vals.map((v,i)=>{const h=Math.max(6,Math.round(v/max*70));return '<rect x="'+(20+i*50)+'" y="'+(90-h)+'" width="32" height="'+h+'" fill="var(--t2)"/><text x="'+(36+i*50)+'" y="104" text-anchor="middle" font-size="9" fill="var(--fg)">'+v+'</text>';}).join('') + '</svg></div>';
     tbl.innerHTML = '<div class="tbl-wrap"><table class="q-tbl"><thead><tr>' + headers.map(h=>'<th>'+h+'</th>').join('') + '</tr></thead><tbody>' + rows.map(r=>'<tr>'+r.map(c=>'<td>'+trVal(c)+'</td>').join('')+'</tr>').join('') + '</tbody></table></div>';
   }
 
-  // Clock
   setInterval(() => {
-    const n = new Date(), p = x => String(x).padStart(2, '0');
+    const n = new Date(), p = x => String(x).padStart(2,'0');
     document.getElementById('live-clock').textContent = p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());
     document.getElementById('live-date').textContent = n.getFullYear()+'/'+p(n.getMonth()+1)+'/'+p(n.getDate());
     const dMs=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'], dEn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], dZh=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
     document.getElementById('live-weekday').textContent = CURRENT_LANG==='en'?dEn[n.getDay()]:(CURRENT_LANG==='zh'?dZh[n.getDay()]:dMs[n.getDay()]);
-    const d = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
-    const dayNum = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-    const yr = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-    document.getElementById('iso-week-tag').textContent = 'W' + Math.ceil((((d - yr) / 86400000) + 1) / 7);
+    const d = new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())), dayNum = d.getUTCDay()||7;
+    d.setUTCDate(d.getUTCDate()+4-dayNum); const yr = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+    document.getElementById('iso-week-tag').textContent = 'W' + Math.ceil((((d-yr)/86400000)+1)/7);
   }, 1000);
 
-  // Weather (Serian, Sarawak)
   fetch('https://api.open-meteo.com/v1/forecast?latitude=1.168&longitude=110.566&current=temperature_2m,relative_humidity_2m&hourly=temperature_2m,precipitation_probability&forecast_hours=7&timezone=Asia%2FKuching')
-    .then(r => r.json()).then(d => {
-      if (!d || !d.current) return;
-      document.getElementById('weather-now-temp').textContent = Math.round(d.current.temperature_2m*10)/10 + '°C';
-      document.getElementById('weather-humidity').textContent = d.current.relative_humidity_2m + '%';
-      if (d.hourly && d.hourly.temperature_2m && d.hourly.temperature_2m.length) {
-        const last = d.hourly.temperature_2m.length - 1;
-        document.getElementById('weather-next6').textContent = Math.round(d.hourly.temperature_2m[last]*10)/10 + '°C';
-        document.getElementById('weather-next6-sub').textContent = (d.hourly.precipitation_probability?.[last] ?? '--') + '%';
-      }
-    }).catch(()=>{});
+    .then(r=>r.json()).then(d=>{if(!d||!d.current)return;document.getElementById('weather-now-temp').textContent=Math.round(d.current.temperature_2m*10)/10+'°C';document.getElementById('weather-humidity').textContent=d.current.relative_humidity_2m+'%';if(d.hourly&&d.hourly.temperature_2m&&d.hourly.temperature_2m.length){const last=d.hourly.temperature_2m.length-1;document.getElementById('weather-next6').textContent=Math.round(d.hourly.temperature_2m[last]*10)/10+'°C';document.getElementById('weather-next6-sub').textContent=(d.hourly.precipitation_probability?.[last]??'--')+'%';}}).catch(()=>{});
 
-  // Random 3D flip
-  setInterval(() => {
-    if (EDIT_MODE) return;
-    const tiles = document.querySelectorAll('#intake-grid .wp-tile:not(.dragging)');
-    if (!tiles.length) return;
-    const t = tiles[Math.floor(Math.random() * tiles.length)];
-    t.classList.add('flipped-y');
-    setTimeout(() => t.classList.remove('flipped-y'), 2200);
-  }, 3200);
+  setInterval(() => { if(EDIT_MODE)return; const tiles=document.querySelectorAll('#intake-grid .wp-tile:not(.dragging)'); if(!tiles.length)return; const t=tiles[Math.floor(Math.random()*tiles.length)]; t.classList.add('flipped-y'); setTimeout(()=>t.classList.remove('flipped-y'),2200); }, 3200);
 
-  try { const th = localStorage.getItem('GLA_THEME') || 'metro'; document.getElementById('theme-sel').value = th; setTheme(th); } catch (e) {}
+  try {
+    const bgMode = localStorage.getItem('GLA_BG_MODE') || 'dark';
+    const bgHex = localStorage.getItem('GLA_BG_HEX') || '#0B132B';
+    const pal = localStorage.getItem('GLA_THEME') || 'metro';
+    document.getElementById('bg-color-pick').value = bgHex;
+    document.getElementById('bg-sel').value = bgMode;
+    document.getElementById('theme-sel').value = pal;
+    if (bgMode === 'custom') setCustomBg(bgHex); else setBg(bgMode);
+    setTheme(pal);
+  } catch (e) {}
   applyLabels();
 </script>
 </body>
