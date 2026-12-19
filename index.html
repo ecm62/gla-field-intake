@@ -3,27 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#f1f5f9" />
-  <title>GLA Field Operations & Information Hub</title>
+  <meta name="theme-color" content="#0f172a" />
+  <title>GLA Metro Field Hub</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --fg: #0f172a;
-      --muted: #475569;
-      --line: #cbd5e1;
-      --t-blue: #dbeafe; --t-blue-b: #60a5fa;
-      --t-green: #dcfce7; --t-green-b: #4ade80;
-      --t-purple: #ede9fe; --t-purple-b: #a78bfa;
-      --t-amber: #fef3c7; --t-amber-b: #fbbf24;
-      --t-rose: #ffe4e6; --t-rose-b: #fb7185;
-      --t-cyan: #cffafe; --t-cyan-b: #22d3ee;
-      --t-indigo: #e0e7ff; --t-indigo-b: #818cf8;
-      --t-teal: #ccfbf1; --t-teal-b: #2dd4bf;
-      --t-orange: #ffedd5; --t-orange-b: #fb923c;
-      --t-pink: #fce7f3; --t-pink-b: #f472b6;
-      --t-lime: #ecfccb; --t-lime-b: #a3e635;
-      --t-slate: #e2e8f0; --t-slate-b: #94a3b8;
+      --bg: #0b1120;
+      --surface: #111827;
+      --panel: #1e293b;
+      --fg: #f8fafc;
+      --muted: #cbd5e1;
+      --line: rgba(255, 255, 255, 0.14);
+      --accent: #0078d7;
+      --t1: #0078d7;
+      --t2: #00a4ef;
+      --t3: #008272;
+      --t4: #107c10;
+      --t5: #5c2d91;
+      --t6: #d83b01;
+      --t7: #005a9e;
+      --t8: #2b88d8;
+    }
+
+    body.theme-blue {
+      --bg: #07192d;
+      --surface: #0c2644;
+      --panel: #12365e;
+      --t1: #005a9e;
+      --t2: #0078d7;
+      --t3: #0099bc;
+      --t4: #106ebe;
+      --t5: #004578;
+      --t6: #2b88d8;
+      --t7: #003366;
+      --t8: #3a96dd;
+    }
+
+    body.theme-teal {
+      --bg: #061c1f;
+      --surface: #0b2d32;
+      --panel: #114148;
+      --t1: #008272;
+      --t2: #00a4ef;
+      --t3: #0b6a0b;
+      --t4: #0099bc;
+      --t5: #0369a1;
+      --t6: #0f766e;
+      --t7: #0284c7;
+      --t8: #0d9488;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -31,13 +57,13 @@
     html, body {
       margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden;
       background: var(--bg); color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Noto Sans TC", sans-serif;
       font-size: 14px;
     }
 
-    body { padding: 10px 14px 66px 14px; min-height: 100vh; }
+    body { padding: 10px 12px 66px 12px; min-height: 100vh; }
 
-    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; }
 
     .top-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -47,164 +73,148 @@
     .pill-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 
     .pill-btn {
-      border: 1px solid var(--line); background: #ffffff; color: var(--fg);
-      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+      border-radius: 4px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .pill-btn.active { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+    .pill-btn.active { background: var(--accent); border-color: #60a5fa; color: #ffffff; }
 
     .exit-btn {
-      border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c;
-      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border: 1px solid #f87171; background: #7f1d1d; color: #fecaca;
+      border-radius: 4px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     .status-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px;
     }
-    @media (min-width: 768px) {
-      .status-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    @media (min-width: 768px) { .status-grid { grid-template-columns: repeat(4, 1fr); } }
 
-    .st-box { border-radius: 12px; padding: 8px 11px; border: 1px solid rgba(15, 23, 42, 0.12); background: #ffffff; }
-    .st-time { background: #e0f2fe; }
-    .st-role { background: #ede9fe; }
-    .st-sync { background: #fef9c3; }
-    .st-mode { background: #dcfce7; }
-
-    .st-main { font-size: 14px; font-weight: 800; color: #0f172a; }
-    .st-sub { font-size: 11px; color: #475569; margin-top: 2px; }
-
-    .live-loader {
-      background: #eff6ff; border: 1.5px solid #60a5fa; border-radius: 12px;
-      padding: 8px 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 9px;
-      font-size: 13px; font-weight: 700; color: #1e3a8a;
+    .st-box {
+      padding: 9px 11px; border: 1px solid var(--line); background: var(--surface);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 62px;
     }
-    .spin-ring {
-      width: 16px; height: 16px; border: 2.5px solid #93c5fd; border-top-color: #1d4ed8;
-      border-radius: 50%; animation: glaSpin 0.75s linear infinite; flex-shrink: 0;
-    }
-    @keyframes glaSpin { to { transform: rotate(360deg); } }
+    .st-main { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; }
+    .st-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 14px; padding: 14px; margin-bottom: 12px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 14px; margin-bottom: 12px;
     }
 
-    .login-card { max-width: 420px; margin: 24px auto; }
+    .login-card { max-width: 400px; margin: 28px auto; }
 
-    .lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
+    .lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--fg); }
     .hint { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
     .inp, .sel, .txt {
-      width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
-      font-size: 13px; background: #ffffff; color: #0f172a;
+      width: 100%; padding: 8px 10px; border: 1px solid var(--line);
+      font-size: 13px; background: var(--bg); color: var(--fg); border-radius: 2px;
     }
 
     .btn-primary {
-      width: 100%; margin-top: 10px; padding: 10px; border-radius: 11px;
-      border: 1px solid #2563eb; background: #dbeafe; color: #1e3a8a;
-      font-size: 14px; font-weight: 800; cursor: pointer;
+      width: 100%; margin-top: 10px; padding: 10px; border: none;
+      background: var(--accent); color: #ffffff; font-size: 14px; font-weight: 800; cursor: pointer;
     }
     .btn-sec {
-      padding: 6px 11px; border-radius: 9px; border: 1px solid var(--line);
-      background: #ffffff; color: #0f172a; font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 5px 9px; border: 1px solid var(--line); background: var(--panel);
+      color: var(--fg); font-size: 11px; font-weight: 700; cursor: pointer; border-radius: 2px;
     }
 
-    .sec-header {
-      display: flex; align-items: center; justify-content: space-between;
-      border-left: 4px solid #2563eb; padding-left: 8px;
-      font-size: 15px; font-weight: 800; color: #0f172a; margin: 14px 0 8px 0;
-    }
-    .sec-header.red { border-left-color: #ef4444; }
-    .sec-header.indigo { border-left-color: #4f46e5; }
-
-    .tile-grid-4 {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-    }
-    @media (min-width: 720px) {
-      .tile-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin: 14px 0 8px 0; font-size: 14px; font-weight: 800; letter-spacing: 0.4px;
+      text-transform: uppercase;
     }
 
-    .live-tile {
-      border-radius: 12px; padding: 10px 11px; border: 1.5px solid rgba(15, 23, 42, 0.14);
-      display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 92px; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .live-tile:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08); }
-    .live-tile.selected-tile { outline: 2.5px solid #1d4ed8; }
-    .t-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; }
-    .t-title { font-size: 13px; font-weight: 800; color: #0f172a; line-height: 1.25; }
-    .t-badge {
-      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
-      background: rgba(255, 255, 255, 0.85); color: #334155; white-space: nowrap;
-    }
-    .t-metric { font-size: 14px; font-weight: 800; color: #0f172a; margin-top: 6px; }
-    .t-sub { font-size: 11px; color: #334155; margin-top: 1px; }
-
-    .c-blue { background: var(--t-blue); border-color: var(--t-blue-b); }
-    .c-green { background: var(--t-green); border-color: var(--t-green-b); }
-    .c-purple { background: var(--t-purple); border-color: var(--t-purple-b); }
-    .c-amber { background: var(--t-amber); border-color: var(--t-amber-b); }
-    .c-rose { background: var(--t-rose); border-color: var(--t-rose-b); }
-    .c-cyan { background: var(--t-cyan); border-color: var(--t-cyan-b); }
-    .c-indigo { background: var(--t-indigo); border-color: var(--t-indigo-b); }
-    .c-teal { background: var(--t-teal); border-color: var(--t-teal-b); }
-    .c-orange { background: var(--t-orange); border-color: var(--t-orange-b); }
-    .c-pink { background: var(--t-pink); border-color: var(--t-pink-b); }
-    .c-lime { background: var(--t-lime); border-color: var(--t-lime-b); }
-    .c-slate { background: var(--t-slate); border-color: var(--t-slate-b); }
-
-    .form-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+    /* Windows Phone Metro Grid */
+    .metro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 106px;
+      grid-auto-flow: dense;
+      gap: 7px;
     }
     @media (min-width: 680px) {
-      .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .metro-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: 112px;
+      }
     }
 
-    .batch-item { padding: 10px 0; border-bottom: 1.5px dashed #94a3b8; }
+    .wp-tile {
+      position: relative;
+      padding: 10px 11px;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid transparent;
+      user-select: none;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      overflow: hidden;
+    }
+    .wp-tile:active { transform: scale(0.97); }
+    .wp-tile.sz-1x1 { grid-column: span 1; grid-row: span 1; }
+    .wp-tile.sz-2x1 { grid-column: span 2; grid-row: span 1; }
+    .wp-tile.sz-2x2 { grid-column: span 2; grid-row: span 2; }
+    .wp-tile.selected { border-color: #ffffff; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.45); }
+    .wp-tile.dragging { opacity: 0.45; }
+    .wp-tile.drag-over { border-color: #fde047; }
+
+    .wp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .wp-icon { width: 32px; height: 32px; flex-shrink: 0; }
+    .wp-metric { font-size: 13px; font-weight: 800; opacity: 0.95; }
+    .wp-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; }
+    .wp-title { font-size: 13px; font-weight: 800; line-height: 1.15; }
+
+    .wp-controls {
+      display: none; gap: 3px; z-index: 3;
+    }
+    body.edit-layout .wp-controls { display: flex; }
+    .wp-ctrl-btn {
+      background: rgba(15, 23, 42, 0.72); color: #ffffff; border: 1px solid rgba(255,255,255,0.35);
+      font-size: 10px; font-weight: 800; padding: 2px 5px; cursor: pointer;
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    @media (min-width: 680px) { .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .batch-item { padding: 10px 0; border-bottom: 1px dashed var(--line); }
     .batch-item:last-child { border-bottom: none; }
-    .batch-head { font-size: 12px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
-    .chk-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .batch-head { font-size: 12px; font-weight: 800; color: #7dd3fc; margin-bottom: 6px; }
+    .chk-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
     .chk-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; }
 
-    /* Table headers aligned bottom & wrap, all cell content centered */
     .tbl-wrap {
-      overflow-x: auto; border: 1px solid var(--line); border-radius: 10px;
-      background: #ffffff; margin-top: 8px; max-height: 460px;
+      overflow-x: auto; border: 1px solid var(--line); background: var(--bg);
+      margin-top: 8px; max-height: 440px;
     }
     table.q-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
     table.q-tbl thead th {
       position: sticky; top: 0; z-index: 2;
-      background: #dbeafe; color: #0f172a; font-weight: 700; padding: 7px 8px;
-      border-bottom: 1px solid #93c5fd; border-right: 1px solid #e2e8f0;
-      text-align: center; vertical-align: bottom; white-space: pre-line; word-break: break-word;
+      background: var(--panel); color: #ffffff; font-weight: 700; padding: 7px 8px;
+      border-bottom: 1px solid var(--line); text-align: center; vertical-align: bottom; white-space: pre-line;
     }
     table.q-tbl tbody td {
-      padding: 6px 8px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #f1f5f9;
-      text-align: center; vertical-align: middle; color: #1e293b;
+      padding: 6px 8px; border-bottom: 1px solid var(--line);
+      text-align: center; vertical-align: middle; color: var(--fg);
     }
 
     .diagram-box, .chart-box {
       margin-top: 8px; padding: 10px; border: 1px solid var(--line);
-      border-radius: 12px; background: #f8fafc; overflow-x: auto;
+      background: var(--bg); overflow-x: auto;
     }
 
-    .err-box {
-      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
-      background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; font-size: 12px; font-weight: 700;
-    }
-    .ok-box {
-      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
-      background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-size: 12px; font-weight: 700;
-    }
+    .err-box { margin-top: 8px; padding: 8px 10px; background: #7f1d1d; color: #fecaca; font-size: 12px; font-weight: 700; }
+    .ok-box { margin-top: 8px; padding: 8px 10px; background: #14532d; color: #bbf7d0; font-size: 12px; font-weight: 700; }
 
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; height: 50px;
-      background: rgba(255, 255, 255, 0.96); border-top: 1px solid var(--line);
-      display: flex; gap: 10px; padding: 7px 14px; z-index: 40;
+      background: var(--surface); border-top: 1px solid var(--line);
+      display: flex; gap: 10px; padding: 7px 12px; z-index: 40;
     }
     .nav-btn {
-      flex: 1; border-radius: 10px; border: 1px solid var(--line);
-      background: #ffffff; color: #0f172a; font-size: 13px; font-weight: 700; cursor: pointer;
+      flex: 1; border: 1px solid var(--line); background: var(--panel);
+      color: var(--fg); font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
     .hidden { display: none !important; }
@@ -214,45 +224,32 @@
   <div class="wrap">
     <div class="top-bar">
       <div class="pill-group">
-        <button type="button" class="pill-btn" id="btnHome" onclick="scrollToTop()"></button>
         <button type="button" class="pill-btn active" data-lang="en" onclick="setLang('en')">EN</button>
         <button type="button" class="pill-btn" data-lang="ms" onclick="setLang('ms')">BM</button>
         <button type="button" class="pill-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">中文</button>
       </div>
       <div class="pill-group">
+        <select id="themeSel" class="pill-btn" onchange="setTheme(this.value)">
+          <option value="metro">Metro</option>
+          <option value="blue">Blue</option>
+          <option value="teal">Teal</option>
+        </select>
+        <button type="button" class="pill-btn" id="btnEditLayout" onclick="toggleEditLayout()"></button>
         <div id="farmSwitchGroup" class="pill-group"></div>
-        <button type="button" class="pill-btn" id="btnSync" onclick="syncAllDatabases(false)"></button>
+        <button type="button" class="pill-btn" id="btnSync" onclick="syncAllDatabases()"></button>
         <button type="button" class="exit-btn" id="btnExit" onclick="doLogout()"></button>
       </div>
     </div>
 
     <div class="status-grid">
-      <div class="st-box st-time">
-        <div class="st-main" id="clockTxt">--:--:--</div>
-        <div class="st-sub" id="dateTxt">----/--/--</div>
-      </div>
-      <div class="st-box st-role">
-        <div class="st-main" id="roleTxt">-</div>
-        <div class="st-sub" id="farmTxt">-</div>
-      </div>
-      <div class="st-box st-sync">
-        <div class="st-main" id="syncCountTxt">-</div>
-        <div class="st-sub" id="syncTimeTxt">-</div>
-      </div>
-      <div class="st-box st-mode">
-        <div class="st-main" id="modeTxt">-</div>
-        <div class="st-sub" id="queueTxt">0</div>
-      </div>
+      <div class="st-box st-time"><div class="st-main" id="clockTxt">--:--:--</div><div class="st-sub" id="dateTxt">----/--/--</div></div>
+      <div class="st-box st-role"><div class="st-main" id="roleTxt">-</div><div class="st-sub" id="farmTxt">-</div></div>
+      <div class="st-box st-sync"><div class="st-main" id="syncCountTxt">-</div><div class="st-sub" id="syncTimeTxt">-</div></div>
+      <div class="st-box st-mode"><div class="st-main" id="modeTxt">-</div><div class="st-sub" id="queueTxt">0</div></div>
     </div>
 
-    <div id="loaderBar" class="live-loader hidden">
-      <div class="spin-ring"></div>
-      <span id="loaderMsg">Loading...</span>
-    </div>
-
-    <!-- Login Card -->
     <section id="loginCard" class="card login-card">
-      <div style="font-size:16px; font-weight:800; margin-bottom:10px; color:#0f172a;" id="loginTitle"></div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:10px;" id="loginTitle"></div>
       <div style="margin-bottom:8px;">
         <label class="lbl" for="inpUser" id="lblUser"></label>
         <input type="text" id="inpUser" class="inp" />
@@ -265,21 +262,18 @@
       <div id="loginErr" class="err-box hidden"></div>
     </section>
 
-    <!-- Main App -->
     <main id="appMain" class="hidden">
-
-      <!-- Section 1: Field Data Intake -->
-      <div class="sec-header">
+      <div class="sec-head">
         <span id="secIntakeTitle"></span>
-        <span style="font-size:12px; color:#64748b;" id="secIntakeSub"></span>
+        <span style="font-size:11px;color:var(--muted);" id="editHint"></span>
       </div>
 
       <div class="card">
-        <div class="tile-grid-4" id="intakeModuleGrid"></div>
+        <div class="metro-grid" id="intakeModuleGrid"></div>
 
-        <div id="intakeFormBox" class="hidden" style="margin-top:12px; border-top:1px solid var(--line); padding-top:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-            <strong id="intakeFormTitle" style="font-size:14px; color:#1e3a8a;"></strong>
+        <div id="intakeFormBox" class="hidden" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <strong id="intakeFormTitle" style="font-size:14px;color:#7dd3fc;"></strong>
             <div class="pill-group">
               <button type="button" class="btn-sec hidden" id="btnNextBatch" onclick="saveCurrentBatchToQueue()"></button>
               <button type="button" class="btn-sec" id="btnCloseIntake" onclick="closeIntakeForm()"></button>
@@ -292,60 +286,44 @@
         </div>
       </div>
 
-      <!-- Section 2: Dynamic Query & Farm Information Collection (510067 / qwert only) -->
       <div id="lookupAndAnalysisSection" class="hidden">
-        <div class="sec-header red">
-          <span id="secQueryTitle"></span>
-          <span style="font-size:12px; color:#64748b;" id="secQuerySub"></span>
-        </div>
-        <div class="tile-grid-4" id="queryTilesGrid"></div>
+        <div class="sec-head"><span id="secQueryTitle"></span></div>
+        <div class="metro-grid" id="queryTilesGrid"></div>
 
-        <div id="queryDetailPanel" class="card hidden" style="margin-top:10px; border:1.5px solid #93c5fd;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div>
-              <div id="qPanelTitle" style="font-size:15px; font-weight:800; color:#1e3a8a;"></div>
-              <div id="qPanelSub" style="font-size:12px; color:#475569;"></div>
-            </div>
+        <div id="queryDetailPanel" class="card hidden" style="margin-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong id="qPanelTitle"></strong>
             <button type="button" class="btn-sec" id="btnCloseQuery" onclick="closeQueryPanel()"></button>
           </div>
-
-          <div style="display:flex; gap:6px; margin-top:8px;">
+          <div style="display:flex;gap:6px;margin-top:8px;">
             <input type="text" id="inpPedSearch" class="inp" onkeydown="if(event.key==='Enter') executePedigreeTileSearch();" />
-            <button type="button" class="btn-primary" id="btnRunQuery" style="width:auto; margin-top:0; padding:0 18px;" onclick="executePedigreeTileSearch()"></button>
+            <button type="button" class="btn-primary" id="btnRunQuery" style="width:auto;margin-top:0;padding:0 18px;" onclick="executePedigreeTileSearch()"></button>
           </div>
-
-          <div id="qPanelMeta" style="font-size:12px; color:#475569; margin-top:6px;"></div>
+          <div id="qPanelMeta" class="hint"></div>
           <div id="qPanelVisualArea"></div>
           <div id="qPanelTableArea"></div>
         </div>
 
-        <div class="sec-header indigo" id="warRoomHeader">
-          <span id="secWarTitle"></span>
-          <span style="font-size:12px; color:#64748b;" id="secWarSub"></span>
-        </div>
-        <div class="tile-grid-4" id="analysisTilesGrid"></div>
+        <div class="sec-head" id="warRoomHeader"><span id="secWarTitle"></span></div>
+        <div class="metro-grid" id="analysisTilesGrid"></div>
 
-        <div id="analysisDetailPanel" class="card hidden" style="margin-top:10px; border:1.5px solid #a5b4fc;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div>
-              <div id="aPanelTitle" style="font-size:15px; font-weight:800; color:#312e81;"></div>
-              <div id="aPanelSub" style="font-size:12px; color:#475569;"></div>
-            </div>
+        <div id="analysisDetailPanel" class="card hidden" style="margin-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong id="aPanelTitle"></strong>
             <button type="button" class="btn-sec" id="btnCloseAnalysis" onclick="closeAnalysisPanel()"></button>
           </div>
           <div id="aPanelSubTabs" class="pill-group" style="margin-top:8px;"></div>
-          <div id="aPanelMeta" style="font-size:12px; color:#475569; margin-top:6px;"></div>
+          <div id="aPanelMeta" class="hint"></div>
           <div id="aPanelChartArea"></div>
           <div id="aPanelTableArea"></div>
         </div>
       </div>
-
     </main>
   </div>
 
   <nav class="bottom-nav">
     <button type="button" class="nav-btn" id="btnNavBack" onclick="closeAllPanels()"></button>
-    <button type="button" class="nav-btn" id="btnNavTop" onclick="scrollToTop()"></button>
+    <button type="button" class="nav-btn" id="btnNavTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"></button>
   </nav>
 
   <script>
@@ -361,190 +339,130 @@
     };
 
     const I18N = {
-      "en": {
-        home: "Home", sync: "Sync DB", exit: "Exit", guest: "Not Signed In", farm: "Farm",
-        syncLoading: "Database: Loading...", syncReady: "Records", syncWait: "Updated: Pending",
-        syncUpdated: "Updated", modeTxt: "Field Operations", queueLbl: "Queued",
-        loginTitle: "GLA Field Operations System", lblUser: "Worker Name", phUser: "Enter your name",
-        lblCode: "Passcode", phCode: "Enter passcode", btnLogin: "Enter System",
-        errName: "Please enter worker name", errCode: "Invalid passcode",
-        secIntakeTitle: "Field Data Intake", secIntakeSub: "Select a module to record data",
-        tapFill: "Tap to Enter", closeForm: "Close", next5: "Save & Next 5", submitIntake: "Submit Records",
-        closePanel: "Close", searchBtn: "Search", phSearch: "Ear tag, tattoo, line, or keyword (blank for list)",
-        secQueryTitle: "Individual Dynamic Query", secQuerySub: "Tap a tile to open query & diagrams",
-        secWarTitle: "Farm Information Collection (Charts + Tables)", secWarSub: "Tap a tile to view charts & reports",
-        navBack: "Close Panels", navTop: "Back to Top", noData: "No matching records found",
-        sentOk: "Submitted successfully", sentErr: "Submission failed",
-        allFarms: "All Farms", psFarm: "PS", gpFarm: "GP",
-        psWing: "Zone / Wing", psRoom: "House / Room",
-        slotNo: "Slot #", sowEar: "Sow Ear Tag", boarEar: "Boar Ear Tag",
-        breed: "Breed", date: "Date", heatDate: "Heat Date", mateDate: "Mating Date",
-        bornTotal: "Total Born", bornAlive: "Born Alive", stillborn: "Stillborn",
-        mummy: "Mummified", weanCount: "Weaned Count", weanWt: "Wean Weight (kg)",
-        volMl: "Volume (cc/ml)", conc: "Concentration", motility: "Motility (%)", note: "Note",
-        fwMeterTab: "Water Meter & Headcount", fwFeedTab: "Feed Bags",
-        tempAm: "AM Temp (°C)", tempPm: "PM Temp (°C)", meterAm: "07:00 Meter", meterPm: "17:00 Meter",
-        customFeed: "Other Feed Code", customBags: "Bags",
-        sex: "Sex", female: "Female", male: "Male", wtKg: "Weight (kg)",
-        teatL: "Left Teats", teatR: "Right Teats",
-        backLen: "Back Length (cm)",
-        backHint: "Measure from ear base / behind shoulder to tail root (not tail tip).",
-        legF: "Front Leg Height (cm)", legR: "Rear Leg Height (cm)", chestG: "Chest Girth (cm)",
-        traitNote: "Special Traits (Handwritten)",
-        pigletNoEar: "Piglets without ear tag yet", drug: "Medication", reason: "Reason",
-        earOrSow: "Piglet Ear OR Sow Ear", defCount: "Defect Count",
-        defHead: "Head", defTail: "Tail", defVulva: "Vulva", defLeg: "Legs", defOther: "Other",
-        saleEar: "Sale Ear Tag", saleWt: "Weight (kg)",
-        svgSire: "Sire", svgDam: "Dam", svgSireWing: "Sire Wing (Left)", svgDamWing: "Dam Wing (Right)",
-        svgCenter: "Selected Animal", svgLinks: "Links", svgGen: "Gen",
-        chartTitle: "Visual Chart Summary",
-        // Modules
-        m_gestation: "Mating & Heat", m_farrowing: "Farrowing & Wean", m_boar_semen: "Boar Semen",
-        m_daily_fw: "Water & Feed", m_conformation: "Conformation", m_treatment_mortality: "Treatment & Mortality",
-        m_malformation_disease: "Live Defects", m_exit_sales: "Sales & Exit",
-        // Query Tiles
-        q_sow: "Sow Query", q_boar: "Boar Query", q_semen: "Semen Query", q_registry: "Herd Registry",
-        q_farrow: "Farrowing & Wean", q_mating_audit: "Mating & Defects", q_carcass: "Carcass Trace",
-        q_tree_right: "Pedigree Tree (Right)", q_butterfly: "Butterfly Tree", q_relation: "Relation Network",
-        q_bloodline: "Founder Bloodline", q_offspring: "Offspring F1-F3", q_blup: "BLUP & Inbreeding",
-        // Analysis Tiles
-        a_wean_sel: "Weekly Selection", a_dynamics: "8W & 12M Dynamics", a_repro: "Sow Repro & Exit",
-        a_breed: "Genetic & Line Rank", a_growth: "Growth & WSI", a_semen: "Semen & AM/PM",
-        a_cross_def: "Gen & Defects Audit", a_quota: "Herd Quota", a_conserve: "Conservation", a_audit: "Audit Log",
-        // Headers
-        h_ear: "Ear Tag", h_breed: "Breed", h_sex: "Sex", h_parity: "Parity", h_mate: "Mate Boar",
-        h_nba: "Born Alive", h_wean: "Weaned", h_grade: "Grade", h_dod: "Exit", h_cols: "Cols",
-        h_mated: "Mated", h_far: "Farrow%", h_vit: "Vitality%", h_vol: "Vol (ml)", h_score: "Score",
-        h_status: "Status", h_date: "Date", h_rest: "Rest Days", h_conc: "Conc", h_tms: "TMS",
-        h_doses: "Doses", h_batch: "Batch", h_tb: "Total Born", h_sb: "Stillborn", h_bwt: "Birth Wt",
-        h_wwt: "Wean Wt", h_sireLine: "Sire Line", h_damLine: "Dam Line", h_f: "F%", h_def: "Defects",
-        h_tattoo: "Tattoo", h_sire: "Sire", h_dam: "Dam", h_wt: "Weight", h_adg2: "ADG2",
-        h_yield: "Yield%", h_blood: "Founder Bloodline %", h_gen: "Gen", h_source: "Source", h_detail: "Details"
+      en: {
+        sync: "Sync", exit: "Exit", editOn: "Edit Tiles", editDone: "Done",
+        editHint: "Drag tiles or cycle size (1x1 / 2x1 / 2x2)",
+        guest: "Signed Out", farm: "Farm", syncLoading: "Loading...", syncReady: "Records",
+        syncWait: "Pending", syncUpdated: "Updated", modeTxt: "Field Hub", queueLbl: "Queued",
+        loginTitle: "GLA Field Hub", lblUser: "Name", phUser: "Worker name",
+        lblCode: "Passcode", phCode: "Passcode", btnLogin: "Enter",
+        errName: "Name required", errCode: "Invalid passcode",
+        secIntakeTitle: "Field Intake", secQueryTitle: "Individual Lookup", secWarTitle: "Farm Information",
+        closeForm: "Close", next5: "Save & Next 5", submitIntake: "Submit", closePanel: "Close",
+        searchBtn: "Search", phSearch: "Ear tag / tattoo / line", navBack: "Close Panels", navTop: "Top",
+        noData: "No records", sentOk: "Submitted", sentErr: "Failed", allFarms: "All",
+        psWing: "Zone", psRoom: "Room", slotNo: "#", sowEar: "Sow Ear", boarEar: "Boar Ear",
+        date: "Date", heatDate: "Heat", mateDate: "Mate", bornTotal: "Total", bornAlive: "Alive",
+        stillborn: "Stillborn", mummy: "Mummy", weanCount: "Weaned", weanWt: "Wean kg",
+        volMl: "ml", motility: "Motility%", note: "Note", fwMeterTab: "Meter & Heads", fwFeedTab: "Feed Bags",
+        tempAm: "AM °C", tempPm: "PM °C", meterAm: "07:00", meterPm: "17:00",
+        customFeed: "Code", customBags: "Bags", sex: "Sex", female: "Female", male: "Male",
+        breed: "Breed", wtKg: "kg", teatL: "Teat L", teatR: "Teat R", backLen: "Back cm",
+        backHint: "Ear base / behind shoulder to tail root (not tip).",
+        legF: "Front Leg", legR: "Rear Leg", chestG: "Chest cm", traitNote: "Traits",
+        pigletNoEar: "No ear tag yet", drug: "Drug", reason: "Reason", earOrSow: "Piglet OR Sow",
+        defCount: "Count", defHead: "Head", defTail: "Tail", defVulva: "Vulva", defLeg: "Legs",
+        defOther: "Other", saleEar: "Sale Ear", saleWt: "kg",
+        m_gestation: "Mating", m_farrowing: "Farrowing", m_boar_semen: "Semen", m_daily_fw: "Water & Feed",
+        m_conformation: "Conformation", m_treatment_mortality: "Treatment", m_malformation_disease: "Defects", m_exit_sales: "Exit",
+        q_sow: "Sows", q_boar: "Boars", q_semen: "Semen", q_registry: "Registry", q_farrow: "Farrow",
+        q_mating_audit: "Audit", q_carcass: "Carcass", q_tree_right: "Pedigree", q_butterfly: "Butterfly",
+        q_relation: "Network", q_bloodline: "Bloodline", q_offspring: "Offspring", q_blup: "BLUP",
+        a_wean_sel: "Wean Sel", a_dynamics: "8W/12M", a_repro: "Repro", a_breed: "Rank",
+        a_growth: "Growth", a_semen: "AM/PM", a_cross_def: "Defects", a_quota: "Quota", a_conserve: "Line", a_audit: "Log"
       },
-      "ms": {
-        home: "Utama", sync: "Segerak", exit: "Keluar", guest: "Belum Masuk", farm: "Ladang",
-        syncLoading: "Pangkalan Data: Memuatkan...", syncReady: "Rekod", syncWait: "Dikemas kini: Menunggu",
-        syncUpdated: "Dikemas kini", modeTxt: "Operasi Ladang", queueLbl: "Kumpulan Sedia",
-        loginTitle: "Sistem Operasi Ladang GLA", lblUser: "Nama Pekerja", phUser: "Masukkan nama anda",
-        lblCode: "Kata Laluan", phCode: "Masukkan kata laluan", btnLogin: "Masuk Sistem",
-        errName: "Sila masukkan nama pekerja", errCode: "Kata laluan tidak sah",
-        secIntakeTitle: "Kemasukan Data Lapangan", secIntakeSub: "Pilih modul untuk merekod data",
-        tapFill: "Tekan Untuk Isi", closeForm: "Tutup", next5: "Simpan & Seterusnya (5)", submitIntake: "Hantar Rekod",
-        closePanel: "Tutup", searchBtn: "Cari", phSearch: "No. telinga, tatu, titisan atau kata kunci",
-        secQueryTitle: "Carian Dinamik Individu", secQuerySub: "Tekan jubin untuk buka carian & rajah",
-        secWarTitle: "Pengumpulan Maklumat Ladang (Graf + Jadual)", secWarSub: "Tekan jubin untuk lihat graf & laporan",
-        navBack: "Tutup Panel", navTop: "Ke Atas", noData: "Tiada rekod ditemui",
-        sentOk: "Berjaya dihantar", sentErr: "Gagal dihantar",
-        allFarms: "Semua Ladang", psFarm: "PS", gpFarm: "GP",
-        psWing: "Kawasan / Sayap", psRoom: "No. Rumah / Bilik",
-        slotNo: "Bilangan #", sowEar: "No. Telinga Induk", boarEar: "No. Telinga Pejantan",
-        breed: "Baka", date: "Tarikh", heatDate: "Tarikh Berahi", mateDate: "Tarikh Mengawan",
-        bornTotal: "Jumlah Lahir", bornAlive: "Anak Hidup", stillborn: "Lahir Mati",
-        mummy: "Mumia", weanCount: "Bilangan Cerai Susu", weanWt: "Berat Cerai Susu (kg)",
-        volMl: "Isipadu (cc/ml)", conc: "Kepekatan", motility: "Motiliti (%)", note: "Catatan",
-        fwMeterTab: "Meter Air & Bilangan Ternakan", fwFeedTab: "Makanan (Beg)",
-        tempAm: "Suhu Pagi (°C)", tempPm: "Suhu Petang (°C)", meterAm: "Meter 07:00", meterPm: "Meter 17:00",
-        customFeed: "Kod Makanan Lain", customBags: "Jumlah Beg",
-        sex: "Jantina", female: "Betina", male: "Jantan", wtKg: "Berat (kg)",
-        teatL: "Puting Kiri", teatR: "Puting Kanan",
-        backLen: "Panjang Belakang (cm)",
-        backHint: "Ukur dari pangkal telinga / belakang bahu ke pangkal ekor (bukan hujung ekor).",
-        legF: "Tinggi Kaki Depan (cm)", legR: "Tinggi Kaki Belakang (cm)", chestG: "Lilitan Dada (cm)",
-        traitNote: "Ciri Khas (Tulisan Tangan)",
-        pigletNoEar: "Anak babi belum bertanda telinga", drug: "Ubat", reason: "Sebab",
-        earOrSow: "No. Telinga Anak ATAU Induk", defCount: "Bilangan Cacat",
-        defHead: "Kepala", defTail: "Ekor", defVulva: "Vulva", defLeg: "Kaki", defOther: "Lain-lain",
-        saleEar: "No. Telinga Jualan", saleWt: "Berat (kg)",
-        svgSire: "Bapa", svgDam: "Ibu", svgSireWing: "Sayap Bapa (Kiri)", svgDamWing: "Sayap Ibu (Kanan)",
-        svgCenter: "Haiwan Dipilih", svgLinks: "Pautan", svgGen: "Gen",
-        chartTitle: "Ringkasan Graf Visual",
-        // Modules
-        m_gestation: "Mengawan & Berahi", m_farrowing: "Beranak & Cerai Susu", m_boar_semen: "Kutipan Mani Pejantan",
-        m_daily_fw: "Air & Makanan Harian", m_conformation: "Ukur Fizikal Pemilihan", m_treatment_mortality: "Rawatan & Kematian",
-        m_malformation_disease: "Kecacatan Hidup", m_exit_sales: "Jualan & Keluar",
-        // Query Tiles
-        q_sow: "Carian Induk", q_boar: "Carian Pejantan", q_semen: "Carian Mani", q_registry: "Rekod Induk",
-        q_farrow: "Beranak & Cerai Susu", q_mating_audit: "Semak Kahwin & Cacat", q_carcass: "Jejak Karkas",
-        q_tree_right: "Salasilah Kanan", q_butterfly: "Salasilah 2-Sisi", q_relation: "Peta Hubungan",
-        q_bloodline: "Ketulenan Asal", q_offspring: "Jejak Keturunan", q_blup: "Nilai BLUP & F",
-        // Analysis Tiles
-        a_wean_sel: "Pemilihan Mingguan", a_dynamics: "Dinamik 8W/12M", a_repro: "Pembiakan Induk",
-        a_breed: "Kemajuan Genetik", a_growth: "Keluk & WSI", a_semen: "Fisiologi Mani",
-        a_cross_def: "Audit Gen & Cacat", a_quota: "Kuota Ternakan", a_conserve: "Pemuliharaan", a_audit: "Log Audit",
-        // Headers
-        h_ear: "No. Telinga", h_breed: "Baka", h_sex: "Jantina", h_parity: "Kelahiran", h_mate: "Pejantan",
-        h_nba: "Anak Hidup", h_wean: "Cerai Susu", h_grade: "Gred", h_dod: "Keluar", h_cols: "Kutipan",
-        h_mated: "Dikahwinkan", h_far: "Beranak%", h_vit: "Motiliti%", h_vol: "Isipadu", h_score: "Skor",
-        h_status: "Status", h_date: "Tarikh", h_rest: "Hari Rehat", h_conc: "Kepekatan", h_tms: "TMS",
-        h_doses: "Dos", h_batch: "Kumpulan", h_tb: "Jum. Lahir", h_sb: "Lahir Mati", h_bwt: "Berat Lahir",
-        h_wwt: "Berat Cerai", h_sireLine: "Titisan Bapa", h_damLine: "Titisan Ibu", h_f: "F%", h_def: "Kecacatan",
-        h_tattoo: "Tatu", h_sire: "Bapa", h_dam: "Ibu", h_wt: "Berat", h_adg2: "ADG2",
-        h_yield: "Hasil%", h_blood: "Peratus Titisan Asal", h_gen: "Gen", h_source: "Sumber", h_detail: "Butiran"
+      ms: {
+        sync: "Segerak", exit: "Keluar", editOn: "Ubah Jubin", editDone: "Selesai",
+        editHint: "Seret jubin atau tukar saiz (1x1 / 2x1 / 2x2)",
+        guest: "Belum Masuk", farm: "Ladang", syncLoading: "Memuatkan...", syncReady: "Rekod",
+        syncWait: "Menunggu", syncUpdated: "Kemaskini", modeTxt: "Hab Ladang", queueLbl: "Barisan",
+        loginTitle: "Hab Ladang GLA", lblUser: "Nama", phUser: "Nama pekerja",
+        lblCode: "Kod", phCode: "Kod laluan", btnLogin: "Masuk",
+        errName: "Nama diperlukan", errCode: "Kod tidak sah",
+        secIntakeTitle: "Kemasukan", secQueryTitle: "Carian Individu", secWarTitle: "Maklumat Ladang",
+        closeForm: "Tutup", next5: "Simpan & +5", submitIntake: "Hantar", closePanel: "Tutup",
+        searchBtn: "Cari", phSearch: "No. telinga / tatu", navBack: "Tutup Panel", navTop: "Atas",
+        noData: "Tiada rekod", sentOk: "Dihantar", sentErr: "Gagal", allFarms: "Semua",
+        psWing: "Zon", psRoom: "Bilik", slotNo: "#", sowEar: "Telinga Induk", boarEar: "Telinga Pejantan",
+        date: "Tarikh", heatDate: "Berahi", mateDate: "Kahwin", bornTotal: "Jumlah", bornAlive: "Hidup",
+        stillborn: "Mati", mummy: "Mumia", weanCount: "Cerai", weanWt: "Berat kg",
+        volMl: "ml", motility: "Motiliti%", note: "Catatan", fwMeterTab: "Meter & Ternakan", fwFeedTab: "Beg Makanan",
+        tempAm: "Pagi °C", tempPm: "Petang °C", meterAm: "07:00", meterPm: "17:00",
+        customFeed: "Kod", customBags: "Beg", sex: "Jantina", female: "Betina", male: "Jantan",
+        breed: "Baka", wtKg: "kg", teatL: "Puting K", teatR: "Puting Ka", backLen: "Belakang cm",
+        backHint: "Pangkal telinga / bahu ke pangkal ekor.",
+        legF: "Kaki Depan", legR: "Kaki Belakang", chestG: "Dada cm", traitNote: "Ciri",
+        pigletNoEar: "Tiada tag telinga", drug: "Ubat", reason: "Sebab", earOrSow: "Anak ATAU Induk",
+        defCount: "Bilangan", defHead: "Kepala", defTail: "Ekor", defVulva: "Vulva", defLeg: "Kaki",
+        defOther: "Lain", saleEar: "Tag Jualan", saleWt: "kg",
+        m_gestation: "Kahwin", m_farrowing: "Beranak", m_boar_semen: "Mani", m_daily_fw: "Air & Makanan",
+        m_conformation: "Fizikal", m_treatment_mortality: "Rawatan", m_malformation_disease: "Cacat", m_exit_sales: "Keluar",
+        q_sow: "Induk", q_boar: "Pejantan", q_semen: "Mani", q_registry: "Rekod", q_farrow: "Beranak",
+        q_mating_audit: "Semak", q_carcass: "Karkas", q_tree_right: "Salasilah", q_butterfly: "Kupu-kupu",
+        q_relation: "Rangkaian", q_bloodline: "Asal", q_offspring: "Keturunan", q_blup: "BLUP",
+        a_wean_sel: "Pilihan", a_dynamics: "8W/12M", a_repro: "Pembiakan", a_breed: "Ranking",
+        a_growth: "Tumbesaran", a_semen: "Pagi/Ptng", a_cross_def: "Cacat", a_quota: "Kuota", a_conserve: "Asal", a_audit: "Log"
       },
       "zh-TW": {
-        home: "首頁", sync: "同步資料庫", exit: "離開", guest: "未登入", farm: "場域",
-        syncLoading: "資料庫：載入中...", syncReady: "筆數", syncWait: "更新：待同步",
-        syncUpdated: "更新", modeTxt: "現場作業系統", queueLbl: "已暫存",
-        loginTitle: "GLA 現場作業與資訊收集系統", lblUser: "操作人員姓名", phUser: "請輸入姓名",
-        lblCode: "密碼", phCode: "請輸入密碼", btnLogin: "進入系統",
-        errName: "請輸入操作人員姓名", errCode: "密碼錯誤",
-        secIntakeTitle: "現場資料採集", secIntakeSub: "點選模組開始填報",
-        tapFill: "點選填報", closeForm: "收合", next5: "暫存並下一組 5 頭", submitIntake: "送出紀錄",
-        closePanel: "收合", searchBtn: "查詢", phSearch: "輸入耳號、刺青碼、家族或關鍵字（留空可列清單）",
-        secQueryTitle: "個體動態查詢", secQuerySub: "點選動態磚開啟查詢與系譜圖",
-        secWarTitle: "全場資訊收集（圖表＋數據表）", secWarSub: "點選方塊檢視圖表與報表",
-        navBack: "收合面板", navTop: "回到頂部", noData: "查無符合條件的資料",
-        sentOk: "已成功送出", sentErr: "送出失敗",
-        allFarms: "全部場域", psFarm: "PS", gpFarm: "GP",
-        psWing: "區域", psRoom: "棟舍房號",
-        slotNo: "第", sowEar: "母豬耳號", boarEar: "公豬耳號",
-        breed: "品種", date: "日期", heatDate: "發情日期", mateDate: "配種日期",
-        bornTotal: "總產頭數", bornAlive: "活仔數", stillborn: "死胎數",
-        mummy: "黑胎數", weanCount: "離乳數", weanWt: "離乳窩重(kg)",
-        volMl: "精液量(cc/ml)", conc: "濃度", motility: "活力(%)", note: "備註",
-        fwMeterTab: "水錶與存欄頭數", fwFeedTab: "飼料包數",
-        tempAm: "上午溫度(°C)", tempPm: "下午溫度(°C)", meterAm: "07:00 水錶", meterPm: "17:00 水錶",
-        customFeed: "其他飼料料號", customBags: "包數",
-        sex: "性別", female: "母", male: "公", wtKg: "體重(kg)",
-        teatL: "左乳頭", teatR: "右乳頭",
-        backLen: "背長(cm)",
-        backHint: "標註：由耳根／肩胛後緣量至尾根（非尾尖）。",
-        legF: "前腿高(cm)", legR: "後腿高(cm)", chestG: "胸圍(cm)",
-        traitNote: "其他特殊性狀（手寫）",
-        pigletNoEar: "尚未打耳號仔豬", drug: "用藥", reason: "原因",
-        earOrSow: "仔豬耳號 或 母豬耳號", defCount: "異常頭數",
-        defHead: "頭部", defTail: "尾部", defVulva: "陰部", defLeg: "腳部", defOther: "其他",
-        saleEar: "出欄耳號", saleWt: "重量(kg)",
-        svgSire: "父本", svgDam: "母本", svgSireWing: "父系左翼", svgDamWing: "母系右翼",
-        svgCenter: "查詢個體", svgLinks: "關聯數", svgGen: "世代",
-        chartTitle: "視覺圖表摘要",
-        // Modules
-        m_gestation: "配種與發情", m_farrowing: "分娩與離乳", m_boar_semen: "公豬採精",
-        m_daily_fw: "每日水錶與飼料", m_conformation: "選種體型測定", m_treatment_mortality: "治療與死亡",
-        m_malformation_disease: "活體畸形異常", m_exit_sales: "離場與銷售",
-        // Query Tiles
-        q_sow: "查母豬", q_boar: "查公豬", q_semen: "查精蟲", q_registry: "配種完整主檔",
-        q_farrow: "產房分娩育成", q_mating_audit: "配種防呆與缺陷", q_carcass: "肉豬屠宰回溯",
-        q_tree_right: "向右展開血統書", q_butterfly: "雙翼蝴蝶拓撲樹", q_relation: "動態關係網交錯",
-        q_bloodline: "始祖血脈純度", q_offspring: "跨代留種追蹤", q_blup: "BLUP育種與近交",
-        // Analysis Tiles
-        a_wean_sel: "本週離乳挑豬", a_dynamics: "8週與12月動態", a_repro: "母豬繁殖與難產",
-        a_breed: "純種遺傳排行", a_growth: "生長曲線與WSI", a_semen: "精液生理與時段",
-        a_cross_def: "跨代進展與缺陷", a_quota: "存欄定額與配額", a_conserve: "始祖血脈防斷絕", a_audit: "操作軌跡日誌",
-        // Headers
-        h_ear: "耳號", h_breed: "品系", h_sex: "性別", h_parity: "胎次", h_mate: "配種公豬",
-        h_nba: "活仔", h_wean: "離乳", h_grade: "等級", h_dod: "離場", h_cols: "採精次",
-        h_mated: "配種數", h_far: "分娩率%", h_vit: "活力%", h_vol: "精液量", h_score: "評分",
-        h_status: "狀態", h_date: "日期", h_rest: "間隔天", h_conc: "濃度", h_tms: "有效精子",
-        h_doses: "瓶數", h_batch: "批次", h_tb: "總產", h_sb: "死胎", h_bwt: "初生重",
-        h_wwt: "離乳重", h_sireLine: "父系家族", h_damLine: "母系家族", h_f: "近交F%", h_def: "缺陷",
-        h_tattoo: "刺青碼", h_sire: "父本", h_dam: "母本", h_wt: "體重", h_adg2: "日增重",
-        h_yield: "得肉率%", h_blood: "始祖血脈比例", h_gen: "世代", h_source: "來源", h_detail: "明細"
+        sync: "同步", exit: "離開", editOn: "編排磚塊", editDone: "完成",
+        editHint: "可拖曳移動磚塊或切換尺寸（1x1 / 2x1 / 2x2）",
+        guest: "未登入", farm: "場域", syncLoading: "載入中...", syncReady: "筆數",
+        syncWait: "待同步", syncUpdated: "更新", modeTxt: "現場作業", queueLbl: "暫存",
+        loginTitle: "GLA 現場作業", lblUser: "姓名", phUser: "操作人員",
+        lblCode: "密碼", phCode: "密碼", btnLogin: "進入",
+        errName: "請輸入姓名", errCode: "密碼錯誤",
+        secIntakeTitle: "現場採集", secQueryTitle: "個體查詢", secWarTitle: "全場資訊",
+        closeForm: "收合", next5: "暫存＋5", submitIntake: "送出", closePanel: "收合",
+        searchBtn: "查詢", phSearch: "耳號 / 刺青 / 家族", navBack: "收合面板", navTop: "頂部",
+        noData: "無資料", sentOk: "已送出", sentErr: "失敗", allFarms: "全部",
+        psWing: "區域", psRoom: "房號", slotNo: "#", sowEar: "母豬耳號", boarEar: "公豬耳號",
+        date: "日期", heatDate: "發情", mateDate: "配種", bornTotal: "總產", bornAlive: "活仔",
+        stillborn: "死胎", mummy: "黑胎", weanCount: "離乳", weanWt: "窩重kg",
+        volMl: "ml", motility: "活力%", note: "備註", fwMeterTab: "水錶與頭數", fwFeedTab: "飼料包數",
+        tempAm: "早溫°C", tempPm: "午溫°C", meterAm: "07:00", meterPm: "17:00",
+        customFeed: "料號", customBags: "包數", sex: "性別", female: "母", male: "公",
+        breed: "品種", wtKg: "kg", teatL: "左乳", teatR: "右乳", backLen: "背長cm",
+        backHint: "耳根／肩胛後緣至尾根（非尾尖）。",
+        legF: "前腿高", legR: "後腿高", chestG: "胸圍cm", traitNote: "特殊性狀",
+        pigletNoEar: "未打耳號仔豬", drug: "用藥", reason: "原因", earOrSow: "仔豬 或 母豬",
+        defCount: "頭數", defHead: "頭", defTail: "尾", defVulva: "陰部", defLeg: "腳",
+        defOther: "其他", saleEar: "出欄耳號", saleWt: "kg",
+        m_gestation: "配種", m_farrowing: "分娩", m_boar_semen: "採精", m_daily_fw: "水錶飼料",
+        m_conformation: "體型", m_treatment_mortality: "治療", m_malformation_disease: "畸形", m_exit_sales: "離場",
+        q_sow: "母豬", q_boar: "公豬", q_semen: "精蟲", q_registry: "主檔", q_farrow: "產房",
+        q_mating_audit: "防呆", q_carcass: "屠宰", q_tree_right: "血統書", q_butterfly: "蝴蝶樹",
+        q_relation: "關係網", q_bloodline: "血脈", q_offspring: "留種", q_blup: "BLUP",
+        a_wean_sel: "挑豬", a_dynamics: "8W/12M", a_repro: "繁殖", a_breed: "排行",
+        a_growth: "生長", a_semen: "時段", a_cross_def: "缺陷", a_quota: "定額", a_conserve: "保育", a_audit: "日誌"
       }
     };
 
+    const ICONS = {
+      gestation: '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-13v8m-4-4h8"/>',
+      farrowing: '<path d="M4 17V9l8-5 8 5v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 19v-5h6v5"/>',
+      boar_semen: '<path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/>',
+      daily_fw: '<path d="M12 3c-4.5 5.2-7 8.4-7 11.5a7 7 0 0 0 14 0C19 11.4 16.5 8.2 12 3z"/>',
+      conformation: '<path d="M4 15h16M7 15V9l5-3 5 3v6M7 19v-4m10 4v-4"/>',
+      treatment_mortality: '<path d="M12 5v14M5 12h14"/>',
+      malformation_disease: '<circle cx="12" cy="12" r="8"/><path d="M9 9l6 6m0-6l-6 6"/>',
+      exit_sales: '<path d="M14 5l6 7-6 7M20 12H4"/>',
+      default: '<rect x="4" y="4" width="16" height="16" rx="2"/>'
+    };
+
+    const DEFAULT_INTAKE_TILES = [
+      { code: "gestation", color: "var(--t1)", size: "sz-2x1" },
+      { code: "farrowing", color: "var(--t4)", size: "sz-1x1" },
+      { code: "boar_semen", color: "var(--t5)", size: "sz-1x1" },
+      { code: "daily_fw", color: "var(--t2)", size: "sz-2x1" },
+      { code: "conformation", color: "var(--t3)", size: "sz-1x1" },
+      { code: "treatment_mortality", color: "var(--t6)", size: "sz-1x1" },
+      { code: "malformation_disease", color: "var(--t7)", size: "sz-1x1" },
+      { code: "exit_sales", color: "var(--t8)", size: "sz-1x1" }
+    ];
+
     const state = {
       lang: "en",
+      editMode: false,
       userName: "",
       auth: null,
       activeFarm: "PS",
@@ -554,12 +472,50 @@
       activeQueryKey: "",
       activeAnalysisKey: "",
       activeSubTabIdx: 0,
-      pedData: null
+      pedData: null,
+      dragCode: "",
+      intakeTiles: loadIntakeTiles()
     };
 
-    function tr(k) {
-      return (I18N[state.lang] && I18N[state.lang][k]) || I18N["en"][k] || k;
+    function loadIntakeTiles() {
+      try {
+        const raw = localStorage.getItem("gla_wp_tiles_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === DEFAULT_INTAKE_TILES.length) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_INTAKE_TILES.map(x => ({ ...x }));
     }
+
+    function saveIntakeTiles() {
+      try { localStorage.setItem("gla_wp_tiles_v1", JSON.stringify(state.intakeTiles)); } catch (e) {}
+    }
+
+    function setTheme(val) {
+      document.body.classList.remove("theme-blue", "theme-teal");
+      if (val === "blue") document.body.classList.add("theme-blue");
+      if (val === "teal") document.body.classList.add("theme-teal");
+      try { localStorage.setItem("gla_wp_theme", val); } catch (e) {}
+    }
+
+    function toggleEditLayout() {
+      state.editMode = !state.editMode;
+      document.body.classList.toggle("edit-layout", state.editMode);
+      renderWorkspace();
+    }
+
+    function cycleTileSize(code, ev) {
+      ev.stopPropagation();
+      const order = ["sz-1x1", "sz-2x1", "sz-2x2"];
+      const item = state.intakeTiles.find(t => t.code === code);
+      if (!item) return;
+      item.size = order[(order.indexOf(item.size) + 1) % order.length];
+      saveIntakeTiles();
+      renderWorkspace();
+    }
+
+    function tr(k) { return (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k; }
 
     function resolveAuth(rawPass) {
       const p = String(rawPass || "").trim().toLowerCase();
@@ -576,44 +532,37 @@
       state.lang = l;
       document.documentElement.lang = l;
       document.querySelectorAll(".pill-btn[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
-      applyLanguageToUI();
+      applyUI();
       if (state.activeQueryKey) executePedigreeTileSearch();
       if (state.activeAnalysisKey) renderAnalysisPanelContent();
     }
 
-    function applyLanguageToUI() {
-      document.getElementById("btnHome").textContent = tr("home");
+    function applyUI() {
       document.getElementById("btnSync").textContent = tr("sync");
       document.getElementById("btnExit").textContent = tr("exit");
+      document.getElementById("btnEditLayout").textContent = state.editMode ? tr("editDone") : tr("editOn");
+      document.getElementById("editHint").textContent = state.editMode ? tr("editHint") : "";
       document.getElementById("modeTxt").textContent = tr("modeTxt");
       document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: ${state.batchQueue.length}`;
-
       document.getElementById("loginTitle").textContent = tr("loginTitle");
       document.getElementById("lblUser").textContent = tr("lblUser");
       document.getElementById("inpUser").placeholder = tr("phUser");
       document.getElementById("lblCode").textContent = tr("lblCode");
       document.getElementById("inpCode").placeholder = tr("phCode");
       document.getElementById("btnLogin").textContent = tr("btnLogin");
-
       document.getElementById("secIntakeTitle").textContent = tr("secIntakeTitle");
-      document.getElementById("secIntakeSub").textContent = tr("secIntakeSub");
+      document.getElementById("secQueryTitle").textContent = tr("secQueryTitle");
+      document.getElementById("secWarTitle").textContent = tr("secWarTitle");
       document.getElementById("btnCloseIntake").textContent = tr("closeForm");
       document.getElementById("btnNextBatch").textContent = tr("next5");
       document.getElementById("btnSubmitIntake").textContent = tr("submitIntake");
-
-      document.getElementById("secQueryTitle").textContent = tr("secQueryTitle");
-      document.getElementById("secQuerySub").textContent = tr("secQuerySub");
       document.getElementById("btnCloseQuery").textContent = tr("closePanel");
       document.getElementById("inpPedSearch").placeholder = tr("phSearch");
       document.getElementById("btnRunQuery").textContent = tr("searchBtn");
-
-      document.getElementById("secWarTitle").textContent = tr("secWarTitle");
-      document.getElementById("secWarSub").textContent = tr("secWarSub");
       document.getElementById("btnCloseAnalysis").textContent = tr("closePanel");
       document.getElementById("btnNavBack").textContent = tr("navBack");
       document.getElementById("btnNavTop").textContent = tr("navTop");
-
-      updateSyncStatusLabels();
+      updateSyncLabels();
       if (!state.auth) {
         document.getElementById("roleTxt").textContent = tr("guest");
         document.getElementById("farmTxt").textContent = tr("farm");
@@ -622,27 +571,15 @@
       }
     }
 
-    function updateSyncStatusLabels() {
+    function updateSyncLabels() {
       const ds = state.pedData;
       if (!ds) {
         document.getElementById("syncCountTxt").textContent = tr("syncLoading");
         document.getElementById("syncTimeTxt").textContent = tr("syncWait");
       } else {
-        const cnt = (ds.pedigree || []).length;
-        document.getElementById("syncCountTxt").textContent = `${tr("syncReady")}: ${cnt}`;
+        document.getElementById("syncCountTxt").textContent = `${tr("syncReady")}: ${(ds.pedigree || []).length}`;
         document.getElementById("syncTimeTxt").textContent = `${tr("syncUpdated")}: ${ds.updated_at || "-"}`;
       }
-    }
-
-    function showLoader(msg) {
-      document.getElementById("loaderMsg").textContent = msg || tr("syncLoading");
-      document.getElementById("loaderBar").classList.remove("hidden");
-    }
-    function hideLoader() {
-      document.getElementById("loaderBar").classList.add("hidden");
-    }
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function doLogin() {
@@ -659,56 +596,45 @@
       document.getElementById("loginCard").classList.add("hidden");
       document.getElementById("appMain").classList.remove("hidden");
       renderWorkspace();
-      syncAllDatabases(true);
+      syncAllDatabases();
     }
 
     function doLogout() {
-      state.auth = null;
-      state.batchQueue = [];
-      state.activeMod = "";
-      state.activeQueryKey = "";
-      state.activeAnalysisKey = "";
+      state.auth = null; state.batchQueue = []; state.activeMod = ""; state.activeQueryKey = ""; state.activeAnalysisKey = "";
       document.getElementById("appMain").classList.add("hidden");
       document.getElementById("loginCard").classList.remove("hidden");
       document.getElementById("inpCode").value = "";
-      applyLanguageToUI();
+      applyUI();
     }
 
-    function switchFarmScope(f) {
-      state.activeFarm = f;
-      renderWorkspace();
-      if (state.activeQueryKey) executePedigreeTileSearch();
-    }
-
-    async function syncAllDatabases(silent = false) {
-      if (!silent) showLoader(tr("syncLoading"));
+    async function syncAllDatabases() {
       for (const u of APP_CFG.PEDIGREE_JSON_URLS) {
         try {
-          const res = await fetch(`${u}?t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) continue;
-          const j = await res.json();
+          const r = await fetch(`${u}?t=${Date.now()}`, { cache: "no-store" });
+          if (!r.ok) continue;
+          const j = await r.json();
           if (j && (j.pedigree || j.boar_info || j.carcass_sales)) {
             state.pedData = j;
-            updateSyncStatusLabels();
-            if (!silent) hideLoader();
+            updateSyncLabels();
             if (state.auth) renderWorkspace();
             return;
           }
         } catch (e) {}
       }
-      if (!silent) hideLoader();
-      updateSyncStatusLabels();
     }
 
     function filterByActiveFarm(list) {
       if (!Array.isArray(list)) return [];
       if (state.activeFarm === "ALL") return list;
       return list.filter(item => {
-        const site = String(item.farm_site || item.herd_tier || "").toUpperCase();
-        if (state.activeFarm === "GP") return site.includes("GP");
-        if (state.activeFarm === "PS") return !site.includes("GP");
-        return true;
+        const s = String(item.farm_site || item.herd_tier || "").toUpperCase();
+        return state.activeFarm === "GP" ? s.includes("GP") : !s.includes("GP");
       });
+    }
+
+    function svgIcon(code) {
+      const path = ICONS[code] || ICONS.default;
+      return `<svg class="wp-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
     }
 
     function renderWorkspace() {
@@ -716,102 +642,77 @@
       document.getElementById("roleTxt").textContent = state.userName;
       document.getElementById("farmTxt").textContent = `${tr("farm")}: ${state.activeFarm}`;
 
-      const fGroup = document.getElementById("farmSwitchGroup");
-      if (state.auth.farms.length > 1) {
-        fGroup.innerHTML = ["ALL", "PS", "GP"].map(f =>
-          `<button type="button" class="pill-btn ${state.activeFarm === f ? "active" : ""}" onclick="switchFarmScope('${f}')">${f === "ALL" ? tr("allFarms") : f}</button>`
-        ).join("");
-      } else {
-        fGroup.innerHTML = "";
-      }
+      const fs = document.getElementById("farmSwitchGroup");
+      fs.innerHTML = state.auth.farms.length > 1
+        ? ["ALL", "PS", "GP"].map(f => `<button type="button" class="pill-btn ${state.activeFarm === f ? "active" : ""}" onclick="state.activeFarm='${f}';renderWorkspace();">${f === "ALL" ? tr("allFarms") : f}</button>`).join("")
+        : "";
 
-      const intakeMods = [
-        { code: "gestation", badge: "MAT", cls: "c-blue" },
-        { code: "farrowing", badge: "FAR", cls: "c-green" },
-        { code: "boar_semen", badge: "SEM", cls: "c-purple" },
-        { code: "daily_fw", badge: "F/W", cls: "c-amber" },
-        { code: "conformation", badge: "SEL", cls: "c-teal" },
-        { code: "treatment_mortality", badge: "VET", cls: "c-rose" },
-        { code: "malformation_disease", badge: "DEF", cls: "c-orange" },
-        { code: "exit_sales", badge: "OUT", cls: "c-indigo" }
-      ];
-      document.getElementById("intakeModuleGrid").innerHTML = intakeMods.map(m => `
-        <div class="live-tile ${m.cls} ${state.activeMod === m.code ? "selected-tile" : ""}" onclick="openIntakeForm('${m.code}')">
-          <div class="t-top">
-            <div class="t-title">${tr("m_" + m.code)}</div>
-            <span class="t-badge">${m.badge}</span>
+      const grid = document.getElementById("intakeModuleGrid");
+      grid.innerHTML = state.intakeTiles.map(t => `
+        <div class="wp-tile ${t.size} ${state.activeMod === t.code ? "selected" : ""}" style="background:${t.color};"
+             draggable="${state.editMode}"
+             ondragstart="onDragStart('${t.code}')"
+             ondragover="event.preventDefault();this.classList.add('drag-over');"
+             ondragleave="this.classList.remove('drag-over');"
+             ondrop="onDropTile('${t.code}',event)"
+             onclick="openIntakeForm('${t.code}')">
+          <div class="wp-top">
+            ${svgIcon(t.code)}
+            <div class="wp-controls">
+              <button type="button" class="wp-ctrl-btn" onclick="cycleTileSize('${t.code}',event)">${t.size.replace("sz-","")}</button>
+            </div>
           </div>
-          <div>
-            <div class="t-metric">${tr("tapFill")}</div>
-            <div class="t-sub">${state.activeFarm}</div>
+          <div class="wp-bottom">
+            <div class="wp-title">${tr("m_" + t.code)}</div>
+            <div class="wp-metric">${state.activeFarm}</div>
           </div>
         </div>
       `).join("");
 
-      const laSec = document.getElementById("lookupAndAnalysisSection");
-      if (!state.auth.canInfo) {
-        laSec.classList.add("hidden");
-      } else {
-        laSec.classList.remove("hidden");
+      const la = document.getElementById("lookupAndAnalysisSection");
+      if (!state.auth.canInfo) { la.classList.add("hidden"); }
+      else {
+        la.classList.remove("hidden");
         const ds = state.pedData || {};
-        const pedList = filterByActiveFarm(ds.pedigree || []);
-        const sowCount = pedList.filter(p => p.sex === "FEMALE").length;
-        const boarCount = Object.keys(ds.boar_info || {}).length;
-        let semenCount = 0;
-        Object.values(ds.semen_logs || {}).forEach(arr => { semenCount += (arr || []).length; });
-        const carcassCount = (ds.carcass_sales || []).length;
-        const weanCount = (ds.weaning_selection || []).length;
-
-        const queryTiles = [
-          { key: "q_sow", badge: "SOW", metric: sowCount, cls: "c-rose" },
-          { key: "q_boar", badge: "BOAR", metric: boarCount, cls: "c-purple" },
-          { key: "q_semen", badge: "SEMEN", metric: semenCount, cls: "c-blue" },
-          { key: "q_registry", badge: "REG", metric: pedList.length, cls: "c-cyan" },
-          { key: "q_farrow", badge: "FAR", metric: sowCount, cls: "c-green" },
-          { key: "q_mating_audit", badge: "AUDIT", metric: "F%", cls: "c-amber" },
-          { key: "q_carcass", badge: "CARC", metric: carcassCount, cls: "c-pink" },
-          { key: "q_tree_right", badge: "TREE", metric: "G4→G1", cls: "c-teal" },
-          { key: "q_butterfly", badge: "2-SIDE", metric: "S⇄D", cls: "c-orange" },
-          { key: "q_relation", badge: "NET", metric: "Links", cls: "c-indigo" },
-          { key: "q_bloodline", badge: "LINE", metric: "%", cls: "c-lime" },
-          { key: "q_offspring", badge: "F1-F3", metric: "Progeny", cls: "c-slate" },
-          { key: "q_blup", badge: "BLUP", metric: "EBV/F", cls: "c-amber" }
+        const ped = filterByActiveFarm(ds.pedigree || []);
+        const qTiles = [
+          { k: "q_sow", c: "var(--t6)", s: "sz-1x1", v: ped.filter(p => p.sex === "FEMALE").length },
+          { k: "q_boar", c: "var(--t5)", s: "sz-1x1", v: Object.keys(ds.boar_info || {}).length },
+          { k: "q_semen", c: "var(--t1)", s: "sz-1x1", v: Object.values(ds.semen_logs || {}).reduce((a,b)=>a+(b||[]).length,0) },
+          { k: "q_registry", c: "var(--t2)", s: "sz-1x1", v: ped.length },
+          { k: "q_farrow", c: "var(--t4)", s: "sz-1x1", v: "FAR" },
+          { k: "q_mating_audit", c: "var(--t7)", s: "sz-1x1", v: "F%" },
+          { k: "q_carcass", c: "var(--t8)", s: "sz-1x1", v: (ds.carcass_sales || []).length },
+          { k: "q_tree_right", c: "var(--t3)", s: "sz-2x1", v: "G4→G1" },
+          { k: "q_butterfly", c: "var(--t5)", s: "sz-1x1", v: "S⇄D" },
+          { k: "q_relation", c: "var(--t1)", s: "sz-1x1", v: "NET" },
+          { k: "q_bloodline", c: "var(--t2)", s: "sz-1x1", v: "%" },
+          { k: "q_offspring", c: "var(--t4)", s: "sz-1x1", v: "F1-F3" },
+          { k: "q_blup", c: "var(--t6)", s: "sz-1x1", v: "EBV" }
         ];
-        document.getElementById("queryTilesGrid").innerHTML = queryTiles.map(t => `
-          <div class="live-tile ${t.cls} ${state.activeQueryKey === t.key ? "selected-tile" : ""}" onclick="openQueryTile('${t.key}')">
-            <div class="t-top">
-              <div class="t-title">${tr(t.key)}</div>
-              <span class="t-badge">${t.badge}</span>
-            </div>
-            <div>
-              <div class="t-metric">${t.metric}</div>
-              <div class="t-sub">${t.badge}</div>
-            </div>
+        document.getElementById("queryTilesGrid").innerHTML = qTiles.map(t => `
+          <div class="wp-tile ${t.s} ${state.activeQueryKey === t.k ? "selected" : ""}" style="background:${t.c};" onclick="openQueryTile('${t.k}')">
+            <div class="wp-top">${svgIcon("default")}<div class="wp-metric">${t.v}</div></div>
+            <div class="wp-bottom"><div class="wp-title">${tr(t.k)}</div></div>
           </div>
         `).join("");
 
-        const analysisTiles = [
-          { key: "a_wean_sel", badge: "WEAN", metric: weanCount, cls: "c-green", show: true },
-          { key: "a_dynamics", badge: "8W/12M", metric: "Trend", cls: "c-blue", show: true },
-          { key: "a_repro", badge: "REPRO", metric: "Parity", cls: "c-rose", show: true },
-          { key: "a_breed", badge: "RANK", metric: "L/Y/D", cls: "c-indigo", show: true },
-          { key: "a_growth", badge: "WSI", metric: "ADG", cls: "c-amber", show: true },
-          { key: "a_semen", badge: "AM/PM", metric: "Semen", cls: "c-purple", show: true },
-          { key: "a_cross_def", badge: "DEF", metric: "6 Types", cls: "c-orange", show: true },
-          { key: "a_quota", badge: "QUOTA", metric: "105/2000", cls: "c-teal", show: true },
-          { key: "a_conserve", badge: "LINE", metric: "<3", cls: "c-cyan", show: true },
-          { key: "a_audit", badge: "LOG", metric: "Audit", cls: "c-slate", show: state.auth.canAudit }
+        const aTiles = [
+          { k: "a_wean_sel", c: "var(--t4)", s: "sz-2x1", v: (ds.weaning_selection || []).length, show: true },
+          { k: "a_dynamics", c: "var(--t1)", s: "sz-1x1", v: "8W", show: true },
+          { k: "a_repro", c: "var(--t6)", s: "sz-1x1", v: "P", show: true },
+          { k: "a_breed", c: "var(--t5)", s: "sz-1x1", v: "LYD", show: true },
+          { k: "a_growth", c: "var(--t2)", s: "sz-1x1", v: "ADG", show: true },
+          { k: "a_semen", c: "var(--t3)", s: "sz-1x1", v: "AM/PM", show: true },
+          { k: "a_cross_def", c: "var(--t7)", s: "sz-1x1", v: "6", show: true },
+          { k: "a_quota", c: "var(--t8)", s: "sz-1x1", v: "105", show: true },
+          { k: "a_conserve", c: "var(--t1)", s: "sz-1x1", v: "<3", show: true },
+          { k: "a_audit", c: "var(--t5)", s: "sz-1x1", v: "LOG", show: state.auth.canAudit }
         ];
-        document.getElementById("analysisTilesGrid").innerHTML = analysisTiles.filter(x => x.show).map(t => `
-          <div class="live-tile ${t.cls} ${state.activeAnalysisKey === t.key ? "selected-tile" : ""}" onclick="openAnalysisTile('${t.key}')">
-            <div class="t-top">
-              <div class="t-title">${tr(t.key)}</div>
-              <span class="t-badge">${t.badge}</span>
-            </div>
-            <div>
-              <div class="t-metric">${t.metric}</div>
-              <div class="t-sub">${t.badge}</div>
-            </div>
+        document.getElementById("analysisTilesGrid").innerHTML = aTiles.filter(x => x.show).map(t => `
+          <div class="wp-tile ${t.s} ${state.activeAnalysisKey === t.k ? "selected" : ""}" style="background:${t.c};" onclick="openAnalysisTile('${t.k}')">
+            <div class="wp-top">${svgIcon("default")}<div class="wp-metric">${t.v}</div></div>
+            <div class="wp-bottom"><div class="wp-title">${tr(t.k)}</div></div>
           </div>
         `).join("");
       }
@@ -819,290 +720,81 @@
       if (state.activeMod) renderIntakeFormBody();
     }
 
+    function onDragStart(code) { state.dragCode = code; }
+    function onDropTile(targetCode, ev) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove("drag-over");
+      if (!state.dragCode || state.dragCode === targetCode) return;
+      const fromIdx = state.intakeTiles.findIndex(t => t.code === state.dragCode);
+      const toIdx = state.intakeTiles.findIndex(t => t.code === targetCode);
+      if (fromIdx < 0 || toIdx < 0) return;
+      const [moved] = state.intakeTiles.splice(fromIdx, 1);
+      state.intakeTiles.splice(toIdx, 0, moved);
+      state.dragCode = "";
+      saveIntakeTiles();
+      renderWorkspace();
+    }
+
     function openIntakeForm(code) {
-      state.activeMod = code;
-      state.batchQueue = [];
-      state.fwTab = "meter";
+      if (state.editMode) return;
+      state.activeMod = code; state.batchQueue = []; state.fwTab = "meter";
       document.getElementById("intakeMsg").classList.add("hidden");
       document.getElementById("intakeFormBox").classList.remove("hidden");
       document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: 0`;
       renderWorkspace();
     }
-
-    function closeIntakeForm() {
-      state.activeMod = "";
-      state.batchQueue = [];
-      document.getElementById("intakeFormBox").classList.add("hidden");
-      renderWorkspace();
-    }
+    function closeIntakeForm() { state.activeMod = ""; state.batchQueue = []; document.getElementById("intakeFormBox").classList.add("hidden"); renderWorkspace(); }
 
     function renderIntakeFormBody() {
-      const k = state.activeMod;
-      const today = new Date().toISOString().slice(0, 10);
+      const k = state.activeMod, today = new Date().toISOString().slice(0, 10);
       const isBatch5 = ["gestation", "farrowing", "boar_semen", "exit_sales"].includes(k);
       document.getElementById("btnNextBatch").classList.toggle("hidden", !isBatch5);
       document.getElementById("intakeFormTitle").textContent = `${state.activeFarm} · ${tr("m_" + k)}`;
-
       const psBox = document.getElementById("psExtraBox");
       if (state.activeFarm === "PS") {
         psBox.classList.remove("hidden");
-        psBox.innerHTML = `
-          <div><label class="lbl">${tr("psWing")}</label><input id="psWing" class="inp" /></div>
-          <div><label class="lbl">${tr("psRoom")}</label><input id="psRoom" class="inp" /></div>
-        `;
-      } else {
-        psBox.classList.add("hidden");
-        psBox.innerHTML = "";
-      }
+        psBox.innerHTML = `<div><label class="lbl">${tr("psWing")}</label><input id="psWing" class="inp"/></div><div><label class="lbl">${tr("psRoom")}</label><input id="psRoom" class="inp"/></div>`;
+      } else { psBox.classList.add("hidden"); psBox.innerHTML = ""; }
 
-      const area = document.getElementById("intakeFieldsArea");
-      const baseIdx = state.batchQueue.length * 5;
-
+      const area = document.getElementById("intakeFieldsArea"), baseIdx = state.batchQueue.length * 5;
       if (k === "gestation") {
-        area.innerHTML = [0,1,2,3,4].map(i => `
-          <div class="batch-item">
-            <div class="batch-head">${tr("slotNo")} ${baseIdx + i + 1}</div>
-            <div class="form-grid">
-              <div><label class="lbl">${tr("sowEar")}</label><input class="inp g_sow" /></div>
-              <div><label class="lbl">${tr("boarEar")}</label><input class="inp g_boar" /></div>
-              <div><label class="lbl">${tr("heatDate")}</label><input type="date" class="inp g_heat" value="${today}" /></div>
-              <div><label class="lbl">${tr("mateDate")}</label><input type="date" class="inp g_mate" value="${today}" /></div>
-            </div>
-          </div>
-        `).join("");
+        area.innerHTML = [0,1,2,3,4].map(i => `<div class="batch-item"><div class="batch-head">${tr("slotNo")} ${baseIdx+i+1}</div><div class="form-grid"><div><label class="lbl">${tr("sowEar")}</label><input class="inp g_sow"/></div><div><label class="lbl">${tr("boarEar")}</label><input class="inp g_boar"/></div><div><label class="lbl">${tr("heatDate")}</label><input type="date" class="inp g_heat" value="${today}"/></div><div><label class="lbl">${tr("mateDate")}</label><input type="date" class="inp g_mate" value="${today}"/></div></div></div>`).join("");
       } else if (k === "farrowing") {
-        area.innerHTML = [0,1,2,3,4].map(i => `
-          <div class="batch-item">
-            <div class="batch-head">${tr("slotNo")} ${baseIdx + i + 1}</div>
-            <div class="form-grid">
-              <div><label class="lbl">${tr("sowEar")}</label><input class="inp f_sow" /></div>
-              <div><label class="lbl">${tr("date")}</label><input type="date" class="inp f_date" value="${today}" /></div>
-              <div><label class="lbl">${tr("bornTotal")}</label><input type="number" class="inp f_tb" /></div>
-              <div><label class="lbl">${tr("bornAlive")}</label><input type="number" class="inp f_ba" /></div>
-              <div><label class="lbl">${tr("stillborn")}</label><input type="number" class="inp f_sb" /></div>
-              <div><label class="lbl">${tr("mummy")}</label><input type="number" class="inp f_mm" /></div>
-              <div><label class="lbl">${tr("weanCount")}</label><input type="number" class="inp f_wc" /></div>
-              <div><label class="lbl">${tr("weanWt")}</label><input type="number" step="0.1" class="inp f_ww" /></div>
-            </div>
-          </div>
-        `).join("");
+        area.innerHTML = [0,1,2,3,4].map(i => `<div class="batch-item"><div class="batch-head">${tr("slotNo")} ${baseIdx+i+1}</div><div class="form-grid"><div><label class="lbl">${tr("sowEar")}</label><input class="inp f_sow"/></div><div><label class="lbl">${tr("date")}</label><input type="date" class="inp f_date" value="${today}"/></div><div><label class="lbl">${tr("bornTotal")}</label><input type="number" class="inp f_tb"/></div><div><label class="lbl">${tr("bornAlive")}</label><input type="number" class="inp f_ba"/></div><div><label class="lbl">${tr("stillborn")}</label><input type="number" class="inp f_sb"/></div><div><label class="lbl">${tr("mummy")}</label><input type="number" class="inp f_mm"/></div><div><label class="lbl">${tr("weanCount")}</label><input type="number" class="inp f_wc"/></div><div><label class="lbl">${tr("weanWt")}</label><input type="number" step="0.1" class="inp f_ww"/></div></div></div>`).join("");
       } else if (k === "boar_semen") {
-        area.innerHTML = [0,1,2,3,4].map(i => `
-          <div class="batch-item">
-            <div class="batch-head">${tr("slotNo")} ${baseIdx + i + 1}</div>
-            <div class="form-grid">
-              <div><label class="lbl">${tr("boarEar")}</label><input class="inp b_ear" /></div>
-              <div><label class="lbl">${tr("date")}</label><input type="date" class="inp b_date" value="${today}" /></div>
-              <div><label class="lbl">${tr("volMl")}</label><input type="number" step="0.1" class="inp b_vol" /></div>
-              <div><label class="lbl">${tr("motility")}</label><input type="number" step="0.1" class="inp b_mot" /></div>
-            </div>
-          </div>
-        `).join("");
+        area.innerHTML = [0,1,2,3,4].map(i => `<div class="batch-item"><div class="batch-head">${tr("slotNo")} ${baseIdx+i+1}</div><div class="form-grid"><div><label class="lbl">${tr("boarEar")}</label><input class="inp b_ear"/></div><div><label class="lbl">${tr("date")}</label><input type="date" class="inp b_date" value="${today}"/></div><div><label class="lbl">${tr("volMl")}</label><input type="number" step="0.1" class="inp b_vol"/></div><div><label class="lbl">${tr("motility")}</label><input type="number" step="0.1" class="inp b_mot"/></div></div></div>`).join("");
       } else if (k === "daily_fw") {
         const codes = ["301","302","303","304","305","306","307","308"];
-        area.innerHTML = `
-          <div class="pill-group" style="margin-bottom:8px;">
-            <button type="button" class="pill-btn ${state.fwTab==='meter'?'active':''}" onclick="state.fwTab='meter';renderIntakeFormBody();">${tr("fwMeterTab")}</button>
-            <button type="button" class="pill-btn ${state.fwTab==='feed'?'active':''}" onclick="state.fwTab='feed';renderIntakeFormBody();">${tr("fwFeedTab")}</button>
-          </div>
-          <div class="form-grid">
-            <div><label class="lbl">${tr("date")}</label><input type="date" id="fw_date" class="inp" value="${today}" /></div>
-            <div><label class="lbl">${tr("tempAm")}</label><input type="number" step="0.1" id="fw_tam" class="inp" /></div>
-            <div><label class="lbl">${tr("tempPm")}</label><input type="number" step="0.1" id="fw_tpm" class="inp" /></div>
-          </div>
-          ${state.fwTab === "meter" ? `
-            <div class="form-grid">
-              <div><label class="lbl">${tr("meterAm")}</label><input type="number" step="0.01" id="fw_mam" class="inp" /></div>
-              <div><label class="lbl">${tr("meterPm")}</label><input type="number" step="0.01" id="fw_mpm" class="inp" /></div>
-              <div><label class="lbl">Gestation</label><input type="number" id="fw_h_gest" class="inp" /></div>
-              <div><label class="lbl">Farrowing</label><input type="number" id="fw_h_farr" class="inp" /></div>
-              <div><label class="lbl">Nursery</label><input type="number" id="fw_h_nurs" class="inp" /></div>
-              <div><label class="lbl">Boar</label><input type="number" id="fw_h_boar" class="inp" /></div>
-              <div><label class="lbl">Porker</label><input type="number" id="fw_h_pork" class="inp" /></div>
-            </div>
-          ` : `
-            <div class="form-grid">
-              ${codes.map(c => `<div><label class="lbl">${c}</label><input type="number" step="0.5" class="inp fw_bag" data-code="${c}" /></div>`).join("")}
-            </div>
-            <div class="form-grid">
-              ${[0,1,2,3].map(n => `
-                <div><label class="lbl">${tr("customFeed")} ${n+1}</label><input class="inp fw_ccode" /></div>
-                <div><label class="lbl">${tr("customBags")} ${n+1}</label><input type="number" step="0.5" class="inp fw_cbag" /></div>
-              `).join("")}
-            </div>
-          `}
-        `;
+        area.innerHTML = `<div class="pill-group" style="margin-bottom:8px;"><button type="button" class="pill-btn ${state.fwTab==='meter'?'active':''}" onclick="state.fwTab='meter';renderIntakeFormBody();">${tr("fwMeterTab")}</button><button type="button" class="pill-btn ${state.fwTab==='feed'?'active':''}" onclick="state.fwTab='feed';renderIntakeFormBody();">${tr("fwFeedTab")}</button></div><div class="form-grid"><div><label class="lbl">${tr("date")}</label><input type="date" id="fw_date" class="inp" value="${today}"/></div><div><label class="lbl">${tr("tempAm")}</label><input type="number" step="0.1" id="fw_tam" class="inp"/></div><div><label class="lbl">${tr("tempPm")}</label><input type="number" step="0.1" id="fw_tpm" class="inp"/></div></div>${state.fwTab==="meter"?`<div class="form-grid"><div><label class="lbl">${tr("meterAm")}</label><input type="number" step="0.01" id="fw_mam" class="inp"/></div><div><label class="lbl">${tr("meterPm")}</label><input type="number" step="0.01" id="fw_mpm" class="inp"/></div><div><label class="lbl">Gestation</label><input type="number" id="fw_h_gest" class="inp"/></div><div><label class="lbl">Farrowing</label><input type="number" id="fw_h_farr" class="inp"/></div><div><label class="lbl">Nursery</label><input type="number" id="fw_h_nurs" class="inp"/></div><div><label class="lbl">Boar</label><input type="number" id="fw_h_boar" class="inp"/></div><div><label class="lbl">Porker</label><input type="number" id="fw_h_pork" class="inp"/></div></div>`:`<div class="form-grid">${codes.map(c=>`<div><label class="lbl">${c}</label><input type="number" step="0.5" class="inp fw_bag" data-code="${c}"/></div>`).join("")}</div><div class="form-grid">${[0,1,2,3].map(n=>`<div><label class="lbl">${tr("customFeed")} ${n+1}</label><input class="inp fw_ccode"/></div><div><label class="lbl">${tr("customBags")} ${n+1}</label><input type="number" step="0.5" class="inp fw_cbag"/></div>`).join("")}</div>`}`;
       } else if (k === "conformation") {
-        area.innerHTML = `
-          <div class="form-grid">
-            <div><label class="lbl">${tr("sowEar")}</label><input id="c_ear" class="inp" /></div>
-            <div><label class="lbl">${tr("sex")}</label><select id="c_sex" class="sel"><option value="female">${tr("female")}</option><option value="male">${tr("male")}</option></select></div>
-            <div><label class="lbl">${tr("breed")}</label><input id="c_breed" class="inp" /></div>
-            <div><label class="lbl">${tr("date")}</label><input type="date" id="c_date" class="inp" value="${today}" /></div>
-            <div><label class="lbl">${tr("wtKg")}</label><input type="number" step="0.1" id="c_wt" class="inp" /></div>
-            <div><label class="lbl">${tr("teatL")}</label><input type="number" id="c_tl" class="inp" /></div>
-            <div><label class="lbl">${tr("teatR")}</label><input type="number" id="c_tr" class="inp" /></div>
-            <div><label class="lbl">${tr("chestG")}</label><input type="number" step="0.1" id="c_chest" class="inp" /></div>
-            <div><label class="lbl">${tr("legF")}</label><input type="number" step="0.1" id="c_lf" class="inp" /></div>
-            <div><label class="lbl">${tr("legR")}</label><input type="number" step="0.1" id="c_lr" class="inp" /></div>
-            <div>
-              <label class="lbl">${tr("backLen")}</label>
-              <input type="number" step="0.1" id="c_back" class="inp" />
-              <div class="hint">${tr("backHint")}</div>
-            </div>
-          </div>
-          <div style="margin-top:8px;">
-            <label class="lbl">${tr("traitNote")}</label>
-            <textarea id="c_note" class="txt" rows="2"></textarea>
-          </div>
-        `;
+        area.innerHTML = `<div class="form-grid"><div><label class="lbl">${tr("sowEar")}</label><input id="c_ear" class="inp"/></div><div><label class="lbl">${tr("sex")}</label><select id="c_sex" class="sel"><option value="female">${tr("female")}</option><option value="male">${tr("male")}</option></select></div><div><label class="lbl">${tr("breed")}</label><input id="c_breed" class="inp"/></div><div><label class="lbl">${tr("date")}</label><input type="date" id="c_date" class="inp" value="${today}"/></div><div><label class="lbl">${tr("wtKg")}</label><input type="number" step="0.1" id="c_wt" class="inp"/></div><div><label class="lbl">${tr("teatL")}</label><input type="number" id="c_tl" class="inp"/></div><div><label class="lbl">${tr("teatR")}</label><input type="number" id="c_tr" class="inp"/></div><div><label class="lbl">${tr("chestG")}</label><input type="number" step="0.1" id="c_chest" class="inp"/></div><div><label class="lbl">${tr("legF")}</label><input type="number" step="0.1" id="c_lf" class="inp"/></div><div><label class="lbl">${tr("legR")}</label><input type="number" step="0.1" id="c_lr" class="inp"/></div><div><label class="lbl">${tr("backLen")}</label><input type="number" step="0.1" id="c_back" class="inp"/><div class="hint">${tr("backHint")}</div></div></div><div style="margin-top:8px;"><label class="lbl">${tr("traitNote")}</label><textarea id="c_note" class="txt" rows="2"></textarea></div>`;
       } else if (k === "treatment_mortality") {
-        area.innerHTML = `
-          <div class="chk-row"><label class="chk-lbl"><input type="checkbox" id="v_nopiglet" /> ${tr("pigletNoEar")}</label></div>
-          ${[0,1,2].map(i => `
-            <div class="batch-item">
-              <div class="batch-head">${tr("slotNo")} ${i + 1}</div>
-              <div class="form-grid">
-                <div><label class="lbl">${tr("sowEar")}</label><input class="inp v_ear" /></div>
-                <div><label class="lbl">${tr("drug")}</label><input class="inp v_drug" /></div>
-                <div><label class="lbl">${tr("reason")}</label><input class="inp v_reason" /></div>
-                <div><label class="lbl">${tr("date")}</label><input type="date" class="inp v_date" value="${today}" /></div>
-              </div>
-            </div>
-          `).join("")}
-        `;
+        area.innerHTML = `<div class="chk-row"><label class="chk-lbl"><input type="checkbox" id="v_nopiglet"/> ${tr("pigletNoEar")}</label></div>`+[0,1,2].map(i=>`<div class="batch-item"><div class="batch-head">${tr("slotNo")} ${i+1}</div><div class="form-grid"><div><label class="lbl">${tr("sowEar")}</label><input class="inp v_ear"/></div><div><label class="lbl">${tr("drug")}</label><input class="inp v_drug"/></div><div><label class="lbl">${tr("reason")}</label><input class="inp v_reason"/></div><div><label class="lbl">${tr("date")}</label><input type="date" class="inp v_date" value="${today}"/></div></div></div>`).join("");
       } else if (k === "malformation_disease") {
-        area.innerHTML = `
-          <div class="form-grid">
-            <div><label class="lbl">${tr("earOrSow")}</label><input id="d_ear" class="inp" /></div>
-            <div><label class="lbl">${tr("defCount")}</label><input type="number" id="d_cnt" class="inp" /></div>
-            <div><label class="lbl">${tr("date")}</label><input type="date" id="d_date" class="inp" value="${today}" /></div>
-          </div>
-          <div class="chk-row">
-            <label class="chk-lbl"><input type="checkbox" class="d_chk" value="head" /> ${tr("defHead")}</label>
-            <label class="chk-lbl"><input type="checkbox" class="d_chk" value="tail" /> ${tr("defTail")}</label>
-            <label class="chk-lbl"><input type="checkbox" class="d_chk" value="vulva" /> ${tr("defVulva")}</label>
-            <label class="chk-lbl"><input type="checkbox" class="d_chk" value="leg" /> ${tr("defLeg")}</label>
-          </div>
-          <div style="margin-top:8px;">
-            <label class="lbl">${tr("defOther")}</label>
-            <input id="d_other" class="inp" />
-          </div>
-        `;
+        area.innerHTML = `<div class="form-grid"><div><label class="lbl">${tr("earOrSow")}</label><input id="d_ear" class="inp"/></div><div><label class="lbl">${tr("defCount")}</label><input type="number" id="d_cnt" class="inp"/></div><div><label class="lbl">${tr("date")}</label><input type="date" id="d_date" class="inp" value="${today}"/></div></div><div class="chk-row"><label class="chk-lbl"><input type="checkbox" class="d_chk" value="head"/> ${tr("defHead")}</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="tail"/> ${tr("defTail")}</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="vulva"/> ${tr("defVulva")}</label><label class="chk-lbl"><input type="checkbox" class="d_chk" value="leg"/> ${tr("defLeg")}</label></div><div style="margin-top:8px;"><label class="lbl">${tr("defOther")}</label><input id="d_other" class="inp"/></div>`;
       } else if (k === "exit_sales") {
-        area.innerHTML = [0,1,2,3,4].map(i => `
-          <div class="batch-item">
-            <div class="batch-head">${tr("slotNo")} ${baseIdx + i + 1}</div>
-            <div class="form-grid">
-              <div><label class="lbl">${tr("saleEar")}</label><input class="inp e_ear" /></div>
-              <div><label class="lbl">${tr("saleWt")}</label><input type="number" step="0.1" class="inp e_wt" /></div>
-              <div><label class="lbl">${tr("date")}</label><input type="date" class="inp e_date" value="${today}" /></div>
-              <div><label class="lbl">${tr("note")}</label><input class="inp e_note" /></div>
-            </div>
-          </div>
-        `).join("");
+        area.innerHTML = [0,1,2,3,4].map(i => `<div class="batch-item"><div class="batch-head">${tr("slotNo")} ${baseIdx+i+1}</div><div class="form-grid"><div><label class="lbl">${tr("saleEar")}</label><input class="inp e_ear"/></div><div><label class="lbl">${tr("saleWt")}</label><input type="number" step="0.1" class="inp e_wt"/></div><div><label class="lbl">${tr("date")}</label><input type="date" class="inp e_date" value="${today}"/></div><div><label class="lbl">${tr("note")}</label><input class="inp e_note"/></div></div></div>`).join("");
       }
     }
 
     function collectCurrentRows() {
       const k = state.activeMod, rows = [];
-      if (k === "gestation") {
-        document.querySelectorAll(".g_sow").forEach((el, i) => {
-          if (el.value.trim()) rows.push({
-            ear_tag: el.value.trim(),
-            service_boar_tag: document.querySelectorAll(".g_boar")[i].value.trim(),
-            heat_date: document.querySelectorAll(".g_heat")[i].value,
-            breeding_date: document.querySelectorAll(".g_mate")[i].value
-          });
-        });
-      } else if (k === "farrowing") {
-        document.querySelectorAll(".f_sow").forEach((el, i) => {
-          if (el.value.trim()) rows.push({
-            sow_ear_tag: el.value.trim(),
-            record_date: document.querySelectorAll(".f_date")[i].value,
-            total_born: document.querySelectorAll(".f_tb")[i].value,
-            born_alive: document.querySelectorAll(".f_ba")[i].value,
-            stillborn: document.querySelectorAll(".f_sb")[i].value,
-            mummified: document.querySelectorAll(".f_mm")[i].value,
-            weaned_count: document.querySelectorAll(".f_wc")[i].value,
-            wean_litter_wt_kg: document.querySelectorAll(".f_ww")[i].value
-          });
-        });
-      } else if (k === "boar_semen") {
-        document.querySelectorAll(".b_ear").forEach((el, i) => {
-          if (el.value.trim()) rows.push({
-            boar_ear_tag: el.value.trim(),
-            collection_date: document.querySelectorAll(".b_date")[i].value,
-            volume_ml: document.querySelectorAll(".b_vol")[i].value,
-            motility_pct: document.querySelectorAll(".b_mot")[i].value
-          });
-        });
-      } else if (k === "exit_sales") {
-        document.querySelectorAll(".e_ear").forEach((el, i) => {
-          if (el.value.trim()) rows.push({
-            ear_tags_list: el.value.trim(),
-            total_weight_kg: document.querySelectorAll(".e_wt")[i].value,
-            record_date: document.querySelectorAll(".e_date")[i].value,
-            brief_note: document.querySelectorAll(".e_note")[i].value
-          });
-        });
-      } else if (k === "daily_fw") {
-        const feeds = {};
-        document.querySelectorAll(".fw_bag").forEach(el => { if (el.value) feeds[el.dataset.code] = el.value; });
-        const custom = [];
-        document.querySelectorAll(".fw_ccode").forEach((el, i) => {
-          const bag = document.querySelectorAll(".fw_cbag")[i].value;
-          if (el.value.trim() || bag) custom.push({ code: el.value.trim(), bags: bag });
-        });
-        rows.push({
-          record_date: document.getElementById("fw_date")?.value || "",
-          temp_am_c: document.getElementById("fw_tam")?.value || "",
-          temp_pm_c: document.getElementById("fw_tpm")?.value || "",
-          water_meter_am: document.getElementById("fw_mam")?.value || "",
-          water_meter_pm: document.getElementById("fw_mpm")?.value || "",
-          head_stages: {
-            gest: document.getElementById("fw_h_gest")?.value || "",
-            farr: document.getElementById("fw_h_farr")?.value || "",
-            nurs: document.getElementById("fw_h_nurs")?.value || "",
-            boar: document.getElementById("fw_h_boar")?.value || "",
-            pork: document.getElementById("fw_h_pork")?.value || ""
-          },
-          feeds, custom
-        });
-      } else if (k === "conformation") {
-        rows.push({
-          ear_tag: document.getElementById("c_ear")?.value.trim() || "",
-          sex: document.getElementById("c_sex")?.value || "",
-          breed: document.getElementById("c_breed")?.value.trim() || "",
-          test_date: document.getElementById("c_date")?.value || "",
-          test_weight_kg: document.getElementById("c_wt")?.value || "",
-          left_teats: document.getElementById("c_tl")?.value || "",
-          right_teats: document.getElementById("c_tr")?.value || "",
-          chest_girth_cm: document.getElementById("c_chest")?.value || "",
-          front_leg_h: document.getElementById("c_lf")?.value || "",
-          rear_leg_h: document.getElementById("c_lr")?.value || "",
-          back_length_cm: document.getElementById("c_back")?.value || "",
-          special_traits: document.getElementById("c_note")?.value.trim() || ""
-        });
-      } else if (k === "treatment_mortality") {
+      if (k === "gestation") document.querySelectorAll(".g_sow").forEach((el,i)=>{ if(el.value.trim()) rows.push({ ear_tag:el.value.trim(), service_boar_tag:document.querySelectorAll(".g_boar")[i].value.trim(), heat_date:document.querySelectorAll(".g_heat")[i].value, breeding_date:document.querySelectorAll(".g_mate")[i].value }); });
+      else if (k === "farrowing") document.querySelectorAll(".f_sow").forEach((el,i)=>{ if(el.value.trim()) rows.push({ sow_ear_tag:el.value.trim(), record_date:document.querySelectorAll(".f_date")[i].value, total_born:document.querySelectorAll(".f_tb")[i].value, born_alive:document.querySelectorAll(".f_ba")[i].value, stillborn:document.querySelectorAll(".f_sb")[i].value, mummified:document.querySelectorAll(".f_mm")[i].value, weaned_count:document.querySelectorAll(".f_wc")[i].value, wean_litter_wt_kg:document.querySelectorAll(".f_ww")[i].value }); });
+      else if (k === "boar_semen") document.querySelectorAll(".b_ear").forEach((el,i)=>{ if(el.value.trim()) rows.push({ boar_ear_tag:el.value.trim(), collection_date:document.querySelectorAll(".b_date")[i].value, volume_ml:document.querySelectorAll(".b_vol")[i].value, motility_pct:document.querySelectorAll(".b_mot")[i].value }); });
+      else if (k === "exit_sales") document.querySelectorAll(".e_ear").forEach((el,i)=>{ if(el.value.trim()) rows.push({ ear_tags_list:el.value.trim(), total_weight_kg:document.querySelectorAll(".e_wt")[i].value, record_date:document.querySelectorAll(".e_date")[i].value, brief_note:document.querySelectorAll(".e_note")[i].value }); });
+      else if (k === "daily_fw") {
+        const feeds = {}; document.querySelectorAll(".fw_bag").forEach(el=>{ if(el.value) feeds[el.dataset.code]=el.value; });
+        const custom = []; document.querySelectorAll(".fw_ccode").forEach((el,i)=>{ const b=document.querySelectorAll(".fw_cbag")[i].value; if(el.value.trim()||b) custom.push({code:el.value.trim(),bags:b}); });
+        rows.push({ record_date:document.getElementById("fw_date")?.value||"", temp_am_c:document.getElementById("fw_tam")?.value||"", temp_pm_c:document.getElementById("fw_tpm")?.value||"", water_meter_am:document.getElementById("fw_mam")?.value||"", water_meter_pm:document.getElementById("fw_mpm")?.value||"", head_stages:{ gest:document.getElementById("fw_h_gest")?.value||"", farr:document.getElementById("fw_h_farr")?.value||"", nurs:document.getElementById("fw_h_nurs")?.value||"", boar:document.getElementById("fw_h_boar")?.value||"", pork:document.getElementById("fw_h_pork")?.value||"" }, feeds, custom });
+      } else if (k === "conformation") rows.push({ ear_tag:document.getElementById("c_ear")?.value.trim()||"", sex:document.getElementById("c_sex")?.value||"", breed:document.getElementById("c_breed")?.value.trim()||"", test_date:document.getElementById("c_date")?.value||"", test_weight_kg:document.getElementById("c_wt")?.value||"", left_teats:document.getElementById("c_tl")?.value||"", right_teats:document.getElementById("c_tr")?.value||"", chest_girth_cm:document.getElementById("c_chest")?.value||"", front_leg_h:document.getElementById("c_lf")?.value||"", rear_leg_h:document.getElementById("c_lr")?.value||"", back_length_cm:document.getElementById("c_back")?.value||"", special_traits:document.getElementById("c_note")?.value.trim()||"" });
+      else if (k === "treatment_mortality") {
         const noPig = Boolean(document.getElementById("v_nopiglet")?.checked);
-        document.querySelectorAll(".v_ear").forEach((el, i) => {
-          const ear = el.value.trim(), drug = document.querySelectorAll(".v_drug")[i].value.trim(), reason = document.querySelectorAll(".v_reason")[i].value.trim();
-          if (ear || drug || reason || noPig) rows.push({
-            ear_tags_list: ear, no_ear_tag_piglet: noPig, medication_option: drug, exit_reason: reason,
-            record_date: document.querySelectorAll(".v_date")[i].value
-          });
-        });
+        document.querySelectorAll(".v_ear").forEach((el,i)=>{ const ear=el.value.trim(),drug=document.querySelectorAll(".v_drug")[i].value.trim(),reason=document.querySelectorAll(".v_reason")[i].value.trim(); if(ear||drug||reason||noPig) rows.push({ ear_tags_list:ear,no_ear_tag_piglet:noPig,medication_option:drug,exit_reason:reason,record_date:document.querySelectorAll(".v_date")[i].value }); });
       } else if (k === "malformation_disease") {
-        const chks = [...document.querySelectorAll(".d_chk:checked")].map(x => x.value);
-        const other = document.getElementById("d_other")?.value.trim() || "";
-        if (other) chks.push(other);
-        rows.push({
-          ear_or_sow: document.getElementById("d_ear")?.value.trim() || "",
-          affected_count: document.getElementById("d_cnt")?.value || "",
-          record_date: document.getElementById("d_date")?.value || "",
-          selected_items: chks
-        });
+        const chks = [...document.querySelectorAll(".d_chk:checked")].map(x=>x.value);
+        const other = document.getElementById("d_other")?.value.trim()||""; if(other) chks.push(other);
+        rows.push({ ear_or_sow:document.getElementById("d_ear")?.value.trim()||"", affected_count:document.getElementById("d_cnt")?.value||"", record_date:document.getElementById("d_date")?.value||"", selected_items:chks });
       }
       return rows;
     }
@@ -1116,404 +808,120 @@
     async function submitFieldIntake() {
       const rows = state.batchQueue.concat(collectCurrentRows());
       const msgBox = document.getElementById("intakeMsg");
-      const payload = {
-        token: APP_CFG.API_TOKEN,
-        module: state.activeMod,
-        common: {
-          farm_mode: state.activeFarm,
-          wing: document.getElementById("psWing")?.value.trim() || "",
-          room: document.getElementById("psRoom")?.value.trim() || "",
-          batch: {}
-        },
-        records: rows.map(d => ({ data: d })),
-        meta: { worker_name: state.userName, role_level: state.auth.code, ui_lang: state.lang }
-      };
-      showLoader(tr("syncLoading"));
+      const payload = { token: APP_CFG.API_TOKEN, module: state.activeMod, common: { farm_mode: state.activeFarm, wing: document.getElementById("psWing")?.value.trim() || "", room: document.getElementById("psRoom")?.value.trim() || "", batch: {} }, records: rows.map(d => ({ data: d })), meta: { worker_name: state.userName, role_level: state.auth.code, ui_lang: state.lang } };
       try {
         const res = await fetch(APP_CFG.GAS_WEBAPP_URL, { method: "POST", body: JSON.stringify(payload) });
         const j = await res.json();
-        hideLoader();
         msgBox.className = j && j.ok ? "ok-box" : "err-box";
         msgBox.textContent = j && j.ok ? `${tr("sentOk")} (${j.rowId})` : `${tr("sentErr")}: ${(j && j.error) || ""}`;
         msgBox.classList.remove("hidden");
         state.batchQueue = [];
         document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: 0`;
       } catch (e) {
-        hideLoader();
-        msgBox.className = "err-box";
-        msgBox.textContent = `${tr("sentErr")}: ${e.message}`;
-        msgBox.classList.remove("hidden");
+        msgBox.className = "err-box"; msgBox.textContent = `${tr("sentErr")}: ${e.message}`; msgBox.classList.remove("hidden");
       }
     }
 
     function openQueryTile(key) {
-      state.activeQueryKey = key;
-      renderWorkspace();
+      state.activeQueryKey = key; renderWorkspace();
       const panel = document.getElementById("queryDetailPanel");
       panel.classList.remove("hidden");
       document.getElementById("qPanelTitle").textContent = tr(key);
-      document.getElementById("qPanelSub").textContent = state.activeFarm;
       executePedigreeTileSearch();
       panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-
-    function closeQueryPanel() {
-      document.getElementById("queryDetailPanel").classList.add("hidden");
-      state.activeQueryKey = "";
-      renderWorkspace();
-    }
+    function closeQueryPanel() { document.getElementById("queryDetailPanel").classList.add("hidden"); state.activeQueryKey = ""; renderWorkspace(); }
 
     function renderSvgTreeDiagram(mode, target, relatives) {
       const g1 = target.g1_nodes || {};
-      const sireRoot = target.g5_sire || target.g3_sire_line || "-";
-      const damRoot = target.g5_dam || target.g3_dam_line || "-";
-      const ss = target.ss_line || "-", sd = target.sd_line || "-", ds = target.ds_line || "-", dd = target.dd_line || "-";
-      const g1L = [g1.sss, g1.ssd, g1.sds, g1.sdd].filter(x => x && x !== "-").join(" / ") || "-";
-      const g1R = [g1.dss, g1.dsd, g1.dds, g1.ddd].filter(x => x && x !== "-").join(" / ") || "-";
-
+      const sire = target.g5_sire || target.g3_sire_line || "-", dam = target.g5_dam || target.g3_dam_line || "-";
+      const g1L = [g1.sss, g1.ssd, g1.sds, g1.sdd].filter(x => x && x !== "-").join("/") || "-";
+      const g1R = [g1.dss, g1.dsd, g1.dds, g1.ddd].filter(x => x && x !== "-").join("/") || "-";
       if (mode === "q_butterfly") {
-        return `
-          <div class="diagram-box">
-            <svg viewBox="0 0 820 270" width="100%" style="max-width:820px;height:auto;display:block;margin:0 auto;">
-              <line x1="210" y1="65" x2="365" y2="135" stroke="#2563eb" stroke-width="2.5" />
-              <line x1="210" y1="135" x2="365" y2="135" stroke="#3b82f6" stroke-width="2" />
-              <line x1="210" y1="205" x2="365" y2="135" stroke="#60a5fa" stroke-width="2" />
-              <line x1="455" y1="135" x2="610" y2="65" stroke="#e11d48" stroke-width="2.5" />
-              <line x1="455" y1="135" x2="610" y2="135" stroke="#f43f5e" stroke-width="2" />
-              <line x1="455" y1="135" x2="610" y2="205" stroke="#fb7185" stroke-width="2" />
-              <rect x="355" y="102" width="110" height="66" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" />
-              <text x="410" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">${target.ear}</text>
-              <text x="410" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">${target.breed} · ${target.grade}</text>
-              <text x="410" y="160" text-anchor="middle" font-size="10" fill="#15803d">F: ${target.inbreeding_f || "0"}</text>
-              <rect x="20" y="42" width="190" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
-              <text x="115" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">${tr("svgSire")}: ${sireRoot}</text>
-              <text x="115" y="76" text-anchor="middle" font-size="10" fill="#1d4ed8">SS: ${ss}</text>
-              <rect x="20" y="113" width="190" height="44" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8" />
-              <text x="115" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">SD: ${sd}</text>
-              <text x="115" y="147" text-anchor="middle" font-size="10" fill="#4338ca">${target.g3_sire_line || "-"}</text>
-              <rect x="20" y="184" width="190" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
-              <text x="115" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${tr("svgSireWing")}</text>
-              <text x="115" y="218" text-anchor="middle" font-size="10" fill="#475569">${g1L}</text>
-              <rect x="610" y="42" width="190" height="44" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" />
-              <text x="705" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">${tr("svgDam")}: ${damRoot}</text>
-              <text x="705" y="76" text-anchor="middle" font-size="10" fill="#be123c">DS: ${ds}</text>
-              <rect x="610" y="113" width="190" height="44" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.8" />
-              <text x="705" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#831843">DD: ${dd}</text>
-              <text x="705" y="147" text-anchor="middle" font-size="10" fill="#9d174d">${target.g3_dam_line || "-"}</text>
-              <rect x="610" y="184" width="190" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
-              <text x="705" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${tr("svgDamWing")}</text>
-              <text x="705" y="218" text-anchor="middle" font-size="10" fill="#475569">${g1R}</text>
-            </svg>
-          </div>
-        `;
+        return `<div class="diagram-box"><svg viewBox="0 0 820 220" width="100%" style="max-width:820px;height:auto;display:block;margin:0 auto;"><line x1="210" y1="60" x2="365" y2="115" stroke="#00a4ef" stroke-width="2.5"/><line x1="210" y1="165" x2="365" y2="115" stroke="#0078d7" stroke-width="2"/><line x1="455" y1="115" x2="610" y2="60" stroke="#107c10" stroke-width="2.5"/><line x1="455" y1="115" x2="610" y2="165" stroke="#008272" stroke-width="2"/><rect x="355" y="85" width="110" height="60" fill="#0078d7"/><text x="410" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${target.ear}</text><text x="410" y="130" text-anchor="middle" font-size="10" fill="#e0f2fe">${target.breed} · ${target.grade}</text><rect x="20" y="38" width="190" height="44" fill="#005a9e"/><text x="115" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${sire}</text><rect x="20" y="143" width="190" height="44" fill="#008272"/><text x="115" y="169" text-anchor="middle" font-size="10" fill="#fff">${g1L}</text><rect x="610" y="38" width="190" height="44" fill="#107c10"/><text x="705" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${dam}</text><rect x="610" y="143" width="190" height="44" fill="#5c2d91"/><text x="705" y="169" text-anchor="middle" font-size="10" fill="#fff">${g1R}</text></svg></div>`;
       }
-
       if (mode === "q_relation") {
-        const relNodes = (relatives || []).slice(0, 6);
-        const linesSvg = relNodes.map((_, idx) => `<line x1="210" y1="125" x2="470" y2="${38 + idx * 36}" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4,3" />`).join("");
-        const nodesSvg = relNodes.map((r, idx) => `
-          <rect x="470" y="${22 + idx * 36}" width="260" height="28" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
-          <text x="600" y="${40 + idx * 36}" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">${r.ear} (${r.breed}) · ${r.g3_sire_line || "-"} × ${r.g3_dam_line || "-"}</text>
-        `).join("");
-        return `
-          <div class="diagram-box">
-            <svg viewBox="0 0 760 ${Math.max(240, relNodes.length * 38 + 20)}" width="100%" style="max-width:760px;height:auto;display:block;margin:0 auto;">
-              ${linesSvg}
-              <rect x="30" y="92" width="180" height="66" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
-              <text x="120" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">${target.ear}</text>
-              <text x="120" y="138" text-anchor="middle" font-size="11" fill="#1d4ed8">${tr("svgLinks")}: ${relatives.length}</text>
-              ${nodesSvg}
-            </svg>
-          </div>
-        `;
+        const rel = (relatives || []).slice(0, 5);
+        return `<div class="diagram-box"><svg viewBox="0 0 740 ${Math.max(190, rel.length*38+20)}" width="100%" style="max-width:740px;height:auto;display:block;margin:0 auto;">${rel.map((r,i)=>`<line x1="190" y1="95" x2="450" y2="${34+i*36}" stroke="#00a4ef" stroke-width="2"/><rect x="450" y="${20+i*36}" width="260" height="28" fill="#5c2d91"/><text x="580" y="${38+i*36}" text-anchor="middle" font-size="11" fill="#fff">${r.ear} (${r.breed})</text>`).join("")}<rect x="20" y="65" width="170" height="60" fill="#0078d7"/><text x="105" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${target.ear}</text></svg></div>`;
       }
-
-      return `
-        <div class="diagram-box">
-          <svg viewBox="0 0 820 220" width="100%" style="max-width:820px;height:auto;display:block;margin:0 auto;">
-            <line x1="170" y1="110" x2="290" y2="65" stroke="#2563eb" stroke-width="2.2" />
-            <line x1="170" y1="110" x2="290" y2="155" stroke="#e11d48" stroke-width="2.2" />
-            <line x1="470" y1="65" x2="550" y2="45" stroke="#2563eb" stroke-width="1.8" />
-            <line x1="470" y1="65" x2="550" y2="88" stroke="#3b82f6" stroke-width="1.8" />
-            <line x1="470" y1="155" x2="550" y2="132" stroke="#e11d48" stroke-width="1.8" />
-            <line x1="470" y1="155" x2="550" y2="175" stroke="#f43f5e" stroke-width="1.8" />
-            <rect x="20" y="82" width="150" height="56" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2" />
-            <text x="95" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">${target.ear}</text>
-            <text x="95" y="124" text-anchor="middle" font-size="11" fill="#166534">${target.breed} · ${tr("svgGen")}${target.gen_num || 4}</text>
-            <rect x="290" y="42" width="180" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
-            <text x="380" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">${tr("svgSire")}: ${sireRoot}</text>
-            <rect x="290" y="134" width="180" height="44" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" />
-            <text x="380" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">${tr("svgDam")}: ${damRoot}</text>
-            <rect x="550" y="26" width="245" height="32" rx="6" fill="#eff6ff" stroke="#60a5fa" />
-            <text x="672" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">SS: ${ss} | G1: ${g1L}</text>
-            <rect x="550" y="72" width="245" height="32" rx="6" fill="#eff6ff" stroke="#93c5fd" />
-            <text x="672" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">SD: ${sd}</text>
-            <rect x="550" y="116" width="245" height="32" rx="6" fill="#fff1f2" stroke="#fda4af" />
-            <text x="672" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">DS: ${ds} | G1: ${g1R}</text>
-            <rect x="550" y="160" width="245" height="32" rx="6" fill="#fff1f2" stroke="#fecdd3" />
-            <text x="672" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">DD: ${dd}</text>
-          </svg>
-        </div>
-      `;
+      return `<div class="diagram-box"><svg viewBox="0 0 780 180" width="100%" style="max-width:780px;height:auto;display:block;margin:0 auto;"><line x1="160" y1="90" x2="290" y2="52" stroke="#00a4ef" stroke-width="2"/><line x1="160" y1="90" x2="290" y2="128" stroke="#107c10" stroke-width="2"/><rect x="20" y="62" width="140" height="56" fill="#0078d7"/><text x="90" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${target.ear}</text><rect x="290" y="30" width="190" height="44" fill="#005a9e"/><text x="385" y="56" text-anchor="middle" font-size="11" fill="#fff">${sire}</text><rect x="290" y="106" width="190" height="44" fill="#107c10"/><text x="385" y="132" text-anchor="middle" font-size="11" fill="#fff">${dam}</text></svg></div>`;
     }
 
     function renderSvgBarChart(rows) {
       if (!rows || rows.length < 2) return "";
-      const items = rows.slice(1, 10).map((r, idx) => {
-        const label = String(r[0] || `#${idx + 1}`).slice(0, 12);
-        let numVal = 0;
-        for (let c = 1; c < r.length; c++) {
-          const n = parseFloat(String(r[c] || "").replace(/[^\d.-]/g, ""));
-          if (!isNaN(n) && n > 0) { numVal = n; break; }
-        }
-        return { label, numVal };
+      const items = rows.slice(1, 9).map((r, i) => {
+        let v = 0;
+        for (let c = 1; c < r.length; c++) { const n = parseFloat(String(r[c] || "").replace(/[^\d.-]/g, "")); if (!isNaN(n) && n > 0) { v = n; break; } }
+        return { l: String(r[0] || `#${i+1}`).slice(0, 10), v };
       });
-      const maxVal = Math.max(1, ...items.map(x => x.numVal));
-      const palette = ["#2563eb", "#10b981", "#8b5cf6", "#f59e0b", "#ef4444", "#06b6d4", "#ec4899", "#6366f1", "#14b8a6"];
-      const bars = items.map((it, i) => {
-        const h = Math.max(8, Math.round((it.numVal / maxVal) * 115));
-        const x = 48 + i * 74, y = 158 - h, col = palette[i % palette.length];
-        return `<rect x="${x}" y="${y}" width="42" height="${h}" rx="5" fill="${col}" />
-          <text x="${x + 21}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${it.numVal}</text>
-          <text x="${x + 21}" y="175" text-anchor="middle" font-size="10" fill="#334155">${it.label}</text>`;
-      }).join("");
-      return `
-        <div class="chart-box">
-          <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">${tr("chartTitle")}</div>
-          <svg viewBox="0 0 ${Math.max(460, items.length * 78 + 60)} 190" width="100%" style="max-width:780px;height:auto;display:block;margin:0 auto;">
-            <line x1="36" y1="158" x2="${Math.max(440, items.length * 78 + 45)}" y2="158" stroke="#94a3b8" stroke-width="1.5" />
-            ${bars}
-          </svg>
-        </div>
-      `;
+      const max = Math.max(1, ...items.map(x => x.v));
+      const cols = ["#0078d7","#00a4ef","#107c10","#008272","#5c2d91","#d83b01","#2b88d8","#005a9e"];
+      return `<div class="chart-box"><svg viewBox="0 0 ${Math.max(420, items.length*68+40)} 150" width="100%" style="max-width:740px;height:auto;display:block;margin:0 auto;"><line x1="28" y1="122" x2="${items.length*68+32}" y2="122" stroke="#64748b"/><rect x="0" y="0" width="0" height="0"/>${items.map((it,i)=>{const h=Math.max(8,Math.round(it.v/max*90));return `<rect x="${38+i*66}" y="${122-h}" width="40" height="${h}" fill="${cols[i%cols.length]}"/><text x="${58+i*66}" y="${116-h}" text-anchor="middle" font-size="10" fill="#fff">${it.v}</text><text x="${58+i*66}" y="138" text-anchor="middle" font-size="9" fill="#cbd5e1">${it.l}</text>`;}).join("")}</svg></div>`;
     }
 
-    async function executePedigreeTileSearch() {
+    function executePedigreeTileSearch() {
       const kw = document.getElementById("inpPedSearch").value.trim().toUpperCase();
-      const ds = state.pedData || {};
-      const key = state.activeQueryKey;
-      const visArea = document.getElementById("qPanelVisualArea");
-      const tblArea = document.getElementById("qPanelTableArea");
-      const metaEl = document.getElementById("qPanelMeta");
-      visArea.innerHTML = "";
-      tblArea.innerHTML = "";
-
-      const pedList = filterByActiveFarm(ds.pedigree || []);
-      const boarList = Object.values(ds.boar_info || {});
-      const semenMap = ds.semen_logs || {};
-      const carcassList = ds.carcass_sales || [];
-
-      if (key === "q_sow") {
-        const hits = pedList.filter(p => p.sex === "FEMALE" && (!kw || JSON.stringify(p).toUpperCase().includes(kw)));
-        metaEl.textContent = `${hits.length}`;
-        drawCenteredTable(tblArea,
-          [tr("h_ear"), tr("h_breed"), tr("h_parity"), tr("h_mate"), tr("h_nba"), tr("h_wean"), tr("h_grade"), tr("h_dod")],
-          hits.slice(0, 100).map(p => [p.ear, p.breed, p.parity, p.mate, p.born_alive, p.weaning, p.grade, p.dod])
-        );
-      } else if (key === "q_boar") {
-        const hits = boarList.filter(b => !kw || JSON.stringify(b).toUpperCase().includes(kw));
-        metaEl.textContent = `${hits.length}`;
-        drawCenteredTable(tblArea,
-          [tr("h_ear"), tr("h_breed"), tr("h_grade"), tr("h_cols"), tr("h_mated"), tr("h_far"), tr("h_vit"), tr("h_vol"), tr("h_score"), tr("h_status")],
-          hits.slice(0, 100).map(b => [b.ear, b.breed, b.boar_grade || "-", b.collections, b.sows_mated, b.farrow_rate, b.avg_vitality, b.avg_vol, b.comp_score, b.status])
-        );
-      } else if (key === "q_semen") {
-        const flat = [];
-        Object.keys(semenMap).forEach(ear => (semenMap[ear] || []).forEach(l => flat.push({ ear, ...l })));
-        const hits = flat.filter(s => !kw || JSON.stringify(s).toUpperCase().includes(kw));
-        metaEl.textContent = `${hits.length}`;
-        drawCenteredTable(tblArea,
-          [tr("h_ear"), tr("h_date"), tr("h_rest"), tr("h_vol"), tr("h_conc"), tr("h_vit"), tr("h_tms"), tr("h_doses"), tr("h_far")],
-          hits.slice(0, 120).map(s => [s.ear, s.date, s.rest_days, s.vol, s.conc, s.vitality, s.tms, s.doses, s.farrow_rate])
-        );
-      } else if (key === "q_registry") {
-        const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
-        metaEl.textContent = `${hits.length}`;
-        drawCenteredTable(tblArea,
-          [tr("h_ear"), tr("h_breed"), tr("h_sex"), tr("h_parity"), tr("h_mate"), tr("h_date"), tr("h_grade"), tr("h_dod")],
-          hits.slice(0, 100).map(p => [p.ear, p.breed, p.sex, p.parity, p.mate, p.mating_date, p.grade, p.dod])
-        );
-      } else if (key === "q_farrow") {
-        const hits = pedList.filter(p => p.sex === "FEMALE" && (!kw || JSON.stringify(p).toUpperCase().includes(kw)));
-        metaEl.textContent = `${hits.length}`;
-        drawCenteredTable(tblArea,
-          [tr("h_ear"), tr("h_breed"), tr("h_parity"), tr("h_batch"), tr("h_tb"), tr("h_nba"), tr("h_sb"), tr("h_wean"), tr("h_bwt"), tr("h_wwt")],
-          hits.slice(0, 100).map(p => [p.ear, p.breed, p.parity, p.batch, p.total_born, p.born_alive, p.stillborn, p.weaning, p.birth_wt, p.wean_wt])
-        );
-      } else if (key === "q_mating_audit") {
-        const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
-        metaEl.textContent = `${hits.length}`;
-        drawCenteredTable(tblArea,
-          [tr("h_ear"), tr("h_breed"), tr("h_sireLine"), tr("h_damLine"), tr("h_f"), tr("h_grade"), tr("h_def")],
-          hits.slice(0, 100).map(p => [p.ear, p.breed, p.g3_sire_line || "-", p.g3_dam_line || "-", p.inbreeding_f || "0", p.grade,
-            (p.offspring_porkers || []).filter(x => x.defect && x.defect !== "正常").map(x => `${x.ear}:${x.defect}`).join(", ") || "-"])
-        );
-      } else if (key === "q_carcass") {
-        const hits = carcassList.filter(c => !kw || JSON.stringify(c).toUpperCase().includes(kw));
-        metaEl.textContent = `${hits.length}`;
-        drawCenteredTable(tblArea,
-          [tr("h_ear"), tr("h_tattoo"), tr("h_sire"), tr("h_dam"), tr("h_date"), tr("h_wt"), tr("h_adg2"), tr("h_yield"), tr("h_def")],
-          hits.slice(0, 100).map(c => [c.ear, c.tattoo, c.sire, c.dam, c.sale_date, c.wt, c.adg2, c.dr, (c.defects && c.defects.length) ? c.defects.join(", ") : "-"])
-        );
-      } else if (key === "q_tree_right" || key === "q_butterfly" || key === "q_relation") {
-        const target = pedList.find(p => kw && p.ear.toUpperCase() === kw) || pedList.find(p => !kw || p.ear.toUpperCase().includes(kw));
-        if (!target) { metaEl.textContent = tr("noData"); return; }
-        const relatives = pedList.filter(p => p.ear !== target.ear && (
-          (target.g3_sire_line && target.g3_sire_line !== "-" && p.g3_sire_line === target.g3_sire_line) ||
-          (target.g3_dam_line && target.g3_dam_line !== "-" && p.g3_dam_line === target.g3_dam_line)
-        ));
-        metaEl.textContent = `${target.ear} (${target.breed} · ${target.grade})`;
-        visArea.innerHTML = renderSvgTreeDiagram(key, target, relatives);
-        if (key === "q_relation") {
-          drawCenteredTable(tblArea,
-            [tr("h_ear"), tr("h_breed"), tr("h_sex"), tr("h_sireLine"), tr("h_damLine"), tr("h_grade")],
-            relatives.slice(0, 60).map(r => [r.ear, r.breed, r.sex, r.g3_sire_line, r.g3_dam_line, r.grade])
-          );
-        }
-      } else if (key === "q_bloodline") {
-        const bMap = ds.bloodline_map || {};
-        const ears = Object.keys(bMap).filter(e => !kw || e.toUpperCase().includes(kw));
-        metaEl.textContent = `${ears.length}`;
-        drawCenteredTable(tblArea,
-          [tr("h_ear"), tr("h_blood")],
-          ears.slice(0, 100).map(e => [e, Object.keys(bMap[e]).map(k => `${k}: ${(bMap[e][k] * 100).toFixed(1)}%`).join(" | ")])
-        );
-      } else if (key === "q_offspring") {
-        const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
-        metaEl.textContent = `${hits.length}`;
-        drawCenteredTable(tblArea,
-          [tr("h_ear"), tr("h_breed"), tr("h_sire"), tr("h_dam"), tr("h_gen"), tr("h_grade"), tr("h_dod")],
-          hits.slice(0, 100).map(p => [p.ear, p.breed, p.g5_sire || p.g3_sire_line || "-", p.g5_dam || p.g3_dam_line || "-", `G${p.gen_num || 4}`, p.grade, p.dod || "-"])
-        );
-      } else if (key === "q_blup") {
-        const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
-        metaEl.textContent = `${hits.length}`;
-        drawCenteredTable(tblArea,
-          [tr("h_ear"), tr("h_breed"), "EBV_NBA", "EBV_ADG2", "SPI", "MLI", "TSI", tr("h_f"), tr("h_grade")],
-          hits.slice(0, 100).map(p => [p.ear, p.breed, p.ebv_nba, p.ebv_adg2, p.spi, p.mli, p.tsi, p.inbreeding_f || "0", p.grade])
-        );
-      }
+      const ds = state.pedData || {}, key = state.activeQueryKey;
+      const ped = filterByActiveFarm(ds.pedigree || []);
+      const vis = document.getElementById("qPanelVisualArea"), tbl = document.getElementById("qPanelTableArea"), meta = document.getElementById("qPanelMeta");
+      vis.innerHTML = ""; tbl.innerHTML = "";
+      let headers = [], rows = [];
+      if (key === "q_sow") { headers = ["Ear","Breed","Parity","Grade"]; rows = ped.filter(p=>p.sex==="FEMALE"&&(!kw||JSON.stringify(p).toUpperCase().includes(kw))).slice(0,80).map(p=>[p.ear,p.breed,p.parity,p.grade]); }
+      else if (key === "q_boar") { headers = ["Ear","Breed","Rate%","Status"]; rows = Object.values(ds.boar_info||{}).filter(b=>!kw||JSON.stringify(b).toUpperCase().includes(kw)).slice(0,80).map(b=>[b.ear,b.breed,b.farrow_rate,b.status]); }
+      else if (key === "q_semen") { headers = ["Boar","Date","Vol","Vit%"]; Object.keys(ds.semen_logs||{}).forEach(e=>(ds.semen_logs[e]||[]).forEach(s=>{if(!kw||`${e} ${s.date}`.toUpperCase().includes(kw))rows.push([e,s.date,s.vol,s.vitality]);})); rows=rows.slice(0,80); }
+      else if (key === "q_carcass") { headers = ["Ear","Sire","Dam","Wt"]; rows = (ds.carcass_sales||[]).filter(c=>!kw||JSON.stringify(c).toUpperCase().includes(kw)).slice(0,80).map(c=>[c.ear,c.sire,c.dam,c.wt]); }
+      else if (["q_tree_right","q_butterfly","q_relation"].includes(key)) {
+        const target = ped.find(p=>kw&&p.ear.toUpperCase()===kw)||ped.find(p=>!kw||p.ear.toUpperCase().includes(kw));
+        if (!target) { meta.textContent = tr("noData"); return; }
+        const rel = ped.filter(p=>p.ear!==target.ear&&((target.g3_sire_line&&p.g3_sire_line===target.g3_sire_line)||(target.g3_dam_line&&p.g3_dam_line===target.g3_dam_line)));
+        meta.textContent = `${target.ear} (${target.breed})`; vis.innerHTML = renderSvgTreeDiagram(key, target, rel); return;
+      } else { headers = ["Ear","Breed","Grade","DOD"]; rows = ped.filter(p=>!kw||JSON.stringify(p).toUpperCase().includes(kw)).slice(0,80).map(p=>[p.ear,p.breed,p.grade,p.dod||"-"]); }
+      meta.textContent = `${rows.length}`;
+      drawCenteredTable(tbl, headers, rows);
     }
 
     function openAnalysisTile(key) {
-      state.activeAnalysisKey = key;
-      state.activeSubTabIdx = 0;
-      renderWorkspace();
+      state.activeAnalysisKey = key; state.activeSubTabIdx = 0; renderWorkspace();
       const panel = document.getElementById("analysisDetailPanel");
-      panel.classList.remove("hidden");
-      document.getElementById("aPanelTitle").textContent = tr(key);
-      document.getElementById("aPanelSub").textContent = state.activeFarm;
-      renderAnalysisPanelContent();
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      panel.classList.remove("hidden"); document.getElementById("aPanelTitle").textContent = tr(key);
+      renderAnalysisPanelContent(); panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-
-    function closeAnalysisPanel() {
-      document.getElementById("analysisDetailPanel").classList.add("hidden");
-      state.activeAnalysisKey = "";
-      renderWorkspace();
-    }
-
-    function switchAnalysisSubTab(idx) {
-      state.activeSubTabIdx = idx;
-      renderAnalysisPanelContent();
-    }
+    function closeAnalysisPanel() { document.getElementById("analysisDetailPanel").classList.add("hidden"); state.activeAnalysisKey = ""; renderWorkspace(); }
+    function switchAnalysisSubTab(i) { state.activeSubTabIdx = i; renderAnalysisPanelContent(); }
 
     function renderAnalysisPanelContent() {
-      const ds = state.pedData || {};
-      const key = state.activeAnalysisKey;
-      const subBox = document.getElementById("aPanelSubTabs");
-      const metaEl = document.getElementById("aPanelMeta");
-      const chartArea = document.getElementById("aPanelChartArea");
-      const tblArea = document.getElementById("aPanelTableArea");
-      subBox.innerHTML = ""; chartArea.innerHTML = ""; tblArea.innerHTML = "";
-
-      if (key === "a_wean_sel") {
-        const list = ds.weaning_selection || [];
-        const headers = ["Week", tr("h_batch"), tr("h_ear"), tr("h_damLine"), tr("h_breed"), tr("h_boar") || "Boar", "Plan", tr("h_nba"), tr("h_wean"), "Action"];
-        const rows = list.map(w => [w.week, w.batch, w.sow_ear, w.sow_family, w.breed, w.boar_ear, w.plan, w.nba, w.weaned, w.action]);
-        metaEl.textContent = `${list.length}`;
-        chartArea.innerHTML = renderSvgBarChart([headers].concat(rows));
-        drawCenteredTable(tblArea, headers, rows);
-      } else if (key === "a_dynamics") {
-        renderBlockGroup(ds.dynamics_tables || []);
-      } else if (key === "a_repro") {
-        renderBlockGroup((ds.analytics && ds.analytics.repro) || []);
-      } else if (key === "a_breed") {
-        renderBlockGroup((ds.analytics && ds.analytics.breed) || []);
-      } else if (key === "a_growth") {
-        renderBlockGroup((ds.analytics && ds.analytics.growth) || []);
-      } else if (key === "a_semen") {
-        renderBlockGroup((ds.analytics && ds.analytics.semen) || []);
-      } else if (key === "a_cross_def") {
-        renderBlockGroup((ds.analytics && ds.analytics.cross) || []);
-      } else if (key === "a_quota") {
-        const q = ds.quota_table || [];
-        metaEl.textContent = `${Math.max(0, q.length - 1)}`;
-        if (q.length >= 2) { chartArea.innerHTML = renderSvgBarChart(q); drawCenteredTable(tblArea, q[0], q.slice(1)); }
-        else tblArea.innerHTML = `<div class="err-box">${tr("noData")}</div>`;
-      } else if (key === "a_conserve") {
-        const c = ds.conservation_table || [];
-        metaEl.textContent = `${Math.max(0, c.length - 1)}`;
-        if (c.length >= 2) { chartArea.innerHTML = renderSvgBarChart(c); drawCenteredTable(tblArea, c[0], c.slice(1)); }
-        else tblArea.innerHTML = `<div class="ok-box">OK</div>`;
-      } else if (key === "a_audit") {
-        loadSecurityAuditLogs();
-      }
-    }
-
-    function renderBlockGroup(blocks) {
-      const subBox = document.getElementById("aPanelSubTabs");
-      const metaEl = document.getElementById("aPanelMeta");
-      const chartArea = document.getElementById("aPanelChartArea");
-      const tblArea = document.getElementById("aPanelTableArea");
-      if (!blocks || !blocks.length) { metaEl.textContent = tr("noData"); return; }
+      const ds = state.pedData || {}, key = state.activeAnalysisKey;
+      const sub = document.getElementById("aPanelSubTabs"), ch = document.getElementById("aPanelChartArea"), tbl = document.getElementById("aPanelTableArea"), meta = document.getElementById("aPanelMeta");
+      sub.innerHTML = ""; ch.innerHTML = ""; tbl.innerHTML = "";
+      let blocks = [];
+      if (key === "a_wean_sel") { const rows = (ds.weaning_selection||[]).map(w=>[w.week,w.sow_ear,w.nba,w.weaned,w.action]); blocks = [{ cleanTitle: tr(key), rows: [["Week","Sow","NBA","Wean","Action"]].concat(rows) }]; }
+      else if (key === "a_dynamics") blocks = ds.dynamics_tables || [];
+      else if (key === "a_quota") { const q = ds.quota_table || []; if (q.length>=2) blocks = [{ cleanTitle: tr(key), rows: q }]; }
+      else if (key === "a_conserve") { const c = ds.conservation_table || []; if (c.length>=2) blocks = [{ cleanTitle: tr(key), rows: c }]; }
+      else if (ds.analytics) { const map = { a_repro:"repro", a_breed:"breed", a_growth:"growth", a_semen:"semen", a_cross_def:"cross" }; blocks = ds.analytics[map[key]] || []; }
+      if (!blocks.length) { meta.textContent = tr("noData"); return; }
       const idx = Math.min(state.activeSubTabIdx, blocks.length - 1);
-      subBox.innerHTML = blocks.map((b, i) => `<button type="button" class="pill-btn ${i === idx ? "active" : ""}" onclick="switchAnalysisSubTab(${i})">${b.cleanTitle || b.rawTitle || ("#" + (i + 1))}</button>`).join("");
-      const cur = blocks[idx];
-      metaEl.textContent = cur.cleanTitle || cur.rawTitle || "";
-      if (cur.rows && cur.rows.length >= 2) {
-        chartArea.innerHTML = renderSvgBarChart(cur.rows);
-        drawCenteredTable(tblArea, cur.rows[0], cur.rows.slice(1));
-      }
-    }
-
-    async function loadSecurityAuditLogs() {
-      const tblArea = document.getElementById("aPanelTableArea");
-      showLoader(tr("syncLoading"));
-      try {
-        const u = `${APP_CFG.GAS_WEBAPP_URL}?action=telemetry_read&token=${encodeURIComponent(APP_CFG.API_TOKEN)}&pass=${encodeURIComponent(state.auth.code)}`;
-        const r = await fetch(u);
-        const j = await r.json();
-        hideLoader();
-        if (j && j.ok && j.data) drawCenteredTable(tblArea, j.data.headers || [], j.data.rows || []);
-        else tblArea.innerHTML = `<div class="err-box">${(j && j.error) || tr("noData")}</div>`;
-      } catch (e) {
-        hideLoader();
-        tblArea.innerHTML = `<div class="err-box">${e.message}</div>`;
-      }
+      sub.innerHTML = blocks.map((b,i)=>`<button type="button" class="pill-btn ${i===idx?"active":""}" onclick="switchAnalysisSubTab(${i})">${b.cleanTitle||b.rawTitle||("#"+(i+1))}</button>`).join("");
+      const cur = blocks[idx]; meta.textContent = cur.cleanTitle || "";
+      if (cur.rows && cur.rows.length >= 2) { ch.innerHTML = renderSvgBarChart(cur.rows); drawCenteredTable(tbl, cur.rows[0], cur.rows.slice(1)); }
     }
 
     function drawCenteredTable(container, headers, rows) {
       if (!rows || !rows.length) { container.innerHTML = `<div class="err-box">${tr("noData")}</div>`; return; }
-      const ths = headers.map(h => `<th>${h}</th>`).join("");
-      const trs = rows.map(r => `<tr>${r.map(v => `<td>${v === undefined || v === null || v === "" ? "-" : v}</td>`).join("")}</tr>`).join("");
-      container.innerHTML = `<div class="tbl-wrap"><table class="q-tbl"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+      container.innerHTML = `<div class="tbl-wrap"><table class="q-tbl"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c??"-"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
 
-    function closeAllPanels() {
-      closeIntakeForm();
-      closeQueryPanel();
-      closeAnalysisPanel();
-    }
+    function closeAllPanels() { closeIntakeForm(); closeQueryPanel(); closeAnalysisPanel(); }
 
     setInterval(() => {
-      const now = new Date(), pad = n => String(n).padStart(2, "0");
-      document.getElementById("clockTxt").textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-      document.getElementById("dateTxt").textContent = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const n = new Date(), p = x => String(x).padStart(2, "0");
+      document.getElementById("clockTxt").textContent = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
+      document.getElementById("dateTxt").textContent = `${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}`;
     }, 1000);
 
-    applyLanguageToUI();
-    syncAllDatabases(true);
+    try { const savedTheme = localStorage.getItem("gla_wp_theme") || "metro"; document.getElementById("themeSel").value = savedTheme; setTheme(savedTheme); } catch (e) {}
+    applyUI();
+    syncAllDatabases();
   </script>
 </body>
 </html>
