@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f1f5f9" />
-  <title>🐷 GLA-全場動態採集與育種戰情系統 · Field Data Intake & Pedigree Hub</title>
+  <title>GLA Field Operations & Information Hub</title>
   <style>
     :root {
       --bg: #f1f5f9;
       --card: #ffffff;
-      --fg: #1e293b;
-      --muted: #64748b;
+      --fg: #0f172a;
+      --muted: #475569;
       --line: #cbd5e1;
-      --primary: #2563eb;
       --t-blue: #dbeafe; --t-blue-b: #60a5fa;
       --t-green: #dcfce7; --t-green-b: #4ade80;
       --t-purple: #ede9fe; --t-purple-b: #a78bfa;
@@ -49,13 +48,13 @@
 
     .pill-btn {
       border: 1px solid var(--line); background: #ffffff; color: var(--fg);
-      border-radius: 10px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .pill-btn.active { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
 
     .exit-btn {
       border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c;
-      border-radius: 10px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     .status-grid {
@@ -65,13 +64,13 @@
       .status-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
-    .st-box { border-radius: 12px; padding: 8px 11px; border: 1px solid rgba(30, 41, 59, 0.12); background: #ffffff; }
+    .st-box { border-radius: 12px; padding: 8px 11px; border: 1px solid rgba(15, 23, 42, 0.12); background: #ffffff; }
     .st-time { background: #e0f2fe; }
     .st-role { background: #ede9fe; }
     .st-sync { background: #fef9c3; }
     .st-mode { background: #dcfce7; }
 
-    .st-main { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .st-main { font-size: 14px; font-weight: 800; color: #0f172a; }
     .st-sub { font-size: 11px; color: #475569; margin-top: 2px; }
 
     .live-loader {
@@ -91,22 +90,23 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
-    .login-card { max-width: 420px; margin: 20px auto; }
+    .login-card { max-width: 420px; margin: 24px auto; }
 
-    .lbl { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
-    .inp, .sel {
+    .lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .inp, .sel, .txt {
       width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
-      font-size: 13px; background: #ffffff; color: #1e293b;
+      font-size: 13px; background: #ffffff; color: #0f172a;
     }
 
     .btn-primary {
       width: 100%; margin-top: 10px; padding: 10px; border-radius: 11px;
       border: 1px solid #2563eb; background: #dbeafe; color: #1e3a8a;
-      font-size: 14px; font-weight: 700; cursor: pointer;
+      font-size: 14px; font-weight: 800; cursor: pointer;
     }
     .btn-sec {
       padding: 6px 11px; border-radius: 9px; border: 1px solid var(--line);
-      background: #ffffff; color: #1e293b; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: #ffffff; color: #0f172a; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     .sec-header {
@@ -160,7 +160,13 @@
       .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    /* 僅標題列向下置中＋自動斷行，其餘所有內容與數字全部置中 */
+    .batch-item { padding: 10px 0; border-bottom: 1.5px dashed #94a3b8; }
+    .batch-item:last-child { border-bottom: none; }
+    .batch-head { font-size: 12px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
+    .chk-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .chk-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; }
+
+    /* Table headers aligned bottom & wrap, all cell content centered */
     .tbl-wrap {
       overflow-x: auto; border: 1px solid var(--line); border-radius: 10px;
       background: #ffffff; margin-top: 8px; max-height: 460px;
@@ -177,23 +183,18 @@
       text-align: center; vertical-align: middle; color: #1e293b;
     }
 
-    .diagram-box {
-      margin-top: 8px; padding: 10px; border: 1px solid var(--line);
-      border-radius: 12px; background: #f8fafc; overflow-x: auto;
-    }
-
-    .chart-box {
+    .diagram-box, .chart-box {
       margin-top: 8px; padding: 10px; border: 1px solid var(--line);
       border-radius: 12px; background: #f8fafc; overflow-x: auto;
     }
 
     .err-box {
       margin-top: 8px; padding: 8px 10px; border-radius: 10px;
-      background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; font-size: 12px; font-weight: 600;
+      background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; font-size: 12px; font-weight: 700;
     }
     .ok-box {
       margin-top: 8px; padding: 8px 10px; border-radius: 10px;
-      background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-size: 12px; font-weight: 600;
+      background: #f0fdf4; border: 1px solid #86efac; color: #166534; font-size: 12px; font-weight: 700;
     }
 
     .bottom-nav {
@@ -203,7 +204,7 @@
     }
     .nav-btn {
       flex: 1; border-radius: 10px; border: 1px solid var(--line);
-      background: #ffffff; color: #1e293b; font-size: 13px; font-weight: 700; cursor: pointer;
+      background: #ffffff; color: #0f172a; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
     .hidden { display: none !important; }
@@ -213,15 +214,15 @@
   <div class="wrap">
     <div class="top-bar">
       <div class="pill-group">
-        <button type="button" class="pill-btn" id="btnHome" onclick="scrollToTop()">首頁</button>
-        <button type="button" class="pill-btn active" data-lang="zh-TW" onclick="setLang('zh-TW')">中文</button>
-        <button type="button" class="pill-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="pill-btn" id="btnHome" onclick="scrollToTop()"></button>
+        <button type="button" class="pill-btn active" data-lang="en" onclick="setLang('en')">EN</button>
         <button type="button" class="pill-btn" data-lang="ms" onclick="setLang('ms')">BM</button>
+        <button type="button" class="pill-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">中文</button>
       </div>
       <div class="pill-group">
         <div id="farmSwitchGroup" class="pill-group"></div>
-        <button type="button" class="pill-btn" id="btnSync" onclick="syncAllDatabases(false)">同步資料庫</button>
-        <button type="button" class="exit-btn" id="btnExit" onclick="doLogout()">離開</button>
+        <button type="button" class="pill-btn" id="btnSync" onclick="syncAllDatabases(false)"></button>
+        <button type="button" class="exit-btn" id="btnExit" onclick="doLogout()"></button>
       </div>
     </div>
 
@@ -231,97 +232,71 @@
         <div class="st-sub" id="dateTxt">----/--/--</div>
       </div>
       <div class="st-box st-role">
-        <div class="st-main" id="roleTxt">未登入</div>
-        <div class="st-sub" id="farmTxt">場域</div>
+        <div class="st-main" id="roleTxt">-</div>
+        <div class="st-sub" id="farmTxt">-</div>
       </div>
       <div class="st-box st-sync">
-        <div class="st-main" id="syncCountTxt">育種資料庫：載入中</div>
-        <div class="st-sub" id="syncTimeTxt">更新時間：待同步</div>
+        <div class="st-main" id="syncCountTxt">-</div>
+        <div class="st-sub" id="syncTimeTxt">-</div>
       </div>
       <div class="st-box st-mode">
-        <div class="st-main" id="modeTxt">全場採集 × 戰情查詢</div>
-        <div class="st-sub" id="apiStateTxt">GAS 與 JSON 雙軌連線</div>
+        <div class="st-main" id="modeTxt">-</div>
+        <div class="st-sub" id="queueTxt">0</div>
       </div>
     </div>
 
     <div id="loaderBar" class="live-loader hidden">
       <div class="spin-ring"></div>
-      <span id="loaderMsg">正在讀取資料庫...</span>
+      <span id="loaderMsg">Loading...</span>
     </div>
 
-    <!-- 登入卡片 -->
+    <!-- Login Card -->
     <section id="loginCard" class="card login-card">
-      <div style="font-size:16px; font-weight:800; margin-bottom:10px; color:#0f172a;" id="loginTitle">🐷 GLA-全場動態採集與育種戰情系統</div>
+      <div style="font-size:16px; font-weight:800; margin-bottom:10px; color:#0f172a;" id="loginTitle"></div>
       <div style="margin-bottom:8px;">
-        <label class="lbl" for="inpUser" id="lblUser">操作人員姓名</label>
+        <label class="lbl" for="inpUser" id="lblUser"></label>
         <input type="text" id="inpUser" class="inp" />
       </div>
       <div style="margin-bottom:8px;">
-        <label class="lbl" for="inpCode" id="lblCode">權限密碼</label>
+        <label class="lbl" for="inpCode" id="lblCode"></label>
         <input type="password" id="inpCode" class="inp" onkeydown="if(event.key==='Enter') doLogin();" />
       </div>
-      <button type="button" class="btn-primary" id="btnLogin" onclick="doLogin()">確認進入</button>
+      <button type="button" class="btn-primary" id="btnLogin" onclick="doLogin()"></button>
       <div id="loginErr" class="err-box hidden"></div>
     </section>
 
-    <!-- 登入後主畫面 -->
+    <!-- Main App -->
     <main id="appMain" class="hidden">
 
-      <!-- 區塊一：現場資料採集 -->
+      <!-- Section 1: Field Data Intake -->
       <div class="sec-header">
-        <span id="secIntakeTitle">📝 現場動態資料採集</span>
-        <span style="font-size:12px; color:#64748b;" id="secIntakeSub">直接寫入《全場動態採集資料庫》</span>
+        <span id="secIntakeTitle"></span>
+        <span style="font-size:12px; color:#64748b;" id="secIntakeSub"></span>
       </div>
 
       <div class="card">
-        <div class="form-grid">
-          <div>
-            <label class="lbl" id="lblFarmMode">場域模式</label>
-            <select id="fFarmMode" class="sel">
-              <option value="PS">PS</option>
-              <option value="GP">GP</option>
-            </select>
-          </div>
-          <div>
-            <label class="lbl" id="lblWing">區域</label>
-            <select id="fWing" class="sel">
-              <option value="GA">GA</option>
-              <option value="GB">GB</option>
-              <option value="GP">GP</option>
-            </select>
-          </div>
-          <div>
-            <label class="lbl" id="lblRoom">棟舍房號</label>
-            <input type="text" id="fRoom" class="inp" />
-          </div>
-          <div>
-            <label class="lbl" id="lblBatch">三週次批次 (W1/W2/W3)</label>
-            <div style="display:flex; gap:4px;">
-              <input type="number" id="fW1" class="inp" placeholder="W1" />
-              <input type="number" id="fW2" class="inp" placeholder="W2" />
-              <input type="number" id="fW3" class="inp" placeholder="W3" />
+        <div class="tile-grid-4" id="intakeModuleGrid"></div>
+
+        <div id="intakeFormBox" class="hidden" style="margin-top:12px; border-top:1px solid var(--line); padding-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong id="intakeFormTitle" style="font-size:14px; color:#1e3a8a;"></strong>
+            <div class="pill-group">
+              <button type="button" class="btn-sec hidden" id="btnNextBatch" onclick="saveCurrentBatchToQueue()"></button>
+              <button type="button" class="btn-sec" id="btnCloseIntake" onclick="closeIntakeForm()"></button>
             </div>
           </div>
-        </div>
-
-        <div class="tile-grid-4" style="margin-top:10px;" id="intakeModuleGrid"></div>
-
-        <div id="intakeFormBox" class="hidden" style="margin-top:10px; border-top:1px solid var(--line); padding-top:10px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong id="intakeFormTitle" style="font-size:14px; color:#1e3a8a;"></strong>
-            <button type="button" class="btn-sec" id="btnCloseIntake" onclick="closeIntakeForm()">收合表單</button>
-          </div>
-          <div id="intakeFieldsArea" class="form-grid"></div>
-          <button type="button" class="btn-primary" id="btnSubmitIntake" onclick="submitFieldIntake()">送出採集紀錄</button>
+          <div id="psExtraBox" class="form-grid hidden"></div>
+          <div id="intakeFieldsArea" style="margin-top:8px;"></div>
+          <button type="button" class="btn-primary" id="btnSubmitIntake" onclick="submitFieldIntake()"></button>
           <div id="intakeMsg" class="hidden"></div>
         </div>
       </div>
 
-      <!-- 區塊二：個體動態查詢（動態磚模式）與全場戰情分析報表（圖＋表） -->
+      <!-- Section 2: Dynamic Query & Farm Information Collection (510067 / qwert only) -->
       <div id="lookupAndAnalysisSection" class="hidden">
         <div class="sec-header red">
-          <span id="secQueryTitle">🔍 個體動態查詢（動態磚）</span>
-          <span style="font-size:12px; color:#64748b;" id="secQuerySub">點選動態磚進入查詢</span>
+          <span id="secQueryTitle"></span>
+          <span style="font-size:12px; color:#64748b;" id="secQuerySub"></span>
         </div>
         <div class="tile-grid-4" id="queryTilesGrid"></div>
 
@@ -331,12 +306,12 @@
               <div id="qPanelTitle" style="font-size:15px; font-weight:800; color:#1e3a8a;"></div>
               <div id="qPanelSub" style="font-size:12px; color:#475569;"></div>
             </div>
-            <button type="button" class="btn-sec" id="btnCloseQuery" onclick="closeQueryPanel()">收合</button>
+            <button type="button" class="btn-sec" id="btnCloseQuery" onclick="closeQueryPanel()"></button>
           </div>
 
           <div style="display:flex; gap:6px; margin-top:8px;">
             <input type="text" id="inpPedSearch" class="inp" onkeydown="if(event.key==='Enter') executePedigreeTileSearch();" />
-            <button type="button" class="btn-primary" id="btnRunQuery" style="width:auto; margin-top:0; padding:0 18px;" onclick="executePedigreeTileSearch()">查詢</button>
+            <button type="button" class="btn-primary" id="btnRunQuery" style="width:auto; margin-top:0; padding:0 18px;" onclick="executePedigreeTileSearch()"></button>
           </div>
 
           <div id="qPanelMeta" style="font-size:12px; color:#475569; margin-top:6px;"></div>
@@ -345,8 +320,8 @@
         </div>
 
         <div class="sec-header indigo" id="warRoomHeader">
-          <span id="secWarTitle">📊 全場戰情分析報表（圖表＋數據表）</span>
-          <span style="font-size:12px; color:#64748b;" id="secWarSub">點選戰情方塊檢視圖表與報表</span>
+          <span id="secWarTitle"></span>
+          <span style="font-size:12px; color:#64748b;" id="secWarSub"></span>
         </div>
         <div class="tile-grid-4" id="analysisTilesGrid"></div>
 
@@ -356,7 +331,7 @@
               <div id="aPanelTitle" style="font-size:15px; font-weight:800; color:#312e81;"></div>
               <div id="aPanelSub" style="font-size:12px; color:#475569;"></div>
             </div>
-            <button type="button" class="btn-sec" id="btnCloseAnalysis" onclick="closeAnalysisPanel()">收合</button>
+            <button type="button" class="btn-sec" id="btnCloseAnalysis" onclick="closeAnalysisPanel()"></button>
           </div>
           <div id="aPanelSubTabs" class="pill-group" style="margin-top:8px;"></div>
           <div id="aPanelMeta" style="font-size:12px; color:#475569; margin-top:6px;"></div>
@@ -369,8 +344,8 @@
   </div>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn" id="btnNavBack" onclick="closeAllPanels()">◀ 收合面板</button>
-    <button type="button" class="nav-btn" id="btnNavTop" onclick="scrollToTop()">🏠 回到頂部</button>
+    <button type="button" class="nav-btn" id="btnNavBack" onclick="closeAllPanels()"></button>
+    <button type="button" class="nav-btn" id="btnNavTop" onclick="scrollToTop()"></button>
   </nav>
 
   <script>
@@ -386,80 +361,232 @@
     };
 
     const I18N = {
-      "zh-TW": {
-        home: "首頁", sync: "同步資料庫", exit: "離開", guest: "未登入", farm: "場域",
-        syncLoading: "育種資料庫：載入中", syncReady: "育種資料庫", syncWait: "更新時間：待同步",
-        syncUpdated: "更新時間", modeTxt: "全場採集 × 戰情查詢", apiTxt: "GAS 與 JSON 雙軌連線",
-        loginTitle: "🐷 GLA-全場動態採集與育種戰情系統", lblUser: "操作人員姓名",
-        phUser: "請輸入姓名", lblCode: "權限密碼", phCode: "輸入密碼", btnLogin: "確認進入",
-        errName: "請輸入操作人員姓名", errCode: "密碼無效",
-        secIntakeTitle: "📝 現場動態資料採集", secIntakeSub: "直接寫入《全場動態採集資料庫》",
-        lblFarmMode: "場域模式", lblWing: "區域", lblRoom: "棟舍房號", phRoom: "例如 F1 / GA2 / PA1",
-        lblBatch: "三週次批次 (W1/W2/W3)", tapFill: "點選填報", closeForm: "收合表單",
-        submitIntake: "送出採集紀錄", closePanel: "收合", searchBtn: "查詢",
-        phSearch: "輸入耳號、刺青碼、家族名或關鍵字（留空可列清單）",
-        secQueryTitle: "🔍 個體動態查詢（動態磚）", secQuerySub: "點選動態磚進入查詢",
-        secWarTitle: "📊 全場戰情分析報表（圖表＋數據表）", secWarSub: "點選戰情方塊檢視圖表與報表",
-        navBack: "◀ 收合面板", navTop: "🏠 回到頂部", noData: "查無符合條件的資料",
-        allFarms: "全部場域", psFarm: "PS 商業場", gpFarm: "GP 核心場",
-        rAdmin: "最高權限 (跨平臺全開)", rReport: "第3級 報表戰情 (跨平臺)",
-        rQuery: "第2級 查詢權限 (PS)", rBasic: "第1級 現場採集 (PS)",
-        rGpQuery: "第2級 查詢權限 (GP)", rGpBasic: "第1級 現場採集 (GP)"
-      },
       "en": {
-        home: "Home", sync: "Sync DB", exit: "Exit", guest: "Guest", farm: "Farm",
-        syncLoading: "Breeding DB: Loading", syncReady: "Breeding DB", syncWait: "Updated: Pending",
-        syncUpdated: "Updated", modeTxt: "Field Intake × War-Room", apiTxt: "GAS + JSON Dual Link",
-        loginTitle: "🐷 GLA Field Data Intake & War-Room", lblUser: "Worker Name",
-        phUser: "Enter name", lblCode: "Access Code", phCode: "Enter passcode", btnLogin: "Enter",
-        errName: "Worker name is required", errCode: "Invalid access code",
-        secIntakeTitle: "📝 Field Data Intake", secIntakeSub: "Write directly to Field Intake Sheet",
-        lblFarmMode: "Farm Mode", lblWing: "Wing", lblRoom: "Room / Pen", phRoom: "e.g. F1 / GA2 / PA1",
-        lblBatch: "Batch (W1/W2/W3)", tapFill: "Tap to Enter", closeForm: "Close Form",
-        submitIntake: "Submit Record", closePanel: "Close", searchBtn: "Search",
-        phSearch: "Ear tag, tattoo, line, or keyword (blank for list)",
-        secQueryTitle: "🔍 Individual Dynamic Query (Live Tiles)", secQuerySub: "Tap a tile to query",
-        secWarTitle: "📊 Farm War-Room Analytics (Charts + Tables)", secWarSub: "Tap a tile for charts & tables",
-        navBack: "◀ Back", navTop: "🏠 Top", noData: "No matching records found",
-        allFarms: "All Farms", psFarm: "PS Farm", gpFarm: "GP Farm",
-        rAdmin: "Tier 4 Admin (Cross-Farm)", rReport: "Tier 3 Report (Cross-Farm)",
-        rQuery: "Tier 2 Query (PS)", rBasic: "Tier 1 Intake (PS)",
-        rGpQuery: "Tier 2 Query (GP)", rGpBasic: "Tier 1 Intake (GP)"
+        home: "Home", sync: "Sync DB", exit: "Exit", guest: "Not Signed In", farm: "Farm",
+        syncLoading: "Database: Loading...", syncReady: "Records", syncWait: "Updated: Pending",
+        syncUpdated: "Updated", modeTxt: "Field Operations", queueLbl: "Queued",
+        loginTitle: "GLA Field Operations System", lblUser: "Worker Name", phUser: "Enter your name",
+        lblCode: "Passcode", phCode: "Enter passcode", btnLogin: "Enter System",
+        errName: "Please enter worker name", errCode: "Invalid passcode",
+        secIntakeTitle: "Field Data Intake", secIntakeSub: "Select a module to record data",
+        tapFill: "Tap to Enter", closeForm: "Close", next5: "Save & Next 5", submitIntake: "Submit Records",
+        closePanel: "Close", searchBtn: "Search", phSearch: "Ear tag, tattoo, line, or keyword (blank for list)",
+        secQueryTitle: "Individual Dynamic Query", secQuerySub: "Tap a tile to open query & diagrams",
+        secWarTitle: "Farm Information Collection (Charts + Tables)", secWarSub: "Tap a tile to view charts & reports",
+        navBack: "Close Panels", navTop: "Back to Top", noData: "No matching records found",
+        sentOk: "Submitted successfully", sentErr: "Submission failed",
+        allFarms: "All Farms", psFarm: "PS", gpFarm: "GP",
+        psWing: "Zone / Wing", psRoom: "House / Room",
+        slotNo: "Slot #", sowEar: "Sow Ear Tag", boarEar: "Boar Ear Tag",
+        breed: "Breed", date: "Date", heatDate: "Heat Date", mateDate: "Mating Date",
+        bornTotal: "Total Born", bornAlive: "Born Alive", stillborn: "Stillborn",
+        mummy: "Mummified", weanCount: "Weaned Count", weanWt: "Wean Weight (kg)",
+        volMl: "Volume (cc/ml)", conc: "Concentration", motility: "Motility (%)", note: "Note",
+        fwMeterTab: "Water Meter & Headcount", fwFeedTab: "Feed Bags",
+        tempAm: "AM Temp (°C)", tempPm: "PM Temp (°C)", meterAm: "07:00 Meter", meterPm: "17:00 Meter",
+        customFeed: "Other Feed Code", customBags: "Bags",
+        sex: "Sex", female: "Female", male: "Male", wtKg: "Weight (kg)",
+        teatL: "Left Teats", teatR: "Right Teats",
+        backLen: "Back Length (cm)",
+        backHint: "Measure from ear base / behind shoulder to tail root (not tail tip).",
+        legF: "Front Leg Height (cm)", legR: "Rear Leg Height (cm)", chestG: "Chest Girth (cm)",
+        traitNote: "Special Traits (Handwritten)",
+        pigletNoEar: "Piglets without ear tag yet", drug: "Medication", reason: "Reason",
+        earOrSow: "Piglet Ear OR Sow Ear", defCount: "Defect Count",
+        defHead: "Head", defTail: "Tail", defVulva: "Vulva", defLeg: "Legs", defOther: "Other",
+        saleEar: "Sale Ear Tag", saleWt: "Weight (kg)",
+        svgSire: "Sire", svgDam: "Dam", svgSireWing: "Sire Wing (Left)", svgDamWing: "Dam Wing (Right)",
+        svgCenter: "Selected Animal", svgLinks: "Links", svgGen: "Gen",
+        chartTitle: "Visual Chart Summary",
+        // Modules
+        m_gestation: "Mating & Heat", m_farrowing: "Farrowing & Wean", m_boar_semen: "Boar Semen",
+        m_daily_fw: "Water & Feed", m_conformation: "Conformation", m_treatment_mortality: "Treatment & Mortality",
+        m_malformation_disease: "Live Defects", m_exit_sales: "Sales & Exit",
+        // Query Tiles
+        q_sow: "Sow Query", q_boar: "Boar Query", q_semen: "Semen Query", q_registry: "Herd Registry",
+        q_farrow: "Farrowing & Wean", q_mating_audit: "Mating & Defects", q_carcass: "Carcass Trace",
+        q_tree_right: "Pedigree Tree (Right)", q_butterfly: "Butterfly Tree", q_relation: "Relation Network",
+        q_bloodline: "Founder Bloodline", q_offspring: "Offspring F1-F3", q_blup: "BLUP & Inbreeding",
+        // Analysis Tiles
+        a_wean_sel: "Weekly Selection", a_dynamics: "8W & 12M Dynamics", a_repro: "Sow Repro & Exit",
+        a_breed: "Genetic & Line Rank", a_growth: "Growth & WSI", a_semen: "Semen & AM/PM",
+        a_cross_def: "Gen & Defects Audit", a_quota: "Herd Quota", a_conserve: "Conservation", a_audit: "Audit Log",
+        // Headers
+        h_ear: "Ear Tag", h_breed: "Breed", h_sex: "Sex", h_parity: "Parity", h_mate: "Mate Boar",
+        h_nba: "Born Alive", h_wean: "Weaned", h_grade: "Grade", h_dod: "Exit", h_cols: "Cols",
+        h_mated: "Mated", h_far: "Farrow%", h_vit: "Vitality%", h_vol: "Vol (ml)", h_score: "Score",
+        h_status: "Status", h_date: "Date", h_rest: "Rest Days", h_conc: "Conc", h_tms: "TMS",
+        h_doses: "Doses", h_batch: "Batch", h_tb: "Total Born", h_sb: "Stillborn", h_bwt: "Birth Wt",
+        h_wwt: "Wean Wt", h_sireLine: "Sire Line", h_damLine: "Dam Line", h_f: "F%", h_def: "Defects",
+        h_tattoo: "Tattoo", h_sire: "Sire", h_dam: "Dam", h_wt: "Weight", h_adg2: "ADG2",
+        h_yield: "Yield%", h_blood: "Founder Bloodline %", h_gen: "Gen", h_source: "Source", h_detail: "Details"
       },
       "ms": {
-        home: "Utama", sync: "Segerak DB", exit: "Keluar", guest: "Tetamu", farm: "Ladang",
-        syncLoading: "DB Pembiakan: Memuatkan", syncReady: "DB Pembiakan", syncWait: "Dikemas kini: Menunggu",
-        syncUpdated: "Dikemas kini", modeTxt: "Kemasukan × Analisis", apiTxt: "Pautan GAS + JSON",
-        loginTitle: "🐷 Sistem Kemasukan Data & Analisis GLA", lblUser: "Nama Pekerja",
-        phUser: "Masukkan nama", lblCode: "Kod Akses", phCode: "Masukkan kod", btnLogin: "Masuk",
-        errName: "Nama pekerja diperlukan", errCode: "Kod akses tidak sah",
-        secIntakeTitle: "📝 Kemasukan Data Lapangan", secIntakeSub: "Simpan terus ke Pangkalan Data Lapangan",
-        lblFarmMode: "Mod Ladang", lblWing: "Sayap", lblRoom: "Bilik / Reban", phRoom: "cth. F1 / GA2 / PA1",
-        lblBatch: "Kumpulan (W1/W2/W3)", tapFill: "Tekan Isi", closeForm: "Tutup Borang",
-        submitIntake: "Hantar Rekod", closePanel: "Tutup", searchBtn: "Cari",
-        phSearch: "No. telinga, tatu, titisan atau kata kunci",
-        secQueryTitle: "🔍 Carian Dinamik Individu (Jubin)", secQuerySub: "Tekan jubin untuk mencari",
-        secWarTitle: "📊 Analisis War-Room Ladang (Graf + Jadual)", secWarSub: "Tekan jubin untuk graf & jadual",
-        navBack: "◀ Kembali", navTop: "🏠 Atas", noData: "Tiada rekod sepadan",
-        allFarms: "Semua Ladang", psFarm: "Ladang PS", gpFarm: "Ladang GP",
-        rAdmin: "Tahap 4 Admin (Lintas)", rReport: "Tahap 3 Laporan (Lintas)",
-        rQuery: "Tahap 2 Carian (PS)", rBasic: "Tahap 1 Kemasukan (PS)",
-        rGpQuery: "Tahap 2 Carian (GP)", rGpBasic: "Tahap 1 Kemasukan (GP)"
+        home: "Utama", sync: "Segerak", exit: "Keluar", guest: "Belum Masuk", farm: "Ladang",
+        syncLoading: "Pangkalan Data: Memuatkan...", syncReady: "Rekod", syncWait: "Dikemas kini: Menunggu",
+        syncUpdated: "Dikemas kini", modeTxt: "Operasi Ladang", queueLbl: "Kumpulan Sedia",
+        loginTitle: "Sistem Operasi Ladang GLA", lblUser: "Nama Pekerja", phUser: "Masukkan nama anda",
+        lblCode: "Kata Laluan", phCode: "Masukkan kata laluan", btnLogin: "Masuk Sistem",
+        errName: "Sila masukkan nama pekerja", errCode: "Kata laluan tidak sah",
+        secIntakeTitle: "Kemasukan Data Lapangan", secIntakeSub: "Pilih modul untuk merekod data",
+        tapFill: "Tekan Untuk Isi", closeForm: "Tutup", next5: "Simpan & Seterusnya (5)", submitIntake: "Hantar Rekod",
+        closePanel: "Tutup", searchBtn: "Cari", phSearch: "No. telinga, tatu, titisan atau kata kunci",
+        secQueryTitle: "Carian Dinamik Individu", secQuerySub: "Tekan jubin untuk buka carian & rajah",
+        secWarTitle: "Pengumpulan Maklumat Ladang (Graf + Jadual)", secWarSub: "Tekan jubin untuk lihat graf & laporan",
+        navBack: "Tutup Panel", navTop: "Ke Atas", noData: "Tiada rekod ditemui",
+        sentOk: "Berjaya dihantar", sentErr: "Gagal dihantar",
+        allFarms: "Semua Ladang", psFarm: "PS", gpFarm: "GP",
+        psWing: "Kawasan / Sayap", psRoom: "No. Rumah / Bilik",
+        slotNo: "Bilangan #", sowEar: "No. Telinga Induk", boarEar: "No. Telinga Pejantan",
+        breed: "Baka", date: "Tarikh", heatDate: "Tarikh Berahi", mateDate: "Tarikh Mengawan",
+        bornTotal: "Jumlah Lahir", bornAlive: "Anak Hidup", stillborn: "Lahir Mati",
+        mummy: "Mumia", weanCount: "Bilangan Cerai Susu", weanWt: "Berat Cerai Susu (kg)",
+        volMl: "Isipadu (cc/ml)", conc: "Kepekatan", motility: "Motiliti (%)", note: "Catatan",
+        fwMeterTab: "Meter Air & Bilangan Ternakan", fwFeedTab: "Makanan (Beg)",
+        tempAm: "Suhu Pagi (°C)", tempPm: "Suhu Petang (°C)", meterAm: "Meter 07:00", meterPm: "Meter 17:00",
+        customFeed: "Kod Makanan Lain", customBags: "Jumlah Beg",
+        sex: "Jantina", female: "Betina", male: "Jantan", wtKg: "Berat (kg)",
+        teatL: "Puting Kiri", teatR: "Puting Kanan",
+        backLen: "Panjang Belakang (cm)",
+        backHint: "Ukur dari pangkal telinga / belakang bahu ke pangkal ekor (bukan hujung ekor).",
+        legF: "Tinggi Kaki Depan (cm)", legR: "Tinggi Kaki Belakang (cm)", chestG: "Lilitan Dada (cm)",
+        traitNote: "Ciri Khas (Tulisan Tangan)",
+        pigletNoEar: "Anak babi belum bertanda telinga", drug: "Ubat", reason: "Sebab",
+        earOrSow: "No. Telinga Anak ATAU Induk", defCount: "Bilangan Cacat",
+        defHead: "Kepala", defTail: "Ekor", defVulva: "Vulva", defLeg: "Kaki", defOther: "Lain-lain",
+        saleEar: "No. Telinga Jualan", saleWt: "Berat (kg)",
+        svgSire: "Bapa", svgDam: "Ibu", svgSireWing: "Sayap Bapa (Kiri)", svgDamWing: "Sayap Ibu (Kanan)",
+        svgCenter: "Haiwan Dipilih", svgLinks: "Pautan", svgGen: "Gen",
+        chartTitle: "Ringkasan Graf Visual",
+        // Modules
+        m_gestation: "Mengawan & Berahi", m_farrowing: "Beranak & Cerai Susu", m_boar_semen: "Kutipan Mani Pejantan",
+        m_daily_fw: "Air & Makanan Harian", m_conformation: "Ukur Fizikal Pemilihan", m_treatment_mortality: "Rawatan & Kematian",
+        m_malformation_disease: "Kecacatan Hidup", m_exit_sales: "Jualan & Keluar",
+        // Query Tiles
+        q_sow: "Carian Induk", q_boar: "Carian Pejantan", q_semen: "Carian Mani", q_registry: "Rekod Induk",
+        q_farrow: "Beranak & Cerai Susu", q_mating_audit: "Semak Kahwin & Cacat", q_carcass: "Jejak Karkas",
+        q_tree_right: "Salasilah Kanan", q_butterfly: "Salasilah 2-Sisi", q_relation: "Peta Hubungan",
+        q_bloodline: "Ketulenan Asal", q_offspring: "Jejak Keturunan", q_blup: "Nilai BLUP & F",
+        // Analysis Tiles
+        a_wean_sel: "Pemilihan Mingguan", a_dynamics: "Dinamik 8W/12M", a_repro: "Pembiakan Induk",
+        a_breed: "Kemajuan Genetik", a_growth: "Keluk & WSI", a_semen: "Fisiologi Mani",
+        a_cross_def: "Audit Gen & Cacat", a_quota: "Kuota Ternakan", a_conserve: "Pemuliharaan", a_audit: "Log Audit",
+        // Headers
+        h_ear: "No. Telinga", h_breed: "Baka", h_sex: "Jantina", h_parity: "Kelahiran", h_mate: "Pejantan",
+        h_nba: "Anak Hidup", h_wean: "Cerai Susu", h_grade: "Gred", h_dod: "Keluar", h_cols: "Kutipan",
+        h_mated: "Dikahwinkan", h_far: "Beranak%", h_vit: "Motiliti%", h_vol: "Isipadu", h_score: "Skor",
+        h_status: "Status", h_date: "Tarikh", h_rest: "Hari Rehat", h_conc: "Kepekatan", h_tms: "TMS",
+        h_doses: "Dos", h_batch: "Kumpulan", h_tb: "Jum. Lahir", h_sb: "Lahir Mati", h_bwt: "Berat Lahir",
+        h_wwt: "Berat Cerai", h_sireLine: "Titisan Bapa", h_damLine: "Titisan Ibu", h_f: "F%", h_def: "Kecacatan",
+        h_tattoo: "Tatu", h_sire: "Bapa", h_dam: "Ibu", h_wt: "Berat", h_adg2: "ADG2",
+        h_yield: "Hasil%", h_blood: "Peratus Titisan Asal", h_gen: "Gen", h_source: "Sumber", h_detail: "Butiran"
+      },
+      "zh-TW": {
+        home: "首頁", sync: "同步資料庫", exit: "離開", guest: "未登入", farm: "場域",
+        syncLoading: "資料庫：載入中...", syncReady: "筆數", syncWait: "更新：待同步",
+        syncUpdated: "更新", modeTxt: "現場作業系統", queueLbl: "已暫存",
+        loginTitle: "GLA 現場作業與資訊收集系統", lblUser: "操作人員姓名", phUser: "請輸入姓名",
+        lblCode: "密碼", phCode: "請輸入密碼", btnLogin: "進入系統",
+        errName: "請輸入操作人員姓名", errCode: "密碼錯誤",
+        secIntakeTitle: "現場資料採集", secIntakeSub: "點選模組開始填報",
+        tapFill: "點選填報", closeForm: "收合", next5: "暫存並下一組 5 頭", submitIntake: "送出紀錄",
+        closePanel: "收合", searchBtn: "查詢", phSearch: "輸入耳號、刺青碼、家族或關鍵字（留空可列清單）",
+        secQueryTitle: "個體動態查詢", secQuerySub: "點選動態磚開啟查詢與系譜圖",
+        secWarTitle: "全場資訊收集（圖表＋數據表）", secWarSub: "點選方塊檢視圖表與報表",
+        navBack: "收合面板", navTop: "回到頂部", noData: "查無符合條件的資料",
+        sentOk: "已成功送出", sentErr: "送出失敗",
+        allFarms: "全部場域", psFarm: "PS", gpFarm: "GP",
+        psWing: "區域", psRoom: "棟舍房號",
+        slotNo: "第", sowEar: "母豬耳號", boarEar: "公豬耳號",
+        breed: "品種", date: "日期", heatDate: "發情日期", mateDate: "配種日期",
+        bornTotal: "總產頭數", bornAlive: "活仔數", stillborn: "死胎數",
+        mummy: "黑胎數", weanCount: "離乳數", weanWt: "離乳窩重(kg)",
+        volMl: "精液量(cc/ml)", conc: "濃度", motility: "活力(%)", note: "備註",
+        fwMeterTab: "水錶與存欄頭數", fwFeedTab: "飼料包數",
+        tempAm: "上午溫度(°C)", tempPm: "下午溫度(°C)", meterAm: "07:00 水錶", meterPm: "17:00 水錶",
+        customFeed: "其他飼料料號", customBags: "包數",
+        sex: "性別", female: "母", male: "公", wtKg: "體重(kg)",
+        teatL: "左乳頭", teatR: "右乳頭",
+        backLen: "背長(cm)",
+        backHint: "標註：由耳根／肩胛後緣量至尾根（非尾尖）。",
+        legF: "前腿高(cm)", legR: "後腿高(cm)", chestG: "胸圍(cm)",
+        traitNote: "其他特殊性狀（手寫）",
+        pigletNoEar: "尚未打耳號仔豬", drug: "用藥", reason: "原因",
+        earOrSow: "仔豬耳號 或 母豬耳號", defCount: "異常頭數",
+        defHead: "頭部", defTail: "尾部", defVulva: "陰部", defLeg: "腳部", defOther: "其他",
+        saleEar: "出欄耳號", saleWt: "重量(kg)",
+        svgSire: "父本", svgDam: "母本", svgSireWing: "父系左翼", svgDamWing: "母系右翼",
+        svgCenter: "查詢個體", svgLinks: "關聯數", svgGen: "世代",
+        chartTitle: "視覺圖表摘要",
+        // Modules
+        m_gestation: "配種與發情", m_farrowing: "分娩與離乳", m_boar_semen: "公豬採精",
+        m_daily_fw: "每日水錶與飼料", m_conformation: "選種體型測定", m_treatment_mortality: "治療與死亡",
+        m_malformation_disease: "活體畸形異常", m_exit_sales: "離場與銷售",
+        // Query Tiles
+        q_sow: "查母豬", q_boar: "查公豬", q_semen: "查精蟲", q_registry: "配種完整主檔",
+        q_farrow: "產房分娩育成", q_mating_audit: "配種防呆與缺陷", q_carcass: "肉豬屠宰回溯",
+        q_tree_right: "向右展開血統書", q_butterfly: "雙翼蝴蝶拓撲樹", q_relation: "動態關係網交錯",
+        q_bloodline: "始祖血脈純度", q_offspring: "跨代留種追蹤", q_blup: "BLUP育種與近交",
+        // Analysis Tiles
+        a_wean_sel: "本週離乳挑豬", a_dynamics: "8週與12月動態", a_repro: "母豬繁殖與難產",
+        a_breed: "純種遺傳排行", a_growth: "生長曲線與WSI", a_semen: "精液生理與時段",
+        a_cross_def: "跨代進展與缺陷", a_quota: "存欄定額與配額", a_conserve: "始祖血脈防斷絕", a_audit: "操作軌跡日誌",
+        // Headers
+        h_ear: "耳號", h_breed: "品系", h_sex: "性別", h_parity: "胎次", h_mate: "配種公豬",
+        h_nba: "活仔", h_wean: "離乳", h_grade: "等級", h_dod: "離場", h_cols: "採精次",
+        h_mated: "配種數", h_far: "分娩率%", h_vit: "活力%", h_vol: "精液量", h_score: "評分",
+        h_status: "狀態", h_date: "日期", h_rest: "間隔天", h_conc: "濃度", h_tms: "有效精子",
+        h_doses: "瓶數", h_batch: "批次", h_tb: "總產", h_sb: "死胎", h_bwt: "初生重",
+        h_wwt: "離乳重", h_sireLine: "父系家族", h_damLine: "母系家族", h_f: "近交F%", h_def: "缺陷",
+        h_tattoo: "刺青碼", h_sire: "父本", h_dam: "母本", h_wt: "體重", h_adg2: "日增重",
+        h_yield: "得肉率%", h_blood: "始祖血脈比例", h_gen: "世代", h_source: "來源", h_detail: "明細"
       }
     };
 
+    const state = {
+      lang: "en",
+      userName: "",
+      auth: null,
+      activeFarm: "PS",
+      activeMod: "",
+      fwTab: "meter",
+      batchQueue: [],
+      activeQueryKey: "",
+      activeAnalysisKey: "",
+      activeSubTabIdx: 0,
+      pedData: null
+    };
+
     function tr(k) {
-      const pack = I18N[state.lang] || I18N["zh-TW"];
-      return pack[k] !== undefined ? pack[k] : (I18N["zh-TW"][k] || k);
+      return (I18N[state.lang] && I18N[state.lang][k]) || I18N["en"][k] || k;
+    }
+
+    function resolveAuth(rawPass) {
+      const p = String(rawPass || "").trim().toLowerCase();
+      if (p === "qwert") return { farm: "ALL", canInfo: true, canAudit: true, farms: ["ALL", "PS", "GP"], code: p };
+      if (p === "510067") return { farm: "ALL", canInfo: true, canAudit: false, farms: ["ALL", "PS", "GP"], code: p };
+      if (p === "gp3333") return { farm: "GP", canInfo: false, canAudit: false, farms: ["GP"], code: p };
+      if (p === "gp2222") return { farm: "GP", canInfo: false, canAudit: false, farms: ["GP"], code: p };
+      if (p === "gla9999") return { farm: "PS", canInfo: false, canAudit: false, farms: ["PS"], code: p };
+      if (p === "gla8888") return { farm: "PS", canInfo: false, canAudit: false, farms: ["PS"], code: p };
+      return null;
+    }
+
+    function setLang(l) {
+      state.lang = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll(".pill-btn[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+      applyLanguageToUI();
+      if (state.activeQueryKey) executePedigreeTileSearch();
+      if (state.activeAnalysisKey) renderAnalysisPanelContent();
     }
 
     function applyLanguageToUI() {
       document.getElementById("btnHome").textContent = tr("home");
       document.getElementById("btnSync").textContent = tr("sync");
       document.getElementById("btnExit").textContent = tr("exit");
-      document.getElementById("farmTxt").textContent = tr("farm");
       document.getElementById("modeTxt").textContent = tr("modeTxt");
-      document.getElementById("apiStateTxt").textContent = tr("apiTxt");
+      document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: ${state.batchQueue.length}`;
 
       document.getElementById("loginTitle").textContent = tr("loginTitle");
       document.getElementById("lblUser").textContent = tr("lblUser");
@@ -470,12 +597,8 @@
 
       document.getElementById("secIntakeTitle").textContent = tr("secIntakeTitle");
       document.getElementById("secIntakeSub").textContent = tr("secIntakeSub");
-      document.getElementById("lblFarmMode").textContent = tr("lblFarmMode");
-      document.getElementById("lblWing").textContent = tr("lblWing");
-      document.getElementById("lblRoom").textContent = tr("lblRoom");
-      document.getElementById("fRoom").placeholder = tr("phRoom");
-      document.getElementById("lblBatch").textContent = tr("lblBatch");
       document.getElementById("btnCloseIntake").textContent = tr("closeForm");
+      document.getElementById("btnNextBatch").textContent = tr("next5");
       document.getElementById("btnSubmitIntake").textContent = tr("submitIntake");
 
       document.getElementById("secQueryTitle").textContent = tr("secQueryTitle");
@@ -487,16 +610,16 @@
       document.getElementById("secWarTitle").textContent = tr("secWarTitle");
       document.getElementById("secWarSub").textContent = tr("secWarSub");
       document.getElementById("btnCloseAnalysis").textContent = tr("closePanel");
-
       document.getElementById("btnNavBack").textContent = tr("navBack");
       document.getElementById("btnNavTop").textContent = tr("navTop");
 
-      if (!state.profile) {
+      updateSyncStatusLabels();
+      if (!state.auth) {
         document.getElementById("roleTxt").textContent = tr("guest");
+        document.getElementById("farmTxt").textContent = tr("farm");
       } else {
         renderWorkspace();
       }
-      updateSyncStatusLabels();
     }
 
     function updateSyncStatusLabels() {
@@ -506,127 +629,9 @@
         document.getElementById("syncTimeTxt").textContent = tr("syncWait");
       } else {
         const cnt = (ds.pedigree || []).length;
-        document.getElementById("syncCountTxt").textContent = `${tr("syncReady")}：${cnt}`;
-        document.getElementById("syncTimeTxt").textContent = `${tr("syncUpdated")}：${ds.updated_at || "-"}`;
+        document.getElementById("syncCountTxt").textContent = `${tr("syncReady")}: ${cnt}`;
+        document.getElementById("syncTimeTxt").textContent = `${tr("syncUpdated")}: ${ds.updated_at || "-"}`;
       }
-    }
-
-    function resolveAccessProfile(rawPass) {
-      const p = String(rawPass || "").trim().toLowerCase();
-      if (p === "qwert") return { tier: 4, role: "admin", rKey: "rAdmin", farms: ["ALL", "PS", "GP"], code: p };
-      if (p === "510067") return { tier: 3, role: "report", rKey: "rReport", farms: ["ALL", "PS", "GP"], code: p };
-      if (p === "gla9999") return { tier: 2, role: "query", rKey: "rQuery", farms: ["PS"], code: p };
-      if (p === "gla8888") return { tier: 1, role: "basic", rKey: "rBasic", farms: ["PS"], code: p };
-      if (p === "gp3333") return { tier: 2, role: "gp_query", rKey: "rGpQuery", farms: ["GP"], code: p };
-      if (p === "gp2222") return { tier: 1, role: "gp_basic", rKey: "rGpBasic", farms: ["GP"], code: p };
-      return null;
-    }
-
-    const state = {
-      lang: "zh-TW",
-      userName: "",
-      profile: null,
-      activeFarm: "ALL",
-      activeIntakeMod: "",
-      activeQueryKey: "",
-      activeAnalysisKey: "",
-      activeSubTabIdx: 0,
-      pedData: null,
-      gasConnected: false
-    };
-
-    const INTAKE_MODULES = [
-      { code: "gestation", zh: "配種與發情紀錄", en: "Gestation & Heat", ms: "Bunting & Berahi", badge: "MAT", cls: "c-blue",
-        fields: [
-          { k: "ear_tag", l: "母豬耳號 / Sow Ear", t: "text" },
-          { k: "breed", l: "品種 / Breed", t: "text" },
-          { k: "heat_date", l: "發情日期 / Heat Date", t: "date" },
-          { k: "breeding_date", l: "配種日期 / Breeding Date", t: "date" },
-          { k: "service_boar_tag", l: "配種公豬 / Boar Ear", t: "text" }
-        ]
-      },
-      { code: "farrowing", zh: "分娩與離乳紀錄", en: "Farrowing & Wean", ms: "Beranak & Cerai Susu", badge: "FAR", cls: "c-green",
-        fields: [
-          { k: "sub_action", l: "作業 / Action", t: "select", opts: ["farr_birth:分娩", "wean_record:離乳"] },
-          { k: "record_date", l: "日期 / Date", t: "date" },
-          { k: "sow_ear_tag", l: "母豬耳號 / Sow Ear", t: "text" },
-          { k: "total_born", l: "總產 / Total Born", t: "number" },
-          { k: "born_alive", l: "活仔 / Born Alive", t: "number" },
-          { k: "stillborn", l: "死胎 / Stillborn", t: "number" },
-          { k: "mummified", l: "黑胎 / Mummified", t: "number" },
-          { k: "birth_litter_wt_kg", l: "初生窩重(kg)", t: "number" },
-          { k: "weaned_count", l: "離乳數 / Weaned", t: "number" },
-          { k: "wean_litter_wt_kg", l: "離乳窩重(kg)", t: "number" }
-        ]
-      },
-      { code: "boar_semen", zh: "公豬採精紀錄", en: "Boar Semen Log", ms: "Kutipan Mani Pejantan", badge: "SEM", cls: "c-purple",
-        fields: [
-          { k: "boar_ear_tag", l: "公豬耳號 / Boar Ear", t: "text" },
-          { k: "collection_date", l: "採精日 / Date", t: "date" },
-          { k: "libido_score", l: "性慾(0-5)", t: "number" },
-          { k: "volume_ml", l: "精液量(mL)", t: "number" },
-          { k: "concentration_100m_ml", l: "濃度", t: "number" },
-          { k: "motility_pct", l: "活力(%)", t: "number" },
-          { k: "abnormality_pct", l: "畸形率(%)", t: "number" }
-        ]
-      },
-      { code: "daily_fw", zh: "每日水錶與飼料", en: "Daily Feed & Water", ms: "Meter Air & Makanan", badge: "F/W", cls: "c-amber",
-        fields: [
-          { k: "record_date", l: "日期 / Date", t: "date" },
-          { k: "head_count", l: "存欄頭數 / Heads", t: "number" },
-          { k: "temp_am_c", l: "上午溫(°C)", t: "number" },
-          { k: "temp_pm_c", l: "下午溫(°C)", t: "number" },
-          { k: "water_meter_am", l: "07:00 水錶", t: "number" },
-          { k: "water_meter_pm", l: "17:00 水錶", t: "number" },
-          { k: "feed_code", l: "飼料料號", t: "text" },
-          { k: "feed_bags", l: "飼料包數(50kg)", t: "number" }
-        ]
-      },
-      { code: "conformation", zh: "選種體型測定", en: "Conformation & Teats", ms: "Penilaian Fizikal", badge: "SEL", cls: "c-teal",
-        fields: [
-          { k: "ear_tag", l: "耳號 / Ear Tag", t: "text" },
-          { k: "sex", l: "性別 / Sex", t: "select", opts: ["female:母/Female", "male:公/Male"] },
-          { k: "breed", l: "品種 / Breed", t: "text" },
-          { k: "test_date", l: "測定日 / Date", t: "date" },
-          { k: "test_weight_kg", l: "體重(kg)", t: "number" },
-          { k: "left_teats", l: "左乳頭", t: "number" },
-          { k: "right_teats", l: "右乳頭", t: "number" }
-        ]
-      },
-      { code: "treatment_mortality", zh: "治療與死亡紀錄", en: "Treatment & Mortality", ms: "Rawatan & Kematian", badge: "VET", cls: "c-rose",
-        fields: [
-          { k: "event_type", l: "類別 / Type", t: "select", opts: ["treatment:治療", "mortality:死亡", "culling:淘汰"] },
-          { k: "record_date", l: "日期 / Date", t: "date" },
-          { k: "ear_tags_list", l: "耳號 / Ear Tags", t: "text" },
-          { k: "affected_count", l: "頭數 / Count", t: "number" },
-          { k: "medication_option", l: "用藥 / Drug", t: "text" },
-          { k: "exit_reason", l: "診斷/原因", t: "text" }
-        ]
-      },
-      { code: "malformation_disease", zh: "活體畸形與異常", en: "Malformation & Defect", ms: "Kecacatan & Penyakit", badge: "DEF", cls: "c-orange",
-        fields: [
-          { k: "ear_tags_list", l: "仔豬耳號", t: "text" },
-          { k: "sow_ear_tag", l: "母豬耳號", t: "text" },
-          { k: "farrow_date", l: "分娩日", t: "date" },
-          { k: "affected_count", l: "異常頭數", t: "number" },
-          { k: "selected_items", l: "畸形項目", t: "text" }
-        ]
-      },
-      { code: "exit_sales", zh: "離場與銷售紀錄", en: "Exit & Sales", ms: "Keluar & Jualan", badge: "OUT", cls: "c-indigo",
-        fields: [
-          { k: "record_date", l: "日期 / Date", t: "date" },
-          { k: "exit_reason", l: "原因 / Reason", t: "select", opts: ["market_sale:出售", "breeder_cull:淘汰", "transfer:調撥"] },
-          { k: "head_count", l: "頭數 / Heads", t: "number" },
-          { k: "ear_tags_list", l: "耳號 / Tags", t: "text" },
-          { k: "total_weight_kg", l: "總重(kg)", t: "number" }
-        ]
-      }
-    ];
-
-    function modTitle(m) {
-      if (state.lang === "en") return m.en;
-      if (state.lang === "ms") return m.ms;
-      return m.zh;
     }
 
     function showLoader(msg) {
@@ -636,15 +641,6 @@
     function hideLoader() {
       document.getElementById("loaderBar").classList.add("hidden");
     }
-
-    function setLang(l) {
-      state.lang = l;
-      document.querySelectorAll(".pill-btn[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
-      applyLanguageToUI();
-      if (state.activeQueryKey) executePedigreeTileSearch();
-      if (state.activeAnalysisKey) renderAnalysisPanelContent();
-    }
-
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -653,64 +649,39 @@
       const name = document.getElementById("inpUser").value.trim();
       const code = document.getElementById("inpCode").value.trim();
       const err = document.getElementById("loginErr");
-      if (!name) {
-        err.textContent = tr("errName");
-        err.classList.remove("hidden");
-        return;
-      }
-      const prof = resolveAccessProfile(code);
-      if (!prof) {
-        err.textContent = tr("errCode");
-        err.classList.remove("hidden");
-        return;
-      }
+      if (!name) { err.textContent = tr("errName"); err.classList.remove("hidden"); return; }
+      const auth = resolveAuth(code);
+      if (!auth) { err.textContent = tr("errCode"); err.classList.remove("hidden"); return; }
       err.classList.add("hidden");
       state.userName = name;
-      state.profile = prof;
-      state.activeFarm = prof.farms.includes("ALL") ? "ALL" : prof.farms[0];
-      if (state.activeFarm === "GP") document.getElementById("fFarmMode").value = "GP";
-
+      state.auth = auth;
+      state.activeFarm = auth.farm === "ALL" ? "PS" : auth.farm;
       document.getElementById("loginCard").classList.add("hidden");
       document.getElementById("appMain").classList.remove("hidden");
-
       renderWorkspace();
       syncAllDatabases(true);
     }
 
     function doLogout() {
-      state.profile = null;
+      state.auth = null;
+      state.batchQueue = [];
+      state.activeMod = "";
+      state.activeQueryKey = "";
+      state.activeAnalysisKey = "";
       document.getElementById("appMain").classList.add("hidden");
       document.getElementById("loginCard").classList.remove("hidden");
       document.getElementById("inpCode").value = "";
-      document.getElementById("roleTxt").textContent = tr("guest");
+      applyLanguageToUI();
     }
 
     function switchFarmScope(f) {
       state.activeFarm = f;
-      if (f === "GP" || f === "PS") {
-        document.getElementById("fFarmMode").value = f;
-      }
       renderWorkspace();
       if (state.activeQueryKey) executePedigreeTileSearch();
     }
 
-    async function pingGasBackend() {
-      if (!APP_CFG.GAS_WEBAPP_URL) return false;
-      try {
-        const res = await fetch(`${APP_CFG.GAS_WEBAPP_URL}?action=ping&t=${Date.now()}`);
-        const j = await res.json();
-        state.gasConnected = Boolean(j && j.ok);
-        return state.gasConnected;
-      } catch (e) {
-        state.gasConnected = false;
-        return false;
-      }
-    }
-
     async function syncAllDatabases(silent = false) {
       if (!silent) showLoader(tr("syncLoading"));
-      await pingGasBackend();
-
       for (const u of APP_CFG.PEDIGREE_JSON_URLS) {
         try {
           const res = await fetch(`${u}?t=${Date.now()}`, { cache: "no-store" });
@@ -720,7 +691,7 @@
             state.pedData = j;
             updateSyncStatusLabels();
             if (!silent) hideLoader();
-            if (state.profile) renderWorkspace();
+            if (state.auth) renderWorkspace();
             return;
           }
         } catch (e) {}
@@ -741,220 +712,447 @@
     }
 
     function renderWorkspace() {
-      if (!state.profile) return;
-      const tier = state.profile.tier;
-      document.getElementById("roleTxt").textContent = `${state.userName} · ${tr(state.profile.rKey)}`;
+      if (!state.auth) return;
+      document.getElementById("roleTxt").textContent = state.userName;
       document.getElementById("farmTxt").textContent = `${tr("farm")}: ${state.activeFarm}`;
 
       const fGroup = document.getElementById("farmSwitchGroup");
-      const fNames = { "ALL": tr("allFarms"), "PS": tr("psFarm"), "GP": tr("gpFarm") };
-      fGroup.innerHTML = state.profile.farms.map(f =>
-        `<button type="button" class="pill-btn ${state.activeFarm === f ? "active" : ""}" onclick="switchFarmScope('${f}')">${fNames[f] || f}</button>`
-      ).join("");
+      if (state.auth.farms.length > 1) {
+        fGroup.innerHTML = ["ALL", "PS", "GP"].map(f =>
+          `<button type="button" class="pill-btn ${state.activeFarm === f ? "active" : ""}" onclick="switchFarmScope('${f}')">${f === "ALL" ? tr("allFarms") : f}</button>`
+        ).join("");
+      } else {
+        fGroup.innerHTML = "";
+      }
 
-      const modGrid = document.getElementById("intakeModuleGrid");
-      modGrid.innerHTML = INTAKE_MODULES.map(m => `
-        <div class="live-tile ${m.cls}" onclick="openIntakeForm('${m.code}')">
+      const intakeMods = [
+        { code: "gestation", badge: "MAT", cls: "c-blue" },
+        { code: "farrowing", badge: "FAR", cls: "c-green" },
+        { code: "boar_semen", badge: "SEM", cls: "c-purple" },
+        { code: "daily_fw", badge: "F/W", cls: "c-amber" },
+        { code: "conformation", badge: "SEL", cls: "c-teal" },
+        { code: "treatment_mortality", badge: "VET", cls: "c-rose" },
+        { code: "malformation_disease", badge: "DEF", cls: "c-orange" },
+        { code: "exit_sales", badge: "OUT", cls: "c-indigo" }
+      ];
+      document.getElementById("intakeModuleGrid").innerHTML = intakeMods.map(m => `
+        <div class="live-tile ${m.cls} ${state.activeMod === m.code ? "selected-tile" : ""}" onclick="openIntakeForm('${m.code}')">
           <div class="t-top">
-            <div class="t-title">${modTitle(m)}</div>
+            <div class="t-title">${tr("m_" + m.code)}</div>
             <span class="t-badge">${m.badge}</span>
           </div>
           <div>
             <div class="t-metric">${tr("tapFill")}</div>
-            <div class="t-sub">${m.zh} / ${m.en}</div>
+            <div class="t-sub">${state.activeFarm}</div>
           </div>
         </div>
       `).join("");
 
       const laSec = document.getElementById("lookupAndAnalysisSection");
-      if (tier < 2) {
+      if (!state.auth.canInfo) {
         laSec.classList.add("hidden");
-        return;
-      }
-      laSec.classList.remove("hidden");
+      } else {
+        laSec.classList.remove("hidden");
+        const ds = state.pedData || {};
+        const pedList = filterByActiveFarm(ds.pedigree || []);
+        const sowCount = pedList.filter(p => p.sex === "FEMALE").length;
+        const boarCount = Object.keys(ds.boar_info || {}).length;
+        let semenCount = 0;
+        Object.values(ds.semen_logs || {}).forEach(arr => { semenCount += (arr || []).length; });
+        const carcassCount = (ds.carcass_sales || []).length;
+        const weanCount = (ds.weaning_selection || []).length;
 
-      const ds = state.pedData || {};
-      const pedList = filterByActiveFarm(ds.pedigree || []);
-      const sowList = pedList.filter(p => p.sex === "FEMALE" || String(p.ear || "").toUpperCase().startsWith("L") || String(p.ear || "").toUpperCase().startsWith("Y"));
-      const boarList = Object.values(ds.boar_info || {});
-      const semenMap = ds.semen_logs || {};
-      let semenTotalCount = 0;
-      Object.keys(semenMap).forEach(k => { semenTotalCount += (semenMap[k] || []).length; });
-      const carcassList = ds.carcass_sales || [];
-
-      const queryTiles = [
-        { key: "q_sow", zh: "查母豬", en: "Sow Query", ms: "Carian Induk", metric: `${sowList.length} Sows`, badge: "SOW", cls: "c-rose", minTier: 2 },
-        { key: "q_boar", zh: "查公豬", en: "Boar Query", ms: "Carian Pejantan", metric: `${boarList.length} Boars`, badge: "BOAR", cls: "c-purple", minTier: 2 },
-        { key: "q_semen", zh: "查精蟲", en: "Semen Query", ms: "Carian Mani", metric: `${semenTotalCount} Logs`, badge: "SEMEN", cls: "c-blue", minTier: 2 },
-        { key: "q_registry", zh: "配種完整與紀錄", en: "Herd Registry", ms: "Rekod Induk", metric: `${pedList.length} Heads`, badge: "REG", cls: "c-cyan", minTier: 2 },
-        { key: "q_farrow", zh: "產房分娩與育成", en: "Farrowing & Wean", ms: "Beranak & Cerai", metric: "Farrow/Wean", badge: "FAR", cls: "c-green", minTier: 2 },
-        { key: "q_mating_audit", zh: "配種防呆與缺陷", en: "Mating & Defects", ms: "Semak Kahwin", metric: "Audit / F%", badge: "AUDIT", cls: "c-amber", minTier: 2 },
-        { key: "q_carcass", zh: "肉豬屠宰回溯", en: "Carcass & ADG", ms: "Jejak Karks", metric: `${carcassList.length} Heads`, badge: "CARCASS", cls: "c-pink", minTier: 2 },
-        { key: "q_tree_right", zh: "向右展開血統書", en: "Pedigree Tree", ms: "Salasilah Kanan", metric: "G4 → G1", badge: "TREE", cls: "c-teal", minTier: 2 },
-        { key: "q_butterfly", zh: "雙翼蝴蝶拓撲樹", en: "Butterfly Tree", ms: "Salasilah 2-Sisi", metric: "Sire ⇄ Dam", badge: "BUTTERFLY", cls: "c-orange", minTier: 2 },
-        { key: "q_relation", zh: "動態關係網交錯", en: "Relation Network", ms: "Peta Hubungan", metric: "Lineage Links", badge: "NETWORK", cls: "c-indigo", minTier: 2 },
-        { key: "q_bloodline", zh: "始祖血脈純度", en: "Founder Bloodline", ms: "Ketulenan Asal", metric: "Founder %", badge: "LINE", cls: "c-lime", minTier: 2 },
-        { key: "q_offspring", zh: "跨代留種追蹤", en: "Offspring F1-F3", ms: "Jejak Keturunan", metric: "Progeny", badge: "F1-F3", cls: "c-slate", minTier: 2 },
-        { key: "q_blup", zh: "BLUP育種與近交", en: "BLUP EBV & F", ms: "Nilai BLUP & F", metric: "EBV / MLI / TSI", badge: "BLUP", cls: "c-amber", minTier: 2 }
-      ];
-
-      document.getElementById("queryTilesGrid").innerHTML = queryTiles
-        .filter(t => tier >= t.minTier)
-        .map(t => {
-          const title = state.lang === "en" ? t.en : (state.lang === "ms" ? t.ms : t.zh);
-          return `
-            <div class="live-tile ${t.cls} ${state.activeQueryKey === t.key ? "selected-tile" : ""}" onclick="openQueryTile('${t.key}', '${title}', '${t.zh} · ${t.en}')">
-              <div class="t-top">
-                <div class="t-title">${title}</div>
-                <span class="t-badge">${t.badge}</span>
-              </div>
-              <div>
-                <div class="t-metric">${t.metric}</div>
-                <div class="t-sub">${t.en}</div>
-              </div>
+        const queryTiles = [
+          { key: "q_sow", badge: "SOW", metric: sowCount, cls: "c-rose" },
+          { key: "q_boar", badge: "BOAR", metric: boarCount, cls: "c-purple" },
+          { key: "q_semen", badge: "SEMEN", metric: semenCount, cls: "c-blue" },
+          { key: "q_registry", badge: "REG", metric: pedList.length, cls: "c-cyan" },
+          { key: "q_farrow", badge: "FAR", metric: sowCount, cls: "c-green" },
+          { key: "q_mating_audit", badge: "AUDIT", metric: "F%", cls: "c-amber" },
+          { key: "q_carcass", badge: "CARC", metric: carcassCount, cls: "c-pink" },
+          { key: "q_tree_right", badge: "TREE", metric: "G4→G1", cls: "c-teal" },
+          { key: "q_butterfly", badge: "2-SIDE", metric: "S⇄D", cls: "c-orange" },
+          { key: "q_relation", badge: "NET", metric: "Links", cls: "c-indigo" },
+          { key: "q_bloodline", badge: "LINE", metric: "%", cls: "c-lime" },
+          { key: "q_offspring", badge: "F1-F3", metric: "Progeny", cls: "c-slate" },
+          { key: "q_blup", badge: "BLUP", metric: "EBV/F", cls: "c-amber" }
+        ];
+        document.getElementById("queryTilesGrid").innerHTML = queryTiles.map(t => `
+          <div class="live-tile ${t.cls} ${state.activeQueryKey === t.key ? "selected-tile" : ""}" onclick="openQueryTile('${t.key}')">
+            <div class="t-top">
+              <div class="t-title">${tr(t.key)}</div>
+              <span class="t-badge">${t.badge}</span>
             </div>
-          `;
-        }).join("");
-
-      const warHeader = document.getElementById("warRoomHeader");
-      const anaGrid = document.getElementById("analysisTilesGrid");
-      if (tier < 3) {
-        warHeader.classList.add("hidden");
-        anaGrid.innerHTML = "";
-        return;
-      }
-      warHeader.classList.remove("hidden");
-
-      const weanSelCount = (ds.weaning_selection || []).length;
-      const analysisTiles = [
-        { key: "a_wean_sel", zh: "本週離乳挑豬指令", en: "Weekly Selection", ms: "Pemilihan Mingguan", metric: `${weanSelCount} Sows`, badge: "WEAN", cls: "c-green", minTier: 3 },
-        { key: "a_dynamics", zh: "8週與12月動態", en: "8W & 12M Dynamics", ms: "Dinamik 8W/12M", metric: "8W / 12M", badge: "TREND", cls: "c-blue", minTier: 3 },
-        { key: "a_repro", zh: "母豬繁殖與難產", en: "Sow Repro & Exit", ms: "Pembiakan Induk", metric: "Parity / Exit", badge: "REPRO", cls: "c-rose", minTier: 3 },
-        { key: "a_breed", zh: "純種遺傳與排行", en: "Genetic & Line Rank", ms: "Kemajuan Genetik", metric: "L / Y / D", badge: "RANK", cls: "c-indigo", minTier: 3 },
-        { key: "a_growth", zh: "生長曲線與發情", en: "Growth & WSI", ms: "Keluk & WSI", metric: "ADG / WSI", badge: "GROWTH", cls: "c-amber", minTier: 3 },
-        { key: "a_semen", zh: "精液生理與時段", en: "Semen & AM/PM", ms: "Fisiologi Mani", metric: "Semen / AM-PM", badge: "SEMEN", cls: "c-purple", minTier: 3 },
-        { key: "a_cross_def", zh: "跨代進展與缺陷", en: "Gen & Defects Audit", ms: "Gen & Kecacatan", metric: "6 Defects", badge: "DEFECT", cls: "c-orange", minTier: 3 },
-        { key: "a_quota", zh: "存欄定額與配額", en: "Herd Quota", ms: "Kuota Ternakan", metric: "GP 105 / PS 2000", badge: "QUOTA", cls: "c-teal", minTier: 3 },
-        { key: "a_conserve", zh: "始祖血脈防斷絕", en: "Conservation", ms: "Pemuliharaan", metric: "<3 Heads", badge: "LINE", cls: "c-cyan", minTier: 3 },
-        { key: "a_audit", zh: "全域安全監控日誌", en: "Security Audit Log", ms: "Log Keselamatan", metric: "Audit Log", badge: "LOG", cls: "c-slate", minTier: 4 }
-      ];
-
-      anaGrid.innerHTML = analysisTiles
-        .filter(t => tier >= t.minTier)
-        .map(t => {
-          const title = state.lang === "en" ? t.en : (state.lang === "ms" ? t.ms : t.zh);
-          return `
-            <div class="live-tile ${t.cls} ${state.activeAnalysisKey === t.key ? "selected-tile" : ""}" onclick="openAnalysisTile('${t.key}', '${title}', '${t.zh} · ${t.en}')">
-              <div class="t-top">
-                <div class="t-title">${title}</div>
-                <span class="t-badge">${t.badge}</span>
-              </div>
-              <div>
-                <div class="t-metric">${t.metric}</div>
-                <div class="t-sub">${t.en}</div>
-              </div>
+            <div>
+              <div class="t-metric">${t.metric}</div>
+              <div class="t-sub">${t.badge}</div>
             </div>
-          `;
-        }).join("");
+          </div>
+        `).join("");
+
+        const analysisTiles = [
+          { key: "a_wean_sel", badge: "WEAN", metric: weanCount, cls: "c-green", show: true },
+          { key: "a_dynamics", badge: "8W/12M", metric: "Trend", cls: "c-blue", show: true },
+          { key: "a_repro", badge: "REPRO", metric: "Parity", cls: "c-rose", show: true },
+          { key: "a_breed", badge: "RANK", metric: "L/Y/D", cls: "c-indigo", show: true },
+          { key: "a_growth", badge: "WSI", metric: "ADG", cls: "c-amber", show: true },
+          { key: "a_semen", badge: "AM/PM", metric: "Semen", cls: "c-purple", show: true },
+          { key: "a_cross_def", badge: "DEF", metric: "6 Types", cls: "c-orange", show: true },
+          { key: "a_quota", badge: "QUOTA", metric: "105/2000", cls: "c-teal", show: true },
+          { key: "a_conserve", badge: "LINE", metric: "<3", cls: "c-cyan", show: true },
+          { key: "a_audit", badge: "LOG", metric: "Audit", cls: "c-slate", show: state.auth.canAudit }
+        ];
+        document.getElementById("analysisTilesGrid").innerHTML = analysisTiles.filter(x => x.show).map(t => `
+          <div class="live-tile ${t.cls} ${state.activeAnalysisKey === t.key ? "selected-tile" : ""}" onclick="openAnalysisTile('${t.key}')">
+            <div class="t-top">
+              <div class="t-title">${tr(t.key)}</div>
+              <span class="t-badge">${t.badge}</span>
+            </div>
+            <div>
+              <div class="t-metric">${t.metric}</div>
+              <div class="t-sub">${t.badge}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (state.activeMod) renderIntakeFormBody();
     }
 
-    function openIntakeForm(modCode) {
-      const mod = INTAKE_MODULES.find(m => m.code === modCode);
-      if (!mod) return;
-      state.activeIntakeMod = modCode;
-      document.getElementById("intakeFormBox").classList.remove("hidden");
-      document.getElementById("intakeFormTitle").textContent = `${modTitle(mod)} (${mod.badge})`;
+    function openIntakeForm(code) {
+      state.activeMod = code;
+      state.batchQueue = [];
+      state.fwTab = "meter";
       document.getElementById("intakeMsg").classList.add("hidden");
-
-      const today = new Date().toISOString().slice(0, 10);
-      document.getElementById("intakeFieldsArea").innerHTML = mod.fields.map(f => {
-        if (f.t === "select") {
-          const opts = (f.opts || []).map(o => {
-            const [val, lbl] = o.split(":");
-            return `<option value="${val}">${lbl || val}</option>`;
-          }).join("");
-          return `<div><label class="lbl">${f.l}</label><select id="fld_${f.k}" class="sel">${opts}</select></div>`;
-        }
-        const defVal = f.t === "date" ? today : "";
-        return `<div><label class="lbl">${f.l}</label><input type="${f.t}" id="fld_${f.k}" class="inp" value="${defVal}" /></div>`;
-      }).join("");
+      document.getElementById("intakeFormBox").classList.remove("hidden");
+      document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: 0`;
+      renderWorkspace();
     }
 
     function closeIntakeForm() {
+      state.activeMod = "";
+      state.batchQueue = [];
       document.getElementById("intakeFormBox").classList.add("hidden");
-      state.activeIntakeMod = "";
+      renderWorkspace();
+    }
+
+    function renderIntakeFormBody() {
+      const k = state.activeMod;
+      const today = new Date().toISOString().slice(0, 10);
+      const isBatch5 = ["gestation", "farrowing", "boar_semen", "exit_sales"].includes(k);
+      document.getElementById("btnNextBatch").classList.toggle("hidden", !isBatch5);
+      document.getElementById("intakeFormTitle").textContent = `${state.activeFarm} · ${tr("m_" + k)}`;
+
+      const psBox = document.getElementById("psExtraBox");
+      if (state.activeFarm === "PS") {
+        psBox.classList.remove("hidden");
+        psBox.innerHTML = `
+          <div><label class="lbl">${tr("psWing")}</label><input id="psWing" class="inp" /></div>
+          <div><label class="lbl">${tr("psRoom")}</label><input id="psRoom" class="inp" /></div>
+        `;
+      } else {
+        psBox.classList.add("hidden");
+        psBox.innerHTML = "";
+      }
+
+      const area = document.getElementById("intakeFieldsArea");
+      const baseIdx = state.batchQueue.length * 5;
+
+      if (k === "gestation") {
+        area.innerHTML = [0,1,2,3,4].map(i => `
+          <div class="batch-item">
+            <div class="batch-head">${tr("slotNo")} ${baseIdx + i + 1}</div>
+            <div class="form-grid">
+              <div><label class="lbl">${tr("sowEar")}</label><input class="inp g_sow" /></div>
+              <div><label class="lbl">${tr("boarEar")}</label><input class="inp g_boar" /></div>
+              <div><label class="lbl">${tr("heatDate")}</label><input type="date" class="inp g_heat" value="${today}" /></div>
+              <div><label class="lbl">${tr("mateDate")}</label><input type="date" class="inp g_mate" value="${today}" /></div>
+            </div>
+          </div>
+        `).join("");
+      } else if (k === "farrowing") {
+        area.innerHTML = [0,1,2,3,4].map(i => `
+          <div class="batch-item">
+            <div class="batch-head">${tr("slotNo")} ${baseIdx + i + 1}</div>
+            <div class="form-grid">
+              <div><label class="lbl">${tr("sowEar")}</label><input class="inp f_sow" /></div>
+              <div><label class="lbl">${tr("date")}</label><input type="date" class="inp f_date" value="${today}" /></div>
+              <div><label class="lbl">${tr("bornTotal")}</label><input type="number" class="inp f_tb" /></div>
+              <div><label class="lbl">${tr("bornAlive")}</label><input type="number" class="inp f_ba" /></div>
+              <div><label class="lbl">${tr("stillborn")}</label><input type="number" class="inp f_sb" /></div>
+              <div><label class="lbl">${tr("mummy")}</label><input type="number" class="inp f_mm" /></div>
+              <div><label class="lbl">${tr("weanCount")}</label><input type="number" class="inp f_wc" /></div>
+              <div><label class="lbl">${tr("weanWt")}</label><input type="number" step="0.1" class="inp f_ww" /></div>
+            </div>
+          </div>
+        `).join("");
+      } else if (k === "boar_semen") {
+        area.innerHTML = [0,1,2,3,4].map(i => `
+          <div class="batch-item">
+            <div class="batch-head">${tr("slotNo")} ${baseIdx + i + 1}</div>
+            <div class="form-grid">
+              <div><label class="lbl">${tr("boarEar")}</label><input class="inp b_ear" /></div>
+              <div><label class="lbl">${tr("date")}</label><input type="date" class="inp b_date" value="${today}" /></div>
+              <div><label class="lbl">${tr("volMl")}</label><input type="number" step="0.1" class="inp b_vol" /></div>
+              <div><label class="lbl">${tr("motility")}</label><input type="number" step="0.1" class="inp b_mot" /></div>
+            </div>
+          </div>
+        `).join("");
+      } else if (k === "daily_fw") {
+        const codes = ["301","302","303","304","305","306","307","308"];
+        area.innerHTML = `
+          <div class="pill-group" style="margin-bottom:8px;">
+            <button type="button" class="pill-btn ${state.fwTab==='meter'?'active':''}" onclick="state.fwTab='meter';renderIntakeFormBody();">${tr("fwMeterTab")}</button>
+            <button type="button" class="pill-btn ${state.fwTab==='feed'?'active':''}" onclick="state.fwTab='feed';renderIntakeFormBody();">${tr("fwFeedTab")}</button>
+          </div>
+          <div class="form-grid">
+            <div><label class="lbl">${tr("date")}</label><input type="date" id="fw_date" class="inp" value="${today}" /></div>
+            <div><label class="lbl">${tr("tempAm")}</label><input type="number" step="0.1" id="fw_tam" class="inp" /></div>
+            <div><label class="lbl">${tr("tempPm")}</label><input type="number" step="0.1" id="fw_tpm" class="inp" /></div>
+          </div>
+          ${state.fwTab === "meter" ? `
+            <div class="form-grid">
+              <div><label class="lbl">${tr("meterAm")}</label><input type="number" step="0.01" id="fw_mam" class="inp" /></div>
+              <div><label class="lbl">${tr("meterPm")}</label><input type="number" step="0.01" id="fw_mpm" class="inp" /></div>
+              <div><label class="lbl">Gestation</label><input type="number" id="fw_h_gest" class="inp" /></div>
+              <div><label class="lbl">Farrowing</label><input type="number" id="fw_h_farr" class="inp" /></div>
+              <div><label class="lbl">Nursery</label><input type="number" id="fw_h_nurs" class="inp" /></div>
+              <div><label class="lbl">Boar</label><input type="number" id="fw_h_boar" class="inp" /></div>
+              <div><label class="lbl">Porker</label><input type="number" id="fw_h_pork" class="inp" /></div>
+            </div>
+          ` : `
+            <div class="form-grid">
+              ${codes.map(c => `<div><label class="lbl">${c}</label><input type="number" step="0.5" class="inp fw_bag" data-code="${c}" /></div>`).join("")}
+            </div>
+            <div class="form-grid">
+              ${[0,1,2,3].map(n => `
+                <div><label class="lbl">${tr("customFeed")} ${n+1}</label><input class="inp fw_ccode" /></div>
+                <div><label class="lbl">${tr("customBags")} ${n+1}</label><input type="number" step="0.5" class="inp fw_cbag" /></div>
+              `).join("")}
+            </div>
+          `}
+        `;
+      } else if (k === "conformation") {
+        area.innerHTML = `
+          <div class="form-grid">
+            <div><label class="lbl">${tr("sowEar")}</label><input id="c_ear" class="inp" /></div>
+            <div><label class="lbl">${tr("sex")}</label><select id="c_sex" class="sel"><option value="female">${tr("female")}</option><option value="male">${tr("male")}</option></select></div>
+            <div><label class="lbl">${tr("breed")}</label><input id="c_breed" class="inp" /></div>
+            <div><label class="lbl">${tr("date")}</label><input type="date" id="c_date" class="inp" value="${today}" /></div>
+            <div><label class="lbl">${tr("wtKg")}</label><input type="number" step="0.1" id="c_wt" class="inp" /></div>
+            <div><label class="lbl">${tr("teatL")}</label><input type="number" id="c_tl" class="inp" /></div>
+            <div><label class="lbl">${tr("teatR")}</label><input type="number" id="c_tr" class="inp" /></div>
+            <div><label class="lbl">${tr("chestG")}</label><input type="number" step="0.1" id="c_chest" class="inp" /></div>
+            <div><label class="lbl">${tr("legF")}</label><input type="number" step="0.1" id="c_lf" class="inp" /></div>
+            <div><label class="lbl">${tr("legR")}</label><input type="number" step="0.1" id="c_lr" class="inp" /></div>
+            <div>
+              <label class="lbl">${tr("backLen")}</label>
+              <input type="number" step="0.1" id="c_back" class="inp" />
+              <div class="hint">${tr("backHint")}</div>
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label class="lbl">${tr("traitNote")}</label>
+            <textarea id="c_note" class="txt" rows="2"></textarea>
+          </div>
+        `;
+      } else if (k === "treatment_mortality") {
+        area.innerHTML = `
+          <div class="chk-row"><label class="chk-lbl"><input type="checkbox" id="v_nopiglet" /> ${tr("pigletNoEar")}</label></div>
+          ${[0,1,2].map(i => `
+            <div class="batch-item">
+              <div class="batch-head">${tr("slotNo")} ${i + 1}</div>
+              <div class="form-grid">
+                <div><label class="lbl">${tr("sowEar")}</label><input class="inp v_ear" /></div>
+                <div><label class="lbl">${tr("drug")}</label><input class="inp v_drug" /></div>
+                <div><label class="lbl">${tr("reason")}</label><input class="inp v_reason" /></div>
+                <div><label class="lbl">${tr("date")}</label><input type="date" class="inp v_date" value="${today}" /></div>
+              </div>
+            </div>
+          `).join("")}
+        `;
+      } else if (k === "malformation_disease") {
+        area.innerHTML = `
+          <div class="form-grid">
+            <div><label class="lbl">${tr("earOrSow")}</label><input id="d_ear" class="inp" /></div>
+            <div><label class="lbl">${tr("defCount")}</label><input type="number" id="d_cnt" class="inp" /></div>
+            <div><label class="lbl">${tr("date")}</label><input type="date" id="d_date" class="inp" value="${today}" /></div>
+          </div>
+          <div class="chk-row">
+            <label class="chk-lbl"><input type="checkbox" class="d_chk" value="head" /> ${tr("defHead")}</label>
+            <label class="chk-lbl"><input type="checkbox" class="d_chk" value="tail" /> ${tr("defTail")}</label>
+            <label class="chk-lbl"><input type="checkbox" class="d_chk" value="vulva" /> ${tr("defVulva")}</label>
+            <label class="chk-lbl"><input type="checkbox" class="d_chk" value="leg" /> ${tr("defLeg")}</label>
+          </div>
+          <div style="margin-top:8px;">
+            <label class="lbl">${tr("defOther")}</label>
+            <input id="d_other" class="inp" />
+          </div>
+        `;
+      } else if (k === "exit_sales") {
+        area.innerHTML = [0,1,2,3,4].map(i => `
+          <div class="batch-item">
+            <div class="batch-head">${tr("slotNo")} ${baseIdx + i + 1}</div>
+            <div class="form-grid">
+              <div><label class="lbl">${tr("saleEar")}</label><input class="inp e_ear" /></div>
+              <div><label class="lbl">${tr("saleWt")}</label><input type="number" step="0.1" class="inp e_wt" /></div>
+              <div><label class="lbl">${tr("date")}</label><input type="date" class="inp e_date" value="${today}" /></div>
+              <div><label class="lbl">${tr("note")}</label><input class="inp e_note" /></div>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function collectCurrentRows() {
+      const k = state.activeMod, rows = [];
+      if (k === "gestation") {
+        document.querySelectorAll(".g_sow").forEach((el, i) => {
+          if (el.value.trim()) rows.push({
+            ear_tag: el.value.trim(),
+            service_boar_tag: document.querySelectorAll(".g_boar")[i].value.trim(),
+            heat_date: document.querySelectorAll(".g_heat")[i].value,
+            breeding_date: document.querySelectorAll(".g_mate")[i].value
+          });
+        });
+      } else if (k === "farrowing") {
+        document.querySelectorAll(".f_sow").forEach((el, i) => {
+          if (el.value.trim()) rows.push({
+            sow_ear_tag: el.value.trim(),
+            record_date: document.querySelectorAll(".f_date")[i].value,
+            total_born: document.querySelectorAll(".f_tb")[i].value,
+            born_alive: document.querySelectorAll(".f_ba")[i].value,
+            stillborn: document.querySelectorAll(".f_sb")[i].value,
+            mummified: document.querySelectorAll(".f_mm")[i].value,
+            weaned_count: document.querySelectorAll(".f_wc")[i].value,
+            wean_litter_wt_kg: document.querySelectorAll(".f_ww")[i].value
+          });
+        });
+      } else if (k === "boar_semen") {
+        document.querySelectorAll(".b_ear").forEach((el, i) => {
+          if (el.value.trim()) rows.push({
+            boar_ear_tag: el.value.trim(),
+            collection_date: document.querySelectorAll(".b_date")[i].value,
+            volume_ml: document.querySelectorAll(".b_vol")[i].value,
+            motility_pct: document.querySelectorAll(".b_mot")[i].value
+          });
+        });
+      } else if (k === "exit_sales") {
+        document.querySelectorAll(".e_ear").forEach((el, i) => {
+          if (el.value.trim()) rows.push({
+            ear_tags_list: el.value.trim(),
+            total_weight_kg: document.querySelectorAll(".e_wt")[i].value,
+            record_date: document.querySelectorAll(".e_date")[i].value,
+            brief_note: document.querySelectorAll(".e_note")[i].value
+          });
+        });
+      } else if (k === "daily_fw") {
+        const feeds = {};
+        document.querySelectorAll(".fw_bag").forEach(el => { if (el.value) feeds[el.dataset.code] = el.value; });
+        const custom = [];
+        document.querySelectorAll(".fw_ccode").forEach((el, i) => {
+          const bag = document.querySelectorAll(".fw_cbag")[i].value;
+          if (el.value.trim() || bag) custom.push({ code: el.value.trim(), bags: bag });
+        });
+        rows.push({
+          record_date: document.getElementById("fw_date")?.value || "",
+          temp_am_c: document.getElementById("fw_tam")?.value || "",
+          temp_pm_c: document.getElementById("fw_tpm")?.value || "",
+          water_meter_am: document.getElementById("fw_mam")?.value || "",
+          water_meter_pm: document.getElementById("fw_mpm")?.value || "",
+          head_stages: {
+            gest: document.getElementById("fw_h_gest")?.value || "",
+            farr: document.getElementById("fw_h_farr")?.value || "",
+            nurs: document.getElementById("fw_h_nurs")?.value || "",
+            boar: document.getElementById("fw_h_boar")?.value || "",
+            pork: document.getElementById("fw_h_pork")?.value || ""
+          },
+          feeds, custom
+        });
+      } else if (k === "conformation") {
+        rows.push({
+          ear_tag: document.getElementById("c_ear")?.value.trim() || "",
+          sex: document.getElementById("c_sex")?.value || "",
+          breed: document.getElementById("c_breed")?.value.trim() || "",
+          test_date: document.getElementById("c_date")?.value || "",
+          test_weight_kg: document.getElementById("c_wt")?.value || "",
+          left_teats: document.getElementById("c_tl")?.value || "",
+          right_teats: document.getElementById("c_tr")?.value || "",
+          chest_girth_cm: document.getElementById("c_chest")?.value || "",
+          front_leg_h: document.getElementById("c_lf")?.value || "",
+          rear_leg_h: document.getElementById("c_lr")?.value || "",
+          back_length_cm: document.getElementById("c_back")?.value || "",
+          special_traits: document.getElementById("c_note")?.value.trim() || ""
+        });
+      } else if (k === "treatment_mortality") {
+        const noPig = Boolean(document.getElementById("v_nopiglet")?.checked);
+        document.querySelectorAll(".v_ear").forEach((el, i) => {
+          const ear = el.value.trim(), drug = document.querySelectorAll(".v_drug")[i].value.trim(), reason = document.querySelectorAll(".v_reason")[i].value.trim();
+          if (ear || drug || reason || noPig) rows.push({
+            ear_tags_list: ear, no_ear_tag_piglet: noPig, medication_option: drug, exit_reason: reason,
+            record_date: document.querySelectorAll(".v_date")[i].value
+          });
+        });
+      } else if (k === "malformation_disease") {
+        const chks = [...document.querySelectorAll(".d_chk:checked")].map(x => x.value);
+        const other = document.getElementById("d_other")?.value.trim() || "";
+        if (other) chks.push(other);
+        rows.push({
+          ear_or_sow: document.getElementById("d_ear")?.value.trim() || "",
+          affected_count: document.getElementById("d_cnt")?.value || "",
+          record_date: document.getElementById("d_date")?.value || "",
+          selected_items: chks
+        });
+      }
+      return rows;
+    }
+
+    function saveCurrentBatchToQueue() {
+      collectCurrentRows().forEach(r => state.batchQueue.push(r));
+      document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: ${state.batchQueue.length}`;
+      renderIntakeFormBody();
     }
 
     async function submitFieldIntake() {
-      const mod = INTAKE_MODULES.find(m => m.code === state.activeIntakeMod);
-      if (!mod) return;
+      const rows = state.batchQueue.concat(collectCurrentRows());
       const msgBox = document.getElementById("intakeMsg");
-
-      const dataObj = {};
-      mod.fields.forEach(f => {
-        const el = document.getElementById(`fld_${f.k}`);
-        if (el) dataObj[f.k] = el.value;
-      });
-
       const payload = {
         token: APP_CFG.API_TOKEN,
-        module: mod.code,
+        module: state.activeMod,
         common: {
-          farm_mode: document.getElementById("fFarmMode").value,
-          wing: document.getElementById("fWing").value,
-          room: document.getElementById("fRoom").value.trim(),
-          location: `${document.getElementById("fWing").value}-${document.getElementById("fRoom").value.trim()}`,
-          batch: {
-            w1: document.getElementById("fW1").value.trim(),
-            w2: document.getElementById("fW2").value.trim(),
-            w3: document.getElementById("fW3").value.trim()
-          }
+          farm_mode: state.activeFarm,
+          wing: document.getElementById("psWing")?.value.trim() || "",
+          room: document.getElementById("psRoom")?.value.trim() || "",
+          batch: {}
         },
-        data: dataObj,
-        meta: {
-          worker_name: state.userName,
-          role_level: state.profile ? state.profile.role : "basic",
-          ui_lang: state.lang,
-          submitted_at: new Date().toISOString()
-        }
+        records: rows.map(d => ({ data: d })),
+        meta: { worker_name: state.userName, role_level: state.auth.code, ui_lang: state.lang }
       };
-
       showLoader(tr("syncLoading"));
       try {
-        const res = await fetch(APP_CFG.GAS_WEBAPP_URL, {
-          method: "POST",
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(APP_CFG.GAS_WEBAPP_URL, { method: "POST", body: JSON.stringify(payload) });
         const j = await res.json();
         hideLoader();
-        if (j && j.ok) {
-          msgBox.className = "ok-box";
-          msgBox.textContent = `OK · ${j.rowId} · ${j.receivedAt}`;
-          msgBox.classList.remove("hidden");
-        } else {
-          msgBox.className = "err-box";
-          msgBox.textContent = `ERR · ${(j && j.error) || "Error"}`;
-          msgBox.classList.remove("hidden");
-        }
+        msgBox.className = j && j.ok ? "ok-box" : "err-box";
+        msgBox.textContent = j && j.ok ? `${tr("sentOk")} (${j.rowId})` : `${tr("sentErr")}: ${(j && j.error) || ""}`;
+        msgBox.classList.remove("hidden");
+        state.batchQueue = [];
+        document.getElementById("queueTxt").textContent = `${tr("queueLbl")}: 0`;
       } catch (e) {
         hideLoader();
         msgBox.className = "err-box";
-        msgBox.textContent = `ERR · ${e.message}`;
+        msgBox.textContent = `${tr("sentErr")}: ${e.message}`;
         msgBox.classList.remove("hidden");
       }
     }
 
-    async function openQueryTile(key, title, sub) {
+    function openQueryTile(key) {
       state.activeQueryKey = key;
       renderWorkspace();
       const panel = document.getElementById("queryDetailPanel");
       panel.classList.remove("hidden");
-      document.getElementById("qPanelTitle").textContent = title;
-      document.getElementById("qPanelSub").textContent = sub;
-      document.getElementById("qPanelVisualArea").innerHTML = "";
-      document.getElementById("qPanelTableArea").innerHTML = "";
-
-      if (!state.pedData) await syncAllDatabases(false);
+      document.getElementById("qPanelTitle").textContent = tr(key);
+      document.getElementById("qPanelSub").textContent = state.activeFarm;
       executePedigreeTileSearch();
       panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -965,71 +1163,46 @@
       renderWorkspace();
     }
 
-    async function queryGasBackend_(category, earTag) {
-      if (!APP_CFG.GAS_WEBAPP_URL || !state.profile) return null;
-      try {
-        const u = `${APP_CFG.GAS_WEBAPP_URL}?action=query&token=${encodeURIComponent(APP_CFG.API_TOKEN)}&pass=${encodeURIComponent(state.profile.code)}&category=${encodeURIComponent(category)}&ear_tag=${encodeURIComponent(earTag)}&farm=${encodeURIComponent(state.activeFarm)}&lang=${encodeURIComponent(state.lang)}&worker_name=${encodeURIComponent(state.userName)}`;
-        const r = await fetch(u);
-        const j = await r.json();
-        if (j && j.ok && j.data) return j.data;
-      } catch (e) {}
-      return null;
-    }
-
     function renderSvgTreeDiagram(mode, target, relatives) {
       const g1 = target.g1_nodes || {};
       const sireRoot = target.g5_sire || target.g3_sire_line || "-";
       const damRoot = target.g5_dam || target.g3_dam_line || "-";
-      const ss = target.ss_line || "-";
-      const sd = target.sd_line || "-";
-      const ds = target.ds_line || "-";
-      const dd = target.dd_line || "-";
-      const g1Left = [g1.sss, g1.ssd, g1.sds, g1.sdd].filter(x => x && x !== "-").join(" / ") || "-";
-      const g1Right = [g1.dss, g1.dsd, g1.dds, g1.ddd].filter(x => x && x !== "-").join(" / ") || "-";
+      const ss = target.ss_line || "-", sd = target.sd_line || "-", ds = target.ds_line || "-", dd = target.dd_line || "-";
+      const g1L = [g1.sss, g1.ssd, g1.sds, g1.sdd].filter(x => x && x !== "-").join(" / ") || "-";
+      const g1R = [g1.dss, g1.dsd, g1.dds, g1.ddd].filter(x => x && x !== "-").join(" / ") || "-";
 
       if (mode === "q_butterfly") {
         return `
           <div class="diagram-box">
-            <svg viewBox="0 0 820 270" width="100%" style="max-width:820px; height:auto; display:block; margin:0 auto;">
-              <!-- 雙翼蝴蝶連線 -->
+            <svg viewBox="0 0 820 270" width="100%" style="max-width:820px;height:auto;display:block;margin:0 auto;">
               <line x1="210" y1="65" x2="365" y2="135" stroke="#2563eb" stroke-width="2.5" />
               <line x1="210" y1="135" x2="365" y2="135" stroke="#3b82f6" stroke-width="2" />
               <line x1="210" y1="205" x2="365" y2="135" stroke="#60a5fa" stroke-width="2" />
               <line x1="455" y1="135" x2="610" y2="65" stroke="#e11d48" stroke-width="2.5" />
               <line x1="455" y1="135" x2="610" y2="135" stroke="#f43f5e" stroke-width="2" />
               <line x1="455" y1="135" x2="610" y2="205" stroke="#fb7185" stroke-width="2" />
-
-              <!-- 中心個體 -->
               <rect x="355" y="102" width="110" height="66" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" />
               <text x="410" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">${target.ear}</text>
               <text x="410" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">${target.breed} · ${target.grade}</text>
               <text x="410" y="160" text-anchor="middle" font-size="10" fill="#15803d">F: ${target.inbreeding_f || "0"}</text>
-
-              <!-- 左翼父系 -->
               <rect x="20" y="42" width="190" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
-              <text x="115" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">♂ Sire: ${sireRoot}</text>
+              <text x="115" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">${tr("svgSire")}: ${sireRoot}</text>
               <text x="115" y="76" text-anchor="middle" font-size="10" fill="#1d4ed8">SS: ${ss}</text>
-
               <rect x="20" y="113" width="190" height="44" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8" />
               <text x="115" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">SD: ${sd}</text>
-              <text x="115" y="147" text-anchor="middle" font-size="10" fill="#4338ca">Line: ${target.g3_sire_line || "-"}</text>
-
+              <text x="115" y="147" text-anchor="middle" font-size="10" fill="#4338ca">${target.g3_sire_line || "-"}</text>
               <rect x="20" y="184" width="190" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
-              <text x="115" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">G1 Sire Wing</text>
-              <text x="115" y="218" text-anchor="middle" font-size="10" fill="#475569">${g1Left}</text>
-
-              <!-- 右翼母系 -->
+              <text x="115" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${tr("svgSireWing")}</text>
+              <text x="115" y="218" text-anchor="middle" font-size="10" fill="#475569">${g1L}</text>
               <rect x="610" y="42" width="190" height="44" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" />
-              <text x="705" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">♀ Dam: ${damRoot}</text>
+              <text x="705" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">${tr("svgDam")}: ${damRoot}</text>
               <text x="705" y="76" text-anchor="middle" font-size="10" fill="#be123c">DS: ${ds}</text>
-
               <rect x="610" y="113" width="190" height="44" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.8" />
               <text x="705" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#831843">DD: ${dd}</text>
-              <text x="705" y="147" text-anchor="middle" font-size="10" fill="#9d174d">Line: ${target.g3_dam_line || "-"}</text>
-
+              <text x="705" y="147" text-anchor="middle" font-size="10" fill="#9d174d">${target.g3_dam_line || "-"}</text>
               <rect x="610" y="184" width="190" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
-              <text x="705" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">G1 Dam Wing</text>
-              <text x="705" y="218" text-anchor="middle" font-size="10" fill="#475569">${g1Right}</text>
+              <text x="705" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">${tr("svgDamWing")}</text>
+              <text x="705" y="218" text-anchor="middle" font-size="10" fill="#475569">${g1R}</text>
             </svg>
           </div>
         `;
@@ -1037,60 +1210,46 @@
 
       if (mode === "q_relation") {
         const relNodes = (relatives || []).slice(0, 6);
-        const linesSvg = relNodes.map((_, idx) => {
-          const y2 = 38 + idx * 36;
-          return `<line x1="210" y1="125" x2="470" y2="${y2}" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4,3" />`;
-        }).join("");
-        const nodesSvg = relNodes.map((r, idx) => {
-          const y2 = 22 + idx * 36;
-          return `
-            <rect x="470" y="${y2}" width="260" height="28" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
-            <text x="600" y="${y2 + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">${r.ear} (${r.breed}) · ${r.g3_sire_line || "-"} × ${r.g3_dam_line || "-"}</text>
-          `;
-        }).join("");
+        const linesSvg = relNodes.map((_, idx) => `<line x1="210" y1="125" x2="470" y2="${38 + idx * 36}" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4,3" />`).join("");
+        const nodesSvg = relNodes.map((r, idx) => `
+          <rect x="470" y="${22 + idx * 36}" width="260" height="28" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+          <text x="600" y="${40 + idx * 36}" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">${r.ear} (${r.breed}) · ${r.g3_sire_line || "-"} × ${r.g3_dam_line || "-"}</text>
+        `).join("");
         return `
           <div class="diagram-box">
-            <svg viewBox="0 0 760 ${Math.max(240, relNodes.length * 38 + 20)}" width="100%" style="max-width:760px; height:auto; display:block; margin:0 auto;">
+            <svg viewBox="0 0 760 ${Math.max(240, relNodes.length * 38 + 20)}" width="100%" style="max-width:760px;height:auto;display:block;margin:0 auto;">
               ${linesSvg}
               <rect x="30" y="92" width="180" height="66" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
               <text x="120" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">${target.ear}</text>
-              <text x="120" y="138" text-anchor="middle" font-size="11" fill="#1d4ed8">Links: ${relatives.length}</text>
+              <text x="120" y="138" text-anchor="middle" font-size="11" fill="#1d4ed8">${tr("svgLinks")}: ${relatives.length}</text>
               ${nodesSvg}
             </svg>
           </div>
         `;
       }
 
-      // 向右展開血統書 (q_tree_right)
       return `
         <div class="diagram-box">
-          <svg viewBox="0 0 820 220" width="100%" style="max-width:820px; height:auto; display:block; margin:0 auto;">
+          <svg viewBox="0 0 820 220" width="100%" style="max-width:820px;height:auto;display:block;margin:0 auto;">
             <line x1="170" y1="110" x2="290" y2="65" stroke="#2563eb" stroke-width="2.2" />
             <line x1="170" y1="110" x2="290" y2="155" stroke="#e11d48" stroke-width="2.2" />
             <line x1="470" y1="65" x2="550" y2="45" stroke="#2563eb" stroke-width="1.8" />
             <line x1="470" y1="65" x2="550" y2="88" stroke="#3b82f6" stroke-width="1.8" />
             <line x1="470" y1="155" x2="550" y2="132" stroke="#e11d48" stroke-width="1.8" />
             <line x1="470" y1="155" x2="550" y2="175" stroke="#f43f5e" stroke-width="1.8" />
-
             <rect x="20" y="82" width="150" height="56" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2" />
             <text x="95" y="106" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">${target.ear}</text>
-            <text x="95" y="124" text-anchor="middle" font-size="11" fill="#166534">${target.breed} · G${target.gen_num || 4}</text>
-
+            <text x="95" y="124" text-anchor="middle" font-size="11" fill="#166534">${target.breed} · ${tr("svgGen")}${target.gen_num || 4}</text>
             <rect x="290" y="42" width="180" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
-            <text x="380" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">♂ ${sireRoot}</text>
-
+            <text x="380" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">${tr("svgSire")}: ${sireRoot}</text>
             <rect x="290" y="134" width="180" height="44" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8" />
-            <text x="380" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">♀ ${damRoot}</text>
-
+            <text x="380" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">${tr("svgDam")}: ${damRoot}</text>
             <rect x="550" y="26" width="245" height="32" rx="6" fill="#eff6ff" stroke="#60a5fa" />
-            <text x="672" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">SS: ${ss} | G1: ${g1Left}</text>
-
+            <text x="672" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">SS: ${ss} | G1: ${g1L}</text>
             <rect x="550" y="72" width="245" height="32" rx="6" fill="#eff6ff" stroke="#93c5fd" />
             <text x="672" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">SD: ${sd}</text>
-
             <rect x="550" y="116" width="245" height="32" rx="6" fill="#fff1f2" stroke="#fda4af" />
-            <text x="672" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">DS: ${ds} | G1: ${g1Right}</text>
-
+            <text x="672" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">DS: ${ds} | G1: ${g1R}</text>
             <rect x="550" y="160" width="245" height="32" rx="6" fill="#fff1f2" stroke="#fecdd3" />
             <text x="672" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">DD: ${dd}</text>
           </svg>
@@ -1111,23 +1270,18 @@
       });
       const maxVal = Math.max(1, ...items.map(x => x.numVal));
       const palette = ["#2563eb", "#10b981", "#8b5cf6", "#f59e0b", "#ef4444", "#06b6d4", "#ec4899", "#6366f1", "#14b8a6"];
-
       const bars = items.map((it, i) => {
-        const h = Math.max(8, Math.round((it.numVal / maxVal) * 120));
-        const x = 48 + i * 74;
-        const y = 155 - h;
-        const col = palette[i % palette.length];
-        return `
-          <rect x="${x}" y="${y}" width="42" height="${h}" rx="5" fill="${col}" />
+        const h = Math.max(8, Math.round((it.numVal / maxVal) * 115));
+        const x = 48 + i * 74, y = 158 - h, col = palette[i % palette.length];
+        return `<rect x="${x}" y="${y}" width="42" height="${h}" rx="5" fill="${col}" />
           <text x="${x + 21}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${it.numVal}</text>
-          <text x="${x + 21}" y="172" text-anchor="middle" font-size="10" fill="#334155">${it.label}</text>
-        `;
+          <text x="${x + 21}" y="175" text-anchor="middle" font-size="10" fill="#334155">${it.label}</text>`;
       }).join("");
-
       return `
         <div class="chart-box">
-          <svg viewBox="0 0 ${Math.max(460, items.length * 78 + 60)} 190" width="100%" style="max-width:780px; height:auto; display:block; margin:0 auto;">
-            <line x1="36" y1="155" x2="${Math.max(440, items.length * 78 + 45)}" y2="155" stroke="#94a3b8" stroke-width="1.5" />
+          <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">${tr("chartTitle")}</div>
+          <svg viewBox="0 0 ${Math.max(460, items.length * 78 + 60)} 190" width="100%" style="max-width:780px;height:auto;display:block;margin:0 auto;">
+            <line x1="36" y1="158" x2="${Math.max(440, items.length * 78 + 45)}" y2="158" stroke="#94a3b8" stroke-width="1.5" />
             ${bars}
           </svg>
         </div>
@@ -1150,68 +1304,60 @@
       const carcassList = ds.carcass_sales || [];
 
       if (key === "q_sow") {
-        const sows = pedList.filter(p => p.sex === "FEMALE" || String(p.ear || "").toUpperCase().startsWith("L") || String(p.ear || "").toUpperCase().startsWith("Y"));
-        const hits = sows.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
-        metaEl.textContent = `${hits.length} (${state.activeFarm})`;
+        const hits = pedList.filter(p => p.sex === "FEMALE" && (!kw || JSON.stringify(p).toUpperCase().includes(kw)));
+        metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear\n耳號", "Breed\n品系", "Parity\n胎次", "Mate\n配種公豬", "NBA\n活仔", "Weaned\n離乳", "Grade\n等級", "DOD\n離場"],
+          [tr("h_ear"), tr("h_breed"), tr("h_parity"), tr("h_mate"), tr("h_nba"), tr("h_wean"), tr("h_grade"), tr("h_dod")],
           hits.slice(0, 100).map(p => [p.ear, p.breed, p.parity, p.mate, p.born_alive, p.weaning, p.grade, p.dod])
         );
       } else if (key === "q_boar") {
         const hits = boarList.filter(b => !kw || JSON.stringify(b).toUpperCase().includes(kw));
         metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear\n耳號", "Breed\n品系", "Grade\n評級", "Cols\n採精次", "Mated\n配種數", "Far%\n分娩率", "Vit%\n活力", "Vol\n採精量", "Score\n評分", "Status\n狀態"],
+          [tr("h_ear"), tr("h_breed"), tr("h_grade"), tr("h_cols"), tr("h_mated"), tr("h_far"), tr("h_vit"), tr("h_vol"), tr("h_score"), tr("h_status")],
           hits.slice(0, 100).map(b => [b.ear, b.breed, b.boar_grade || "-", b.collections, b.sows_mated, b.farrow_rate, b.avg_vitality, b.avg_vol, b.comp_score, b.status])
         );
       } else if (key === "q_semen") {
-        const flatSemen = [];
-        Object.keys(semenMap).forEach(boarEar => {
-          (semenMap[boarEar] || []).forEach(log => flatSemen.push({ boarEar, ...log }));
-        });
-        const hits = flatSemen.filter(s => !kw || JSON.stringify(s).toUpperCase().includes(kw));
+        const flat = [];
+        Object.keys(semenMap).forEach(ear => (semenMap[ear] || []).forEach(l => flat.push({ ear, ...l })));
+        const hits = flat.filter(s => !kw || JSON.stringify(s).toUpperCase().includes(kw));
         metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear\n耳號", "Date\n日期", "Rest\n間隔", "Vol\n量(mL)", "Conc\n濃度", "Vit\n活力", "TMS\n精子", "Doses\n瓶數", "Far%\n分娩率"],
-          hits.slice(0, 120).map(s => [s.boarEar, s.date, s.rest_days, s.vol, s.conc, s.vitality, s.tms, s.doses, s.farrow_rate])
+          [tr("h_ear"), tr("h_date"), tr("h_rest"), tr("h_vol"), tr("h_conc"), tr("h_vit"), tr("h_tms"), tr("h_doses"), tr("h_far")],
+          hits.slice(0, 120).map(s => [s.ear, s.date, s.rest_days, s.vol, s.conc, s.vitality, s.tms, s.doses, s.farrow_rate])
         );
       } else if (key === "q_registry") {
         const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
-        metaEl.textContent = `${hits.length} (${state.activeFarm})`;
+        metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear\n耳號", "Breed\n品系", "Sex\n性別", "Parity\n胎次", "Mate\n配種公豬", "Date\n配種日", "Grade\n等級", "DOD\n離場"],
+          [tr("h_ear"), tr("h_breed"), tr("h_sex"), tr("h_parity"), tr("h_mate"), tr("h_date"), tr("h_grade"), tr("h_dod")],
           hits.slice(0, 100).map(p => [p.ear, p.breed, p.sex, p.parity, p.mate, p.mating_date, p.grade, p.dod])
         );
       } else if (key === "q_farrow") {
         const hits = pedList.filter(p => p.sex === "FEMALE" && (!kw || JSON.stringify(p).toUpperCase().includes(kw)));
         metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear\n耳號", "Breed\n品系", "Parity\n胎次", "Batch\n三週次", "TB\n總產", "NBA\n活仔", "SB\n白胎", "Wean\n離乳", "BWT\n初生重", "WWT\n離乳重"],
+          [tr("h_ear"), tr("h_breed"), tr("h_parity"), tr("h_batch"), tr("h_tb"), tr("h_nba"), tr("h_sb"), tr("h_wean"), tr("h_bwt"), tr("h_wwt")],
           hits.slice(0, 100).map(p => [p.ear, p.breed, p.parity, p.batch, p.total_born, p.born_alive, p.stillborn, p.weaning, p.birth_wt, p.wean_wt])
         );
       } else if (key === "q_mating_audit") {
         const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
         metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear\n耳號", "Breed\n品系", "Sire Line\n父系", "Dam Line\n母系", "F%\n近交", "Grade\n等級", "Defects\n缺陷"],
-          hits.slice(0, 100).map(p => {
-            const defs = (p.offspring_porkers || []).filter(x => x.defect && x.defect !== "正常").map(x => `${x.ear}:${x.defect}`).join("、") || "-";
-            return [p.ear, p.breed, p.g3_sire_line || "-", p.g3_dam_line || "-", p.inbreeding_f || "0", p.grade, defs];
-          })
+          [tr("h_ear"), tr("h_breed"), tr("h_sireLine"), tr("h_damLine"), tr("h_f"), tr("h_grade"), tr("h_def")],
+          hits.slice(0, 100).map(p => [p.ear, p.breed, p.g3_sire_line || "-", p.g3_dam_line || "-", p.inbreeding_f || "0", p.grade,
+            (p.offspring_porkers || []).filter(x => x.defect && x.defect !== "正常").map(x => `${x.ear}:${x.defect}`).join(", ") || "-"])
         );
       } else if (key === "q_carcass") {
         const hits = carcassList.filter(c => !kw || JSON.stringify(c).toUpperCase().includes(kw));
         metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear\n耳號", "Tattoo\n刺青", "Sire\n父本", "Dam\n母本", "Date\n日期", "Wt\n體重", "ADG2\n增重", "Yield%\n得肉", "Defects\n缺陷"],
-          hits.slice(0, 100).map(c => [c.ear, c.tattoo, c.sire, c.dam, c.sale_date, c.wt, c.adg2, c.dr, (c.defects && c.defects.length) ? c.defects.join("、") : "-"])
+          [tr("h_ear"), tr("h_tattoo"), tr("h_sire"), tr("h_dam"), tr("h_date"), tr("h_wt"), tr("h_adg2"), tr("h_yield"), tr("h_def")],
+          hits.slice(0, 100).map(c => [c.ear, c.tattoo, c.sire, c.dam, c.sale_date, c.wt, c.adg2, c.dr, (c.defects && c.defects.length) ? c.defects.join(", ") : "-"])
         );
       } else if (key === "q_tree_right" || key === "q_butterfly" || key === "q_relation") {
         const target = pedList.find(p => kw && p.ear.toUpperCase() === kw) || pedList.find(p => !kw || p.ear.toUpperCase().includes(kw));
-        if (!target) {
-          metaEl.textContent = tr("noData");
-          return;
-        }
+        if (!target) { metaEl.textContent = tr("noData"); return; }
         const relatives = pedList.filter(p => p.ear !== target.ear && (
           (target.g3_sire_line && target.g3_sire_line !== "-" && p.g3_sire_line === target.g3_sire_line) ||
           (target.g3_dam_line && target.g3_dam_line !== "-" && p.g3_dam_line === target.g3_dam_line)
@@ -1220,7 +1366,7 @@
         visArea.innerHTML = renderSvgTreeDiagram(key, target, relatives);
         if (key === "q_relation") {
           drawCenteredTable(tblArea,
-            ["Ear\n耳號", "Breed\n品系", "Sex\n性別", "Sire Line\n父系", "Dam Line\n母系", "Grade\n等級"],
+            [tr("h_ear"), tr("h_breed"), tr("h_sex"), tr("h_sireLine"), tr("h_damLine"), tr("h_grade")],
             relatives.slice(0, 60).map(r => [r.ear, r.breed, r.sex, r.g3_sire_line, r.g3_dam_line, r.grade])
           );
         }
@@ -1229,50 +1375,34 @@
         const ears = Object.keys(bMap).filter(e => !kw || e.toUpperCase().includes(kw));
         metaEl.textContent = `${ears.length}`;
         drawCenteredTable(tblArea,
-          ["Ear\n耳號", "Bloodlines\n始祖血脈比例"],
-          ears.slice(0, 100).map(e => [e, Object.keys(bMap[e]).map(k => `${k}: ${(bMap[e][k] * 100).toFixed(1)}%`).join(" ｜ ")])
+          [tr("h_ear"), tr("h_blood")],
+          ears.slice(0, 100).map(e => [e, Object.keys(bMap[e]).map(k => `${k}: ${(bMap[e][k] * 100).toFixed(1)}%`).join(" | ")])
         );
       } else if (key === "q_offspring") {
-        const hits = pedList.filter(p => (!kw || JSON.stringify(p).toUpperCase().includes(kw)));
+        const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
         metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear\n耳號", "Breed\n品系", "Sire\n父本", "Dam\n母本", "Gen\n世代", "Grade\n等級", "DOD\n離場"],
+          [tr("h_ear"), tr("h_breed"), tr("h_sire"), tr("h_dam"), tr("h_gen"), tr("h_grade"), tr("h_dod")],
           hits.slice(0, 100).map(p => [p.ear, p.breed, p.g5_sire || p.g3_sire_line || "-", p.g5_dam || p.g3_dam_line || "-", `G${p.gen_num || 4}`, p.grade, p.dod || "-"])
         );
       } else if (key === "q_blup") {
         const hits = pedList.filter(p => !kw || JSON.stringify(p).toUpperCase().includes(kw));
         metaEl.textContent = `${hits.length}`;
         drawCenteredTable(tblArea,
-          ["Ear\n耳號", "Breed\n品系", "EBV_NBA", "EBV_ADG2", "SPI", "MLI", "TSI", "F%", "Grade\n等級"],
+          [tr("h_ear"), tr("h_breed"), "EBV_NBA", "EBV_ADG2", "SPI", "MLI", "TSI", tr("h_f"), tr("h_grade")],
           hits.slice(0, 100).map(p => [p.ear, p.breed, p.ebv_nba, p.ebv_adg2, p.spi, p.mli, p.tsi, p.inbreeding_f || "0", p.grade])
         );
       }
-
-      if ((!tblArea.innerHTML || tblArea.innerHTML.includes(tr("noData"))) && kw) {
-        const gasRes = await queryGasBackend_(key.replace(/^q_/, ""), kw);
-        if (gasRes && Array.isArray(gasRes.cards) && gasRes.cards.length > 0) {
-          metaEl.textContent = `${gasRes.source} (${gasRes.cards.length})`;
-          drawCenteredTable(tblArea,
-            ["Ear\n耳號", "Source\n來源", "Details\n明細"],
-            gasRes.cards.map(c => [c.earTag, c.sourceSheet || gasRes.source, (c.fields || []).map(f => `${f.header}: ${f.value}`).join(" ｜ ")])
-          );
-        }
-      }
     }
 
-    async function openAnalysisTile(key, title, sub) {
+    function openAnalysisTile(key) {
       state.activeAnalysisKey = key;
       state.activeSubTabIdx = 0;
       renderWorkspace();
       const panel = document.getElementById("analysisDetailPanel");
       panel.classList.remove("hidden");
-      document.getElementById("aPanelTitle").textContent = title;
-      document.getElementById("aPanelSub").textContent = sub;
-      document.getElementById("aPanelSubTabs").innerHTML = "";
-      document.getElementById("aPanelChartArea").innerHTML = "";
-      document.getElementById("aPanelTableArea").innerHTML = "";
-
-      if (!state.pedData) await syncAllDatabases(false);
+      document.getElementById("aPanelTitle").textContent = tr(key);
+      document.getElementById("aPanelSub").textContent = state.activeFarm;
       renderAnalysisPanelContent();
       panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -1295,13 +1425,11 @@
       const metaEl = document.getElementById("aPanelMeta");
       const chartArea = document.getElementById("aPanelChartArea");
       const tblArea = document.getElementById("aPanelTableArea");
-      subBox.innerHTML = "";
-      chartArea.innerHTML = "";
-      tblArea.innerHTML = "";
+      subBox.innerHTML = ""; chartArea.innerHTML = ""; tblArea.innerHTML = "";
 
       if (key === "a_wean_sel") {
         const list = ds.weaning_selection || [];
-        const headers = ["Week\n週次", "Batch\n三週次", "Sow\n母豬", "Family\n家族", "Breed\n品系", "Boar\n公豬", "Plan\n分類", "NBA\n活仔", "Wean\n離乳", "Action\n指令"];
+        const headers = ["Week", tr("h_batch"), tr("h_ear"), tr("h_damLine"), tr("h_breed"), tr("h_boar") || "Boar", "Plan", tr("h_nba"), tr("h_wean"), "Action"];
         const rows = list.map(w => [w.week, w.batch, w.sow_ear, w.sow_family, w.breed, w.boar_ear, w.plan, w.nba, w.weaned, w.action]);
         metaEl.textContent = `${list.length}`;
         chartArea.innerHTML = renderSvgBarChart([headers].concat(rows));
@@ -1321,19 +1449,14 @@
       } else if (key === "a_quota") {
         const q = ds.quota_table || [];
         metaEl.textContent = `${Math.max(0, q.length - 1)}`;
-        if (q.length >= 2) {
-          chartArea.innerHTML = renderSvgBarChart(q);
-          drawCenteredTable(tblArea, q[0], q.slice(1));
-        } else tblArea.innerHTML = `<div class="err-box">${tr("noData")}</div>`;
+        if (q.length >= 2) { chartArea.innerHTML = renderSvgBarChart(q); drawCenteredTable(tblArea, q[0], q.slice(1)); }
+        else tblArea.innerHTML = `<div class="err-box">${tr("noData")}</div>`;
       } else if (key === "a_conserve") {
         const c = ds.conservation_table || [];
         metaEl.textContent = `${Math.max(0, c.length - 1)}`;
-        if (c.length >= 2) {
-          chartArea.innerHTML = renderSvgBarChart(c);
-          drawCenteredTable(tblArea, c[0], c.slice(1));
-        } else tblArea.innerHTML = `<div class="ok-box">OK</div>`;
+        if (c.length >= 2) { chartArea.innerHTML = renderSvgBarChart(c); drawCenteredTable(tblArea, c[0], c.slice(1)); }
+        else tblArea.innerHTML = `<div class="ok-box">OK</div>`;
       } else if (key === "a_audit") {
-        metaEl.textContent = "qwert";
         loadSecurityAuditLogs();
       }
     }
@@ -1343,14 +1466,9 @@
       const metaEl = document.getElementById("aPanelMeta");
       const chartArea = document.getElementById("aPanelChartArea");
       const tblArea = document.getElementById("aPanelTableArea");
-      if (!blocks || !blocks.length) {
-        metaEl.textContent = tr("noData");
-        return;
-      }
+      if (!blocks || !blocks.length) { metaEl.textContent = tr("noData"); return; }
       const idx = Math.min(state.activeSubTabIdx, blocks.length - 1);
-      subBox.innerHTML = blocks.map((b, i) =>
-        `<button type="button" class="pill-btn ${i === idx ? "active" : ""}" onclick="switchAnalysisSubTab(${i})">${b.cleanTitle || b.rawTitle || ("#" + (i + 1))}</button>`
-      ).join("");
+      subBox.innerHTML = blocks.map((b, i) => `<button type="button" class="pill-btn ${i === idx ? "active" : ""}" onclick="switchAnalysisSubTab(${i})">${b.cleanTitle || b.rawTitle || ("#" + (i + 1))}</button>`).join("");
       const cur = blocks[idx];
       metaEl.textContent = cur.cleanTitle || cur.rawTitle || "";
       if (cur.rows && cur.rows.length >= 2) {
@@ -1363,15 +1481,12 @@
       const tblArea = document.getElementById("aPanelTableArea");
       showLoader(tr("syncLoading"));
       try {
-        const u = `${APP_CFG.GAS_WEBAPP_URL}?action=telemetry_read&token=${encodeURIComponent(APP_CFG.API_TOKEN)}&pass=${encodeURIComponent(state.profile.code)}`;
+        const u = `${APP_CFG.GAS_WEBAPP_URL}?action=telemetry_read&token=${encodeURIComponent(APP_CFG.API_TOKEN)}&pass=${encodeURIComponent(state.auth.code)}`;
         const r = await fetch(u);
         const j = await r.json();
         hideLoader();
-        if (j && j.ok && j.data) {
-          drawCenteredTable(tblArea, j.data.headers || [], j.data.rows || []);
-        } else {
-          tblArea.innerHTML = `<div class="err-box">${(j && j.error) || tr("noData")}</div>`;
-        }
+        if (j && j.ok && j.data) drawCenteredTable(tblArea, j.data.headers || [], j.data.rows || []);
+        else tblArea.innerHTML = `<div class="err-box">${(j && j.error) || tr("noData")}</div>`;
       } catch (e) {
         hideLoader();
         tblArea.innerHTML = `<div class="err-box">${e.message}</div>`;
@@ -1379,20 +1494,10 @@
     }
 
     function drawCenteredTable(container, headers, rows) {
-      if (!rows || !rows.length) {
-        container.innerHTML = `<div class="err-box">${tr("noData")}</div>`;
-        return;
-      }
+      if (!rows || !rows.length) { container.innerHTML = `<div class="err-box">${tr("noData")}</div>`; return; }
       const ths = headers.map(h => `<th>${h}</th>`).join("");
       const trs = rows.map(r => `<tr>${r.map(v => `<td>${v === undefined || v === null || v === "" ? "-" : v}</td>`).join("")}</tr>`).join("");
-      container.innerHTML = `
-        <div class="tbl-wrap">
-          <table class="q-tbl">
-            <thead><tr>${ths}</tr></thead>
-            <tbody>${trs}</tbody>
-          </table>
-        </div>
-      `;
+      container.innerHTML = `<div class="tbl-wrap"><table class="q-tbl"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
     }
 
     function closeAllPanels() {
@@ -1402,8 +1507,7 @@
     }
 
     setInterval(() => {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, "0");
+      const now = new Date(), pad = n => String(n).padStart(2, "0");
       document.getElementById("clockTxt").textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
       document.getElementById("dateTxt").textContent = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
     }, 1000);
